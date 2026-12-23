@@ -26,6 +26,7 @@ const content = {
     templatesBefore: "Outgoing invoice and reminder mail uses the SMTP settings from your ",
     templatesLink: "configuration",
     templatesAfter: ", and the cover message and reminder text are editable templates in Settings.",
+    convText: "Under Mail in the sidebar, Conversations lists every project that has email. One filter bar above the list narrows it to a single customer, to the conversations awaiting a reply, or by a search over customer, project and subject. The selected conversation reads like a chat, grouped by subject, and you can show all, only received or only sent messages.",
   },
   de: {
     metaTitle: "chohle Doku: Kunden-E-Mail",
@@ -34,7 +35,7 @@ const content = {
     intro: "Lesen und beantworten Sie Kunden-E-Mails, ohne chohle zu verlassen, jede Nachricht wird beim zugehörigen Projekt abgelegt.",
     connectHeading: "Ein Postfach verbinden",
     connectBefore: "Öffnen Sie ",
-    connectLink: "Einstellungen → Mail-Sync",
+    connectLink: "Einstellungen → Mail Sync",
     connectAfter: " und wählen Sie einen Anbieter. chohle verbindet ein Postfach auf drei Arten:",
     p1: "Google / Gmail, OAuth mit einem Klick für ein Google-Workspace- oder privates Gmail-Konto.",
     p2: "Outlook / Microsoft 365, OAuth für ein Microsoft-365- oder privates Outlook-Konto.",
@@ -47,6 +48,7 @@ const content = {
     templatesBefore: "Ausgehende Rechnungs- und Mahnungs-Mails nutzen die SMTP-Einstellungen aus Ihrer ",
     templatesLink: "Konfiguration",
     templatesAfter: ", und Begleit-Nachricht sowie Mahnungstext sind bearbeitbare Vorlagen in den Einstellungen.",
+    convText: "Unter E-Mail in der Seitenleiste listet Konversationen jedes Projekt mit E-Mails auf. Eine Filterleiste über der Liste grenzt sie auf einen Kunden, auf Konversationen mit offener Antwort oder per Suche nach Kunde, Projekt oder Betreff ein. Die gewählte Konversation liest sich wie ein Chat, nach Betreff gruppiert, und Sie können alle, nur empfangene oder nur gesendete Nachrichten anzeigen.",
   },
   fr: {
     metaTitle: "chohle docs: E-mails clients",
@@ -55,7 +57,7 @@ const content = {
     intro: "Lisez et répondez aux e-mails de vos clients sans quitter chohle, chaque message classé auprès du projet auquel il appartient.",
     connectHeading: "Connecter une boîte mail",
     connectBefore: "Ouvrez ",
-    connectLink: "Paramètres → Mail sync",
+    connectLink: "Paramètres → Synchro mail",
     connectAfter: " et choisissez un fournisseur. chohle connecte une boîte de trois façons :",
     p1: "Google / Gmail, OAuth en un clic pour un compte Google Workspace ou Gmail personnel.",
     p2: "Outlook / Microsoft 365, OAuth pour un compte Microsoft 365 ou Outlook personnel.",
@@ -68,6 +70,7 @@ const content = {
     templatesBefore: "Les e-mails sortants de facture et de rappel utilisent les réglages SMTP de votre ",
     templatesLink: "configuration",
     templatesAfter: ", et le message d'accompagnement et le texte de rappel sont des modèles modifiables dans les Paramètres.",
+    convText: "Sous E-mail dans la barre latérale, Conversations liste chaque projet qui a des e-mails. Une seule barre de filtres au-dessus de la liste la limite à un client, aux conversations en attente de réponse, ou par une recherche sur le client, le projet ou l'objet. La conversation choisie se lit comme une messagerie, regroupée par objet, et vous pouvez afficher tous les messages, seulement les reçus ou seulement les envoyés.",
   },
   it: {
     metaTitle: "chohle docs: Email clienti",
@@ -76,7 +79,7 @@ const content = {
     intro: "Leggi e rispondi alle email dei clienti senza uscire da chohle, ogni messaggio archiviato presso il progetto a cui appartiene.",
     connectHeading: "Collegare una casella di posta",
     connectBefore: "Apri ",
-    connectLink: "Impostazioni → Mail sync",
+    connectLink: "Impostazioni → Sync mail",
     connectAfter: " e scegli un provider. chohle collega una casella in tre modi:",
     p1: "Google / Gmail, OAuth con un clic per un account Google Workspace o Gmail personale.",
     p2: "Outlook / Microsoft 365, OAuth per un account Microsoft 365 o Outlook personale.",
@@ -89,6 +92,7 @@ const content = {
     templatesBefore: "Le email in uscita di fattura e sollecito usano le impostazioni SMTP della tua ",
     templatesLink: "configurazione",
     templatesAfter: ", e il messaggio di accompagnamento e il testo del sollecito sono modelli modificabili nelle Impostazioni.",
+    convText: "Sotto E-mail nella barra laterale, Conversazioni elenca ogni progetto che ha e-mail. Un'unica barra dei filtri sopra l'elenco lo limita a un cliente, alle conversazioni in attesa di risposta, oppure con una ricerca su cliente, progetto o oggetto. La conversazione scelta si legge come una chat, raggruppata per oggetto, e puoi mostrare tutti i messaggi, solo quelli ricevuti o solo quelli inviati.",
   },
 } as const;
 
@@ -129,6 +133,7 @@ const c = content[lang] ?? content.en;
 
   <h2 id="linked">{c.linkedHeading}</h2>
   <p>{c.linked}</p>
+  <p>{c.convText}</p>
 
   <h2 id="templates">{c.templatesHeading}</h2>
   <p>{c.templatesBefore}<a href={localize("/docs/configuration", lang)}>{c.templatesLink}</a>{c.templatesAfter}</p>

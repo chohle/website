@@ -12,7 +12,7 @@ export interface DocsGroup {
 }
 
 const structure: { id: string; slugs: string[] }[] = [
-  { id: "getting-started", slugs: ["/docs", "/docs/quickstart", "/docs/self-hosting", "/docs/configuration"] },
+  { id: "getting-started", slugs: ["/docs", "/docs/quickstart", "/docs/self-hosting", "/docs/configuration", "/docs/upgrading"] },
   {
     id: "features",
     slugs: [
@@ -23,6 +23,7 @@ const structure: { id: string; slugs: string[] }[] = [
       "/docs/email",
       "/docs/sending-email",
       "/docs/triage",
+      "/docs/letters",
       "/docs/expenses",
       "/docs/income",
       "/docs/payments",
@@ -31,9 +32,12 @@ const structure: { id: string; slugs: string[] }[] = [
       "/docs/customers",
       "/docs/articles",
       "/docs/activity",
+      "/docs/team",
+      "/docs/sign-in",
+      "/docs/history",
     ],
   },
-  { id: "reference", slugs: ["/docs/settings", "/docs/docker-cli", "/docs/environment-variables", "/docs/backups", "/docs/assistant", "/docs/demo-mode"] },
+  { id: "reference", slugs: ["/docs/settings", "/docs/docker-cli", "/docs/environment-variables", "/docs/backups", "/docs/assistant", "/docs/mcp", "/docs/demo-mode", "/docs/changelog"] },
 ];
 
 const groupTitles: Record<string, Record<Lang, string>> = {
@@ -57,7 +61,7 @@ const linkTitles: Record<string, Record<Lang, string>> = {
   "/docs/sending-email": { en: "Sending email", de: "E-Mail-Versand", fr: "Envoi d'e-mails", it: "Invio di e-mail" },
   "/docs/expenses": { en: "Expenses", de: "Ausgaben", fr: "Dépenses", it: "Uscite" },
   "/docs/income": { en: "Income", de: "Einnahmen", fr: "Revenus", it: "Entrate" },
-  "/docs/triage": { en: "Triage", de: "Triage", fr: "Triage", it: "Triage" },
+  "/docs/triage": { en: "Unassigned mail", de: "Nicht zugeordnet", fr: "Non attribués", it: "Non assegnate" },
   "/docs/bank-reconciliation": { en: "Bank reconciliation", de: "Bankabgleich", fr: "Rapprochement bancaire", it: "Riconciliazione bancaria" },
   "/docs/reminders": { en: "Reminders", de: "Mahnungen", fr: "Rappels", it: "Solleciti" },
   "/docs/customers": { en: "Customers", de: "Kunden", fr: "Clients", it: "Clienti" },
@@ -67,6 +71,13 @@ const linkTitles: Record<string, Record<Lang, string>> = {
   "/docs/environment-variables": { en: "Environment variables", de: "Umgebungsvariablen", fr: "Variables d'environnement", it: "Variabili d'ambiente" },
   "/docs/backups": { en: "Backups", de: "Backups", fr: "Sauvegardes", it: "Backup" },
   "/docs/demo-mode": { en: "Demo mode", de: "Demo-Modus", fr: "Mode démo", it: "Modalità demo" },
+  "/docs/upgrading": { en: "Upgrading", de: "Upgrade", fr: "Mise à jour", it: "Aggiornamento" },
+  "/docs/letters": { en: "Letters", de: "Briefe", fr: "Lettres", it: "Lettere" },
+  "/docs/team": { en: "Team & roles", de: "Team & Rollen", fr: "Équipe & rôles", it: "Team e ruoli" },
+  "/docs/sign-in": { en: "Signing in", de: "Anmeldung", fr: "Connexion", it: "Accesso" },
+  "/docs/history": { en: "History", de: "Verlauf", fr: "Historique", it: "Cronologia" },
+  "/docs/mcp": { en: "MCP server", de: "MCP-Server", fr: "Serveur MCP", it: "Server MCP" },
+  "/docs/changelog": { en: "Changelog", de: "Changelog", fr: "Journal des modifications", it: "Changelog" },
   "/docs/assistant": { en: "AI assistant", de: "KI-Assistent", fr: "Assistant IA", it: "Assistente IA" },
 };
 

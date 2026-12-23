@@ -13,14 +13,16 @@ const content = {
     intro: "The dashboard is the first thing you see: your month at a glance. It answers the only questions that matter day to day, what came in, what went out, and what's still owed to you.",
     monthHeading: "The month at a glance",
     monthText:
-      "The big number is your net for the month, income minus expenses. Around it sit what you've billed from customers, what's expected this month (including the amount still outstanding), and your expenses out, each compared to last month so you can see the direction at a glance.",
+      "The big number is your net for the month, income minus expenses, compared to last month. Below it sit four tiles: Income and Expenses, each compared to last month, Open invoices with the amount that is overdue, and Expected this month with the salary still outstanding.",
     breakdownHeading: "Trends and breakdowns",
     breakdownText:
-      "A six-month trend chart plots income against expenses, a cashflow total sums up the year, and an expenses-by-category breakdown shows where the money actually went. Use the month switcher at the top to look back at any past month.",
+      "One period filter at the top switches the whole page between Month, 6 months and Year, and the arrows next to it step to the previous or next period. For 6 months or a year you see the net, income, expenses, the average net per month and the open invoices, plus a bar chart of income against expenses per month with the figure above each bar. An expenses-by-category breakdown for the chosen period shows where the money actually went.",
     recurringHeading: "Recurring income",
     recurringBefore: "A panel lists your recurring ",
     recurringLink: "income",
-    recurringAfter: " sources with their pay date, and marks each one received or still pending, so you always know what's already landed and what's on the way.",
+    recurringAfter: " sources with their pay date and amount for the month. Over 6 months or a year it shows what each source paid and how many payments came in.",
+    memberHeading: "The start page for members",
+    memberText: "In company mode a member does not see the company's money. Instead of this dashboard they open the app on their own start page: quotes in draft, quotes waiting for an answer, invoices in draft, invoices sent and not paid, and their own latest documents.",
   },
   de: {
     metaTitle: "chohle Doku: Dashboard",
@@ -29,14 +31,16 @@ const content = {
     intro: "Das Dashboard ist das Erste, was du siehst: dein Monat auf einen Blick. Es beantwortet die Fragen, die täglich zählen, was reinkam, was rausging und was dir noch geschuldet wird.",
     monthHeading: "Der Monat auf einen Blick",
     monthText:
-      "Die grosse Zahl ist dein Netto für den Monat, Einnahmen minus Ausgaben. Darum herum stehen, was du Kunden verrechnet hast, was diesen Monat erwartet wird (inklusive des noch offenen Betrags) und deine Ausgaben, jeweils im Vergleich zum Vormonat, damit du die Richtung sofort siehst.",
+      "Die grosse Zahl ist dein Netto für den Monat, Einnahmen minus Ausgaben, im Vergleich zum Vormonat. Darunter stehen vier Kacheln: Einnahmen und Ausgaben, jeweils im Vergleich zum Vormonat, Offene Rechnungen mit dem überfälligen Betrag und Erwartet diesen Monat mit dem noch ausstehenden Lohn.",
     breakdownHeading: "Trends und Aufteilungen",
     breakdownText:
-      "Ein 6-Monats-Trend stellt Einnahmen gegen Ausgaben, eine Cashflow-Summe fasst das Jahr zusammen, und eine Aufteilung der Ausgaben nach Kategorie zeigt, wohin das Geld wirklich floss. Mit dem Monatswechsler oben schaust du in jeden vergangenen Monat.",
+      "Ein Zeitraum-Filter oben schaltet die ganze Seite zwischen Monat, 6 Monate und Jahr um, und die Pfeile daneben gehen zum vorherigen oder nächsten Zeitraum. Für 6 Monate oder ein Jahr siehst du Netto, Einnahmen, Ausgaben, das Netto pro Monat im Schnitt und die offenen Rechnungen, dazu ein Balkendiagramm mit Einnahmen und Ausgaben pro Monat und dem Betrag über jedem Balken. Eine Aufteilung der Ausgaben nach Kategorie für den gewählten Zeitraum zeigt, wohin das Geld wirklich floss.",
     recurringHeading: "Wiederkehrende Einnahmen",
     recurringBefore: "Ein Panel listet deine wiederkehrenden ",
     recurringLink: "Einnahmequellen",
-    recurringAfter: " mit Zahltag und markiert jede als erhalten oder noch ausstehend, sodass du immer weisst, was schon da ist und was unterwegs ist.",
+    recurringAfter: " mit Zahltag und Betrag für den Monat. Über 6 Monate oder ein Jahr zeigt es, was jede Quelle bezahlt hat und wie viele Zahlungen eingegangen sind.",
+    memberHeading: "Die Startseite für Mitglieder",
+    memberText: "Im Firmenmodus sieht ein Mitglied das Geld der Firma nicht. Statt dieses Dashboards öffnet es die App auf einer eigenen Startseite: Offerten im Entwurf, Offerten ohne Antwort, Rechnungen im Entwurf, gesendete und noch nicht bezahlte Rechnungen und die eigenen letzten Dokumente.",
   },
   fr: {
     metaTitle: "Doc chohle: Tableau de bord",
@@ -45,14 +49,16 @@ const content = {
     intro: "Le tableau de bord est la première chose que vous voyez : votre mois en un coup d'œil. Il répond aux seules questions qui comptent au quotidien : ce qui est entré, ce qui est sorti, et ce qu'on vous doit encore.",
     monthHeading: "Le mois en un coup d'œil",
     monthText:
-      "Le grand chiffre est votre net du mois, revenus moins dépenses. Autour figurent ce que vous avez facturé aux clients, ce qui est attendu ce mois-ci (y compris le montant encore dû) et vos dépenses, chacun comparé au mois précédent pour voir la tendance d'un regard.",
+      "Le grand chiffre est votre net du mois, revenus moins dépenses, comparé au mois précédent. En dessous figurent quatre tuiles : Revenus et Dépenses, chacune comparée au mois précédent, Factures ouvertes avec le montant en retard, et Attendu ce mois avec le salaire encore dû.",
     breakdownHeading: "Tendances et répartitions",
     breakdownText:
-      "Une tendance sur six mois trace les revenus contre les dépenses, un total de trésorerie résume l'année, et une répartition des dépenses par catégorie montre où l'argent est vraiment allé. Le sélecteur de mois en haut permet de revoir n'importe quel mois passé.",
+      "Un seul filtre de période en haut bascule toute la page entre Mois, 6 mois et Année, et les flèches à côté passent à la période précédente ou suivante. Pour 6 mois ou une année, vous voyez le net, les revenus, les dépenses, le net moyen par mois et les factures ouvertes, ainsi qu'un graphique en barres des revenus et des dépenses par mois, avec le montant au-dessus de chaque barre. Une répartition des dépenses par catégorie pour la période choisie montre où l'argent est vraiment allé.",
     recurringHeading: "Revenus récurrents",
     recurringBefore: "Un panneau liste vos sources de ",
     recurringLink: "revenus",
-    recurringAfter: " récurrents avec leur date de paie, et marque chacune comme reçue ou encore en attente, pour toujours savoir ce qui est arrivé et ce qui arrive.",
+    recurringAfter: " récurrents avec leur date de paie et leur montant pour le mois. Sur 6 mois ou une année, il montre ce que chaque source a versé et combien de paiements sont arrivés.",
+    memberHeading: "La page d'accueil des membres",
+    memberText: "En mode entreprise, un membre ne voit pas l'argent de l'entreprise. À la place de ce tableau de bord, il ouvre l'application sur sa propre page d'accueil : devis en brouillon, devis en attente de réponse, factures en brouillon, factures envoyées et non payées, et ses derniers documents.",
   },
   it: {
     metaTitle: "Doc chohle: Dashboard",
@@ -61,14 +67,16 @@ const content = {
     intro: "La dashboard è la prima cosa che vedi: il tuo mese in un colpo d'occhio. Risponde alle uniche domande che contano ogni giorno: cosa è entrato, cosa è uscito e cosa ti devono ancora.",
     monthHeading: "Il mese in un colpo d'occhio",
     monthText:
-      "Il numero grande è il tuo netto del mese, entrate meno uscite. Attorno trovi quanto hai fatturato ai clienti, quanto è previsto questo mese (incluso l'importo ancora dovuto) e le tue uscite, ciascuno confrontato con il mese scorso per vedere la direzione a colpo d'occhio.",
+      "Il numero grande è il tuo netto del mese, entrate meno uscite, confrontato con il mese scorso. Sotto trovi quattro riquadri: Entrate e Spese, ciascuno confrontato con il mese scorso, Fatture aperte con l'importo scaduto, e Atteso questo mese con lo stipendio ancora dovuto.",
     breakdownHeading: "Andamenti e suddivisioni",
     breakdownText:
-      "Un andamento a sei mesi mette le entrate contro le uscite, un totale di cassa riassume l'anno e una suddivisione delle uscite per categoria mostra dove sono andati davvero i soldi. Usa il selettore del mese in alto per rivedere qualsiasi mese passato.",
+      "Un solo filtro del periodo in alto porta tutta la pagina su Mese, 6 mesi o Anno, e le frecce accanto passano al periodo precedente o successivo. Per 6 mesi o un anno vedi il netto, le entrate, le uscite, il netto medio al mese e le fatture aperte, più un grafico a barre di entrate e uscite per mese con l'importo sopra ogni barra. Una suddivisione delle uscite per categoria per il periodo scelto mostra dove sono andati davvero i soldi.",
     recurringHeading: "Entrate ricorrenti",
     recurringBefore: "Un pannello elenca le tue fonti di ",
     recurringLink: "entrate",
-    recurringAfter: " ricorrenti con la data di pagamento, e segna ciascuna come ricevuta o ancora in attesa, così sai sempre cosa è già arrivato e cosa sta arrivando.",
+    recurringAfter: " ricorrenti con la data di pagamento e l'importo del mese. Su 6 mesi o un anno mostra quanto ha versato ogni fonte e quanti pagamenti sono arrivati.",
+    memberHeading: "La pagina iniziale per i membri",
+    memberText: "In modalità azienda un membro non vede i soldi dell'azienda. Al posto di questa dashboard apre l'app sulla propria pagina iniziale: preventivi in bozza, preventivi in attesa di risposta, fatture in bozza, fatture inviate e non pagate, e i suoi ultimi documenti.",
   },
 } as const;
 const c = content[lang] ?? content.en;
@@ -88,6 +96,9 @@ const c = content[lang] ?? content.en;
 
   <h2 id="recurring">{c.recurringHeading}</h2>
   <p>{c.recurringBefore}<a href={localize("/docs/income", lang)}>{c.recurringLink}</a>{c.recurringAfter}</p>
+
+  <h2 id="members">{c.memberHeading}</h2>
+  <p>{c.memberText}</p>
 
   <h2 id="search">{({ en: "Search everything", de: "Alles durchsuchen", fr: "Tout rechercher", it: "Cerca ovunque" })[lang]}</h2>
   <p>{({

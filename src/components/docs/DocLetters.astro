@@ -1,0 +1,419 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { getLangFromUrl } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  en: {
+    metaTitle: "chohle docs: Letters",
+    metaDescription: "Write a postal letter to a customer in chohle: a PDF for a Swiss window envelope, with templates, and optionally sent through ePost.",
+    h1: "Letters",
+    introP1: "A letter to a customer, written in chohle and printed by you: the address sits where the window of a Swiss envelope is, your logo, address and contact details are at the top of the sheet, and the letter is kept with the customer.",
+    introP2: "You download the PDF, print it and post it. Or, with an ePost account, chohle hands the letter to ePost, which prints and posts it for you (see",
+    introLink: "Sending by post",
+    whereH2: "Where to find it",
+    where: [
+      { t: "Sidebar > Mail > Letters", d: "every letter, newest first." },
+      { t: "Settings > Letter templates", d: "(admins) write, change and delete templates." },
+      { t: "Customer > Letters", d: "the letters to that customer, and" },
+    ],
+    newLetter: "New letter",
+    writingH2: "Writing a letter",
+    writingP: "asks for the customer and opens the editor with a draft:",
+    colField: "Field",
+    colFrom: "Comes from",
+    fields: [
+      { f: "Recipient", d: "The customer's name, contact person and address. Editable." },
+      { f: "Language", d: "The customer's language. It decides how the date is written." },
+      { f: "Date", d: "Today." },
+      { f: "Closing", d: "The usual closing in that language (\"Freundliche Grüsse\")." },
+      { f: "Envelope", d: "C5 (the sheet folded once; a fold mark is printed) or C4 (flat)." },
+      { f: "Window", d: "Left or right. The letterhead moves to the other side." },
+    ],
+    copiedP: "The recipient is copied onto the letter. Changing it there does not change the customer, and changing the customer later does not change the letter.",
+    previewP: "The preview beside the form is the real PDF and follows what you type.",
+    signatureP: "Below the closing the PDF leaves room for a signature by hand, then prints the name from your business profile.",
+    draftH2: "Draft and finished",
+    draftP1: "A draft can be changed and deleted.",
+    finish: "Finish letter",
+    draftP2: "stores the PDF as it is at that moment. A finished letter cannot be changed or deleted any more: it is the record of what went out, also after the logo, your address or the customer change.",
+    download: "Download PDF",
+    draftP3: "always returns that stored file.",
+    templatesH2: "Templates",
+    templatesP1: "A template holds a subject, a text and a closing under a name. Write one under",
+    templatesPath: "Settings > Letter templates",
+    templatesP2: ", or use",
+    saveTemplate: "Save as template",
+    templatesP3: "in the letter editor. Applying a template to a draft fills these in and replaces:",
+    colPlaceholder: "Placeholder",
+    colBecomes: "Becomes",
+    placeholders: ["The customer's name", "The contact person, else the customer's name", "The letter's date", "Your name or company"],
+    templatesAfterP: "The text stays editable afterwards.",
+    windowH2: "The window position",
+    windowP: "The recipient is printed inside the address field that ePost, the letter service of Swiss Post, documents for A4 letters: 64 × 30 mm, 52 mm from the top, 20 mm from the left edge for a left window and 117 mm for a right one. An address that does not fit is set in smaller type. Envelopes differ: print one letter and hold it against your envelope before sending a batch.",
+    rolesH2: "Who may do what",
+    rolesP: "In company mode admins and members write letters; the accountant can read them and open the PDF.",
+    postH2: "Sending by post",
+    wipTitle: "Work in progress",
+    wipText: "This is built against ePost's published API and was tried against a stand-in server only. No letter has gone through ePost yet, on its test system or the real one. If you have an ePost company account, try it on the test system first and report what you see.",
+    postP1: "ePost (ePost Service AG, the letter service of Swiss Post) prints a letter, puts it in an envelope and posts it.",
+    postBills: "ePost bills every letter",
+    postP2: "to your ePost account. Before you confirm, the dialog shows the price ePost quotes for this letter and postage.",
+    setupP: "Set it up once:",
+    setup1a: "Open a company account at",
+    setup1b: "and add",
+    setup1c: ". ePost confirms your address by post first.",
+    setup2a: "Under",
+    setup2Path: "User > Public API key management",
+    setup2b: ", create a key with the role",
+    setup3a: "Set",
+    setup3b: "to that key and restart chohle.",
+    sendP1: "A finished letter then shows",
+    sendLabel: "Send by post",
+    sendP2: "to an admin. You choose A Mail, B Mail or Registered and confirm. chohle sends the stored PDF, the recipient's address, the envelope size and the window side to ePost, on paper only. The letter then shows when it was sent and its status;",
+    checkStatus: "Check status",
+    sendP3: "asks ePost again. A letter goes out once; one that ePost refused can be sent again.",
+    unclearP1: "If the handover ends without an answer (a timeout, or the server stopped in between), chohle cannot know whether ePost has the letter. It then stays blocked and says so. Look in your ePost account: if the letter is not there,",
+    release: "Not at ePost: release",
+    unclearP2: "frees it to be sent again.",
+    firstH3: "Before the first real letter",
+    first1a: "Send one to yourself. ePost prints nothing on its test system, so only a real letter shows how it arrives. To use the test system, set",
+    first1b: "with a key from an account there:",
+    first2: "If ePost refuses a letter, the letter shows ePost's reason and can be sent again.",
+    postRolesP: "Members and the accountant do not see the button. A public demo cannot send.",
+  },
+  de: {
+    metaTitle: "chohle Doku: Briefe",
+    metaDescription: "Schreibe in chohle einen Brief an einen Kunden: ein PDF für ein Schweizer Fenstercouvert, mit Vorlagen und auf Wunsch über ePost verschickt.",
+    h1: "Briefe",
+    introP1: "Ein Brief an einen Kunden, in chohle geschrieben und von dir gedruckt: Die Adresse sitzt dort, wo das Fenster eines Schweizer Couverts ist, dein Logo, deine Adresse und deine Kontaktangaben stehen oben auf dem Blatt, und der Brief bleibt beim Kunden abgelegt.",
+    introP2: "Du lädst das PDF herunter, druckst es und gibst es auf. Oder chohle übergibt den Brief mit einem ePost-Konto an ePost, das ihn für dich druckt und aufgibt (siehe",
+    introLink: "Per Post senden",
+    whereH2: "Wo du es findest",
+    where: [
+      { t: "Seitenleiste > E-Mail > Briefe", d: "jeder Brief, der neueste zuerst." },
+      { t: "Einstellungen > Briefvorlagen", d: "(Admins) Vorlagen schreiben, ändern und löschen." },
+      { t: "Kunde > Briefe", d: "die Briefe an diesen Kunden, und" },
+    ],
+    newLetter: "Neuer Brief",
+    writingH2: "Einen Brief schreiben",
+    writingP: "fragt nach dem Kunden und öffnet den Editor mit einem Entwurf:",
+    colField: "Feld",
+    colFrom: "Kommt von",
+    fields: [
+      { f: "Empfänger", d: "Name, Kontaktperson und Adresse des Kunden. Bearbeitbar." },
+      { f: "Sprache", d: "Die Sprache des Kunden. Sie bestimmt, wie das Datum geschrieben wird." },
+      { f: "Datum", d: "Heute." },
+      { f: "Grussformel", d: "Die übliche Grussformel in dieser Sprache («Freundliche Grüsse»)." },
+      { f: "Couvert", d: "C5 (das Blatt einmal gefaltet; eine Falzmarke wird gedruckt) oder C4 (ungefaltet)." },
+      { f: "Fenster", d: "Links oder rechts. Der Briefkopf wandert auf die andere Seite." },
+    ],
+    copiedP: "Der Empfänger wird auf den Brief kopiert. Änderst du ihn dort, ändert das den Kunden nicht, und änderst du später den Kunden, ändert das den Brief nicht.",
+    previewP: "Die Vorschau neben dem Formular ist das echte PDF und folgt dem, was du tippst.",
+    signatureP: "Unter der Grussformel lässt das PDF Platz für eine Unterschrift von Hand und druckt dann den Namen aus deinem Firmenprofil.",
+    draftH2: "Entwurf und abgeschlossen",
+    draftP1: "Ein Entwurf kann geändert und gelöscht werden.",
+    finish: "Brief abschliessen",
+    draftP2: "speichert das PDF so, wie es in diesem Moment ist. Ein abgeschlossener Brief kann nicht mehr geändert oder gelöscht werden: Er ist der Beleg dafür, was hinausging, auch wenn sich später das Logo, deine Adresse oder der Kunde ändern.",
+    download: "PDF herunterladen",
+    draftP3: "liefert immer diese gespeicherte Datei.",
+    templatesH2: "Vorlagen",
+    templatesP1: "Eine Vorlage hält einen Betreff, einen Text und eine Grussformel unter einem Namen fest. Schreibe eine unter",
+    templatesPath: "Einstellungen > Briefvorlagen",
+    templatesP2: ", oder verwende",
+    saveTemplate: "Als Vorlage speichern",
+    templatesP3: "im Brief-Editor. Wendest du eine Vorlage auf einen Entwurf an, füllt sie diese Felder aus und ersetzt:",
+    colPlaceholder: "Platzhalter",
+    colBecomes: "Wird zu",
+    placeholders: ["Der Name des Kunden", "Die Kontaktperson, sonst der Name des Kunden", "Das Datum des Briefs", "Dein Name oder deine Firma"],
+    templatesAfterP: "Der Text bleibt danach bearbeitbar.",
+    windowH2: "Die Position des Fensters",
+    windowP: "Der Empfänger wird in das Adressfeld gedruckt, das ePost, der Briefdienst der Schweizerischen Post, für A4-Briefe dokumentiert: 64 × 30 mm, 52 mm vom oberen Rand, 20 mm vom linken Rand bei einem Fenster links und 117 mm bei einem Fenster rechts. Eine Adresse, die nicht hineinpasst, wird in kleinerer Schrift gesetzt. Couverts unterscheiden sich: Drucke einen Brief und halte ihn an dein Couvert, bevor du einen ganzen Stapel verschickst.",
+    rolesH2: "Wer was darf",
+    rolesP: "Im Firmenmodus schreiben Admins und Mitglieder Briefe; die Buchhaltung kann sie lesen und das PDF öffnen.",
+    postH2: "Per Post senden",
+    wipTitle: "In Arbeit",
+    wipText: "Diese Funktion ist gegen die veröffentlichte API von ePost gebaut und wurde nur gegen einen Ersatzserver ausprobiert. Noch ist kein Brief durch ePost gegangen, weder auf dem Testsystem noch auf dem echten. Wenn du ein ePost-Firmenkonto hast, probiere es zuerst auf dem Testsystem aus und melde, was du siehst.",
+    postP1: "ePost (ePost Service AG, der Briefdienst der Schweizerischen Post) druckt einen Brief, kuvertiert ihn und gibt ihn auf.",
+    postBills: "ePost verrechnet jeden Brief",
+    postP2: "deinem ePost-Konto. Bevor du bestätigst, zeigt der Dialog den Preis, den ePost für diesen Brief und diese Versandart nennt.",
+    setupP: "Einmal einrichten:",
+    setup1a: "Eröffne ein Firmenkonto auf",
+    setup1b: "und füge",
+    setup1c: " hinzu. ePost bestätigt deine Adresse zuerst per Post.",
+    setup2a: "Erstelle unter",
+    setup2Path: "User > Public API key management",
+    setup2b: "einen Schlüssel mit der Rolle",
+    setup3a: "Setze",
+    setup3b: "auf diesen Schlüssel und starte chohle neu.",
+    sendP1: "Ein abgeschlossener Brief zeigt einem Admin dann",
+    sendLabel: "Per Post senden",
+    sendP2: ". Du wählst A-Post, B-Post oder Einschreiben und bestätigst. chohle sendet das gespeicherte PDF, die Adresse des Empfängers, die Couvertgrösse und die Fensterseite an ePost, nur auf Papier. Der Brief zeigt danach, wann er gesendet wurde, und seinen Status;",
+    checkStatus: "Status prüfen",
+    sendP3: "fragt ePost erneut. Ein Brief geht einmal hinaus; einer, den ePost abgelehnt hat, kann erneut gesendet werden.",
+    unclearP1: "Endet die Übergabe ohne Antwort (ein Timeout, oder der Server wurde dazwischen gestoppt), kann chohle nicht wissen, ob ePost den Brief hat. Er bleibt dann gesperrt und sagt das auch. Schau in deinem ePost-Konto nach: Ist der Brief nicht dort, gibt",
+    release: "Nicht bei ePost: freigeben",
+    unclearP2: "ihn frei, damit er erneut gesendet werden kann.",
+    firstH3: "Vor dem ersten echten Brief",
+    first1a: "Sende einen an dich selbst. Auf dem Testsystem druckt ePost nichts, nur ein echter Brief zeigt also, wie er ankommt. Für das Testsystem setzt du",
+    first1b: "mit einem Schlüssel von einem Konto dort:",
+    first2: "Lehnt ePost einen Brief ab, zeigt der Brief den Grund von ePost und kann erneut gesendet werden.",
+    postRolesP: "Mitglieder und die Buchhaltung sehen den Knopf nicht. Eine öffentliche Demo kann nicht senden.",
+  },
+  fr: {
+    metaTitle: "Doc chohle: Lettres",
+    metaDescription: "Écrivez dans chohle une lettre postale à un client : un PDF pour une enveloppe suisse à fenêtre, avec des modèles et, si vous le souhaitez, un envoi par ePost.",
+    h1: "Lettres",
+    introP1: "Une lettre à un client, écrite dans chohle et imprimée par vous : l'adresse se trouve là où est la fenêtre d'une enveloppe suisse, votre logo, votre adresse et vos coordonnées sont en haut de la feuille, et la lettre est conservée avec le client.",
+    introP2: "Vous téléchargez le PDF, l'imprimez et le postez. Ou, avec un compte ePost, chohle remet la lettre à ePost, qui l'imprime et la poste pour vous (voir",
+    introLink: "Envoyer par la poste",
+    whereH2: "Où le trouver",
+    where: [
+      { t: "Barre latérale > E-mail > Lettres", d: "toutes les lettres, la plus récente en premier." },
+      { t: "Paramètres > Modèles de lettre", d: "(admins) écrire, modifier et supprimer des modèles." },
+      { t: "Client > Lettres", d: "les lettres à ce client, et" },
+    ],
+    newLetter: "Nouvelle lettre",
+    writingH2: "Écrire une lettre",
+    writingP: "demande le client et ouvre l'éditeur avec un brouillon :",
+    colField: "Champ",
+    colFrom: "Provient de",
+    fields: [
+      { f: "Destinataire", d: "Le nom, la personne de contact et l'adresse du client. Modifiable." },
+      { f: "Langue", d: "La langue du client. Elle détermine comment la date est écrite." },
+      { f: "Date", d: "Aujourd'hui." },
+      { f: "Formule de politesse", d: "La formule habituelle dans cette langue (« Freundliche Grüsse »)." },
+      { f: "Enveloppe", d: "C5 (la feuille pliée une fois ; un repère de pliage est imprimé) ou C4 (à plat)." },
+      { f: "Fenêtre", d: "À gauche ou à droite. L'en-tête passe de l'autre côté." },
+    ],
+    copiedP: "Le destinataire est copié sur la lettre. Le modifier là ne modifie pas le client, et modifier le client plus tard ne modifie pas la lettre.",
+    previewP: "L'aperçu à côté du formulaire est le vrai PDF et suit ce que vous tapez.",
+    signatureP: "Sous la formule de politesse, le PDF laisse de la place pour une signature à la main, puis imprime le nom de votre profil de l'entreprise.",
+    draftH2: "Brouillon et terminée",
+    draftP1: "Un brouillon peut être modifié et supprimé.",
+    finish: "Terminer la lettre",
+    draftP2: "enregistre le PDF tel qu'il est à ce moment. Une lettre terminée ne peut plus être modifiée ni supprimée : elle est la trace de ce qui est parti, même si le logo, votre adresse ou le client changent ensuite.",
+    download: "Télécharger le PDF",
+    draftP3: "renvoie toujours ce fichier enregistré.",
+    templatesH2: "Modèles",
+    templatesP1: "Un modèle contient un objet, un texte et une formule de politesse sous un nom. Écrivez-en un sous",
+    templatesPath: "Paramètres > Modèles de lettre",
+    templatesP2: ", ou utilisez",
+    saveTemplate: "Enregistrer comme modèle",
+    templatesP3: "dans l'éditeur de lettre. Appliquer un modèle à un brouillon remplit ces champs et remplace :",
+    colPlaceholder: "Variable",
+    colBecomes: "Devient",
+    placeholders: ["Le nom du client", "La personne de contact, sinon le nom du client", "La date de la lettre", "Votre nom ou votre entreprise"],
+    templatesAfterP: "Le texte reste modifiable ensuite.",
+    windowH2: "La position de la fenêtre",
+    windowP: "Le destinataire est imprimé dans la zone d'adresse qu'ePost, le service de courrier de la Poste Suisse, documente pour les lettres A4 : 64 × 30 mm, à 52 mm du haut, à 20 mm du bord gauche pour une fenêtre à gauche et à 117 mm pour une fenêtre à droite. Une adresse qui ne tient pas est composée en caractères plus petits. Les enveloppes diffèrent : imprimez une lettre et tenez-la contre votre enveloppe avant d'en envoyer toute une série.",
+    rolesH2: "Qui peut faire quoi",
+    rolesP: "En mode entreprise, les admins et les membres écrivent des lettres ; le comptable peut les lire et ouvrir le PDF.",
+    postH2: "Envoyer par la poste",
+    wipTitle: "En cours de développement",
+    wipText: "Cette fonction est construite sur l'API publiée d'ePost et n'a été essayée que contre un serveur de remplacement. Aucune lettre n'est encore passée par ePost, ni sur son système de test ni sur le vrai. Si vous avez un compte d'entreprise ePost, essayez d'abord sur le système de test et signalez ce que vous constatez.",
+    postP1: "ePost (ePost Service AG, le service de courrier de la Poste Suisse) imprime une lettre, la met sous enveloppe et la poste.",
+    postBills: "ePost facture chaque lettre",
+    postP2: "à votre compte ePost. Avant que vous confirmiez, la boîte de dialogue affiche le prix qu'ePost indique pour cette lettre et cet affranchissement.",
+    setupP: "À configurer une fois :",
+    setup1a: "Ouvrez un compte d'entreprise sur",
+    setup1b: "et ajoutez",
+    setup1c: ". ePost confirme d'abord votre adresse par courrier.",
+    setup2a: "Sous",
+    setup2Path: "User > Public API key management",
+    setup2b: ", créez une clé avec le rôle",
+    setup3a: "Définissez",
+    setup3b: "avec cette clé et redémarrez chohle.",
+    sendP1: "Une lettre terminée affiche alors",
+    sendLabel: "Envoyer par la poste",
+    sendP2: "à un admin. Vous choisissez Courrier A, Courrier B ou Recommandé et confirmez. chohle envoie à ePost le PDF enregistré, l'adresse du destinataire, le format de l'enveloppe et le côté de la fenêtre, sur papier uniquement. La lettre indique ensuite quand elle a été envoyée et son statut ;",
+    checkStatus: "Vérifier le statut",
+    sendP3: "interroge de nouveau ePost. Une lettre part une seule fois ; une lettre qu'ePost a refusée peut être envoyée à nouveau.",
+    unclearP1: "Si la remise se termine sans réponse (un délai dépassé, ou le serveur arrêté entre-temps), chohle ne peut pas savoir si ePost a la lettre. Elle reste alors bloquée et l'indique. Vérifiez dans votre compte ePost : si la lettre n'y est pas,",
+    release: "Pas chez ePost : libérer",
+    unclearP2: "la libère pour qu'elle puisse être envoyée à nouveau.",
+    firstH3: "Avant la première vraie lettre",
+    first1a: "Envoyez-en une à vous-même. ePost n'imprime rien sur son système de test, seule une vraie lettre montre donc comment elle arrive. Pour utiliser le système de test, définissez",
+    first1b: "avec une clé d'un compte sur ce système :",
+    first2: "Si ePost refuse une lettre, la lettre affiche le motif d'ePost et peut être envoyée à nouveau.",
+    postRolesP: "Les membres et le comptable ne voient pas le bouton. Une démo publique ne peut pas envoyer.",
+  },
+  it: {
+    metaTitle: "Documentazione chohle: Lettere",
+    metaDescription: "Scrivi in chohle una lettera postale a un cliente: un PDF per una busta svizzera con finestra, con modelli e, se vuoi, l'invio tramite ePost.",
+    h1: "Lettere",
+    introP1: "Una lettera a un cliente, scritta in chohle e stampata da te: l'indirizzo si trova dove c'è la finestra di una busta svizzera, il tuo logo, il tuo indirizzo e i tuoi contatti sono in cima al foglio, e la lettera resta archiviata presso il cliente.",
+    introP2: "Scarichi il PDF, lo stampi e lo spedisci. Oppure, con un conto ePost, chohle consegna la lettera a ePost, che la stampa e la spedisce per te (vedi",
+    introLink: "Inviare per posta",
+    whereH2: "Dove si trova",
+    where: [
+      { t: "Barra laterale > E-mail > Lettere", d: "tutte le lettere, la più recente per prima." },
+      { t: "Impostazioni > Modelli di lettera", d: "(admin) scrivere, modificare ed eliminare modelli." },
+      { t: "Cliente > Lettere", d: "le lettere a quel cliente, e" },
+    ],
+    newLetter: "Nuova lettera",
+    writingH2: "Scrivere una lettera",
+    writingP: "chiede il cliente e apre l'editor con una bozza:",
+    colField: "Campo",
+    colFrom: "Proviene da",
+    fields: [
+      { f: "Destinatario", d: "Nome, persona di contatto e indirizzo del cliente. Modificabile." },
+      { f: "Lingua", d: "La lingua del cliente. Decide come viene scritta la data." },
+      { f: "Data", d: "Oggi." },
+      { f: "Formula di saluto", d: "La formula abituale in quella lingua («Freundliche Grüsse»)." },
+      { f: "Busta", d: "C5 (il foglio piegato una volta; viene stampato un segno di piega) o C4 (non piegato)." },
+      { f: "Finestra", d: "A sinistra o a destra. L'intestazione si sposta sull'altro lato." },
+    ],
+    copiedP: "Il destinatario viene copiato sulla lettera. Modificarlo lì non modifica il cliente, e modificare il cliente in seguito non modifica la lettera.",
+    previewP: "L'anteprima accanto al modulo è il vero PDF e segue ciò che scrivi.",
+    signatureP: "Sotto la formula di saluto il PDF lascia spazio per una firma a mano, poi stampa il nome dal tuo profilo aziendale.",
+    draftH2: "Bozza e conclusa",
+    draftP1: "Una bozza può essere modificata ed eliminata.",
+    finish: "Concludi lettera",
+    draftP2: "salva il PDF com'è in quel momento. Una lettera conclusa non può più essere modificata né eliminata: è la traccia di ciò che è partito, anche se in seguito cambiano il logo, il tuo indirizzo o il cliente.",
+    download: "Scarica PDF",
+    draftP3: "restituisce sempre quel file salvato.",
+    templatesH2: "Modelli",
+    templatesP1: "Un modello contiene un oggetto, un testo e una formula di saluto sotto un nome. Scrivine uno sotto",
+    templatesPath: "Impostazioni > Modelli di lettera",
+    templatesP2: ", oppure usa",
+    saveTemplate: "Salva come modello",
+    templatesP3: "nell'editor della lettera. Applicare un modello a una bozza compila questi campi e sostituisce:",
+    colPlaceholder: "Segnaposto",
+    colBecomes: "Diventa",
+    placeholders: ["Il nome del cliente", "La persona di contatto, altrimenti il nome del cliente", "La data della lettera", "Il tuo nome o la tua azienda"],
+    templatesAfterP: "Il testo resta modificabile in seguito.",
+    windowH2: "La posizione della finestra",
+    windowP: "Il destinatario viene stampato nel campo dell'indirizzo che ePost, il servizio lettere della Posta Svizzera, documenta per le lettere A4: 64 × 30 mm, a 52 mm dall'alto, a 20 mm dal bordo sinistro per una finestra a sinistra e a 117 mm per una a destra. Un indirizzo che non ci sta viene composto in caratteri più piccoli. Le buste sono diverse tra loro: stampa una lettera e tienila contro la tua busta prima di inviarne una serie.",
+    rolesH2: "Chi può fare cosa",
+    rolesP: "In modalità azienda admin e membri scrivono lettere; il contabile può leggerle e aprire il PDF.",
+    postH2: "Inviare per posta",
+    wipTitle: "Lavori in corso",
+    wipText: "Questa funzione è costruita sull'API pubblicata di ePost ed è stata provata solo contro un server sostitutivo. Nessuna lettera è ancora passata da ePost, né sul sistema di test né su quello reale. Se hai un conto aziendale ePost, provala prima sul sistema di test e segnala ciò che vedi.",
+    postP1: "ePost (ePost Service AG, il servizio lettere della Posta Svizzera) stampa una lettera, la imbusta e la spedisce.",
+    postBills: "ePost addebita ogni lettera",
+    postP2: "al tuo conto ePost. Prima che tu confermi, la finestra di dialogo mostra il prezzo che ePost indica per questa lettera e questa affrancatura.",
+    setupP: "Da configurare una volta:",
+    setup1a: "Apri un conto aziendale su",
+    setup1b: "e aggiungi",
+    setup1c: ". ePost conferma prima il tuo indirizzo per posta.",
+    setup2a: "Sotto",
+    setup2Path: "User > Public API key management",
+    setup2b: ", crea una chiave con il ruolo",
+    setup3a: "Imposta",
+    setup3b: "su quella chiave e riavvia chohle.",
+    sendP1: "Una lettera conclusa mostra allora",
+    sendLabel: "Invia per posta",
+    sendP2: "a un admin. Scegli Posta A, Posta B o Raccomandata e confermi. chohle invia a ePost il PDF salvato, l'indirizzo del destinatario, il formato della busta e il lato della finestra, solo su carta. La lettera mostra poi quando è stata inviata e il suo stato;",
+    checkStatus: "Controlla lo stato",
+    sendP3: "chiede di nuovo a ePost. Una lettera parte una sola volta; una che ePost ha rifiutato può essere inviata di nuovo.",
+    unclearP1: "Se la consegna termina senza risposta (un timeout, o il server fermato nel frattempo), chohle non può sapere se ePost ha la lettera. Resta allora bloccata e lo dice. Controlla nel tuo conto ePost: se la lettera non c'è,",
+    release: "Non è da ePost: sblocca",
+    unclearP2: "la sblocca perché possa essere inviata di nuovo.",
+    firstH3: "Prima della prima lettera vera",
+    first1a: "Inviane una a te stesso. Sul sistema di test ePost non stampa nulla, quindi solo una lettera vera mostra come arriva. Per usare il sistema di test, imposta",
+    first1b: "con una chiave di un conto su quel sistema:",
+    first2: "Se ePost rifiuta una lettera, la lettera mostra il motivo di ePost e può essere inviata di nuovo.",
+    postRolesP: "I membri e il contabile non vedono il pulsante. Una demo pubblica non può inviare.",
+  },
+} as const;
+const c = content[lang] ?? content.en;
+
+const placeholderNames = ["{customer}", "{contact}", "{date}", "{sender}"];
+const placeholders = placeholderNames.map((name, i) => ({ name, desc: c.placeholders[i] }));
+const glue = (s: string) => (s.startsWith(",") || s.startsWith(".") ? "" : " ");
+---
+
+<DocsLayout title={c.metaTitle} description={c.metaDescription}>
+  <h1>{c.h1}</h1>
+  <p>{c.introP1}</p>
+  <p>{c.introP2} <a href="#sending-by-post">{c.introLink}</a>).</p>
+
+  <h2 id="where">{c.whereH2}</h2>
+  <ul>
+    <li><strong>{c.where[0].t}:</strong> {c.where[0].d}</li>
+    <li><strong>{c.where[1].t}:</strong> {c.where[1].d}</li>
+    <li><strong>{c.where[2].t}:</strong> {c.where[2].d} <strong>{c.newLetter}</strong>.</li>
+  </ul>
+
+  <h2 id="writing">{c.writingH2}</h2>
+  <p><strong>{c.newLetter}</strong> {c.writingP}</p>
+  <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
+    <table class="w-full border-collapse text-left text-sm/6">
+      <thead>
+        <tr class="border-b border-mauve-950/10 text-mauve-950 dark:border-white/10 dark:text-white">
+          <th class="px-4 py-3 font-medium">{c.colField}</th>
+          <th class="px-4 py-3 font-medium">{c.colFrom}</th>
+        </tr>
+      </thead>
+      <tbody class="text-mauve-700 dark:text-mauve-400">
+        {c.fields.map((row) => (
+          <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+            <td class="px-4 py-3 align-top text-mauve-950 dark:text-white">{row.f}</td>
+            <td class="px-4 py-3 align-top">{row.d}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>{c.copiedP}</p>
+  <p>{c.previewP}</p>
+  <p>{c.signatureP}</p>
+
+  <h2 id="draft-and-finished">{c.draftH2}</h2>
+  <p>{c.draftP1} <strong>{c.finish}</strong> {c.draftP2} <strong>{c.download}</strong> {c.draftP3}</p>
+
+  <h2 id="templates">{c.templatesH2}</h2>
+  <p>{c.templatesP1} <strong>{c.templatesPath}</strong>{c.templatesP2} <strong>{c.saveTemplate}</strong> {c.templatesP3}</p>
+  <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
+    <table class="w-full border-collapse text-left text-sm/6">
+      <thead>
+        <tr class="border-b border-mauve-950/10 text-mauve-950 dark:border-white/10 dark:text-white">
+          <th class="px-4 py-3 font-medium">{c.colPlaceholder}</th>
+          <th class="px-4 py-3 font-medium">{c.colBecomes}</th>
+        </tr>
+      </thead>
+      <tbody class="text-mauve-700 dark:text-mauve-400">
+        {placeholders.map((p) => (
+          <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+            <td class="px-4 py-3 align-top"><code class="rounded bg-mauve-950/5 px-1.5 py-0.5 font-mono text-[0.85em] text-mauve-950 dark:bg-white/10 dark:text-white">{p.name}</code></td>
+            <td class="px-4 py-3 align-top">{p.desc}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>{c.templatesAfterP}</p>
+
+  <h2 id="window-position">{c.windowH2}</h2>
+  <p>{c.windowP}</p>
+
+  <h2 id="roles">{c.rolesH2}</h2>
+  <p>{c.rolesP}</p>
+
+  <h2 id="sending-by-post">{c.postH2}</h2>
+  <div class="not-prose my-6 flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm/6 text-amber-900 ring-1 ring-amber-500/20 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-400/20">
+    <svg class="mt-0.5 size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
+    <p><strong class="font-semibold">{c.wipTitle}.</strong> {c.wipText}</p>
+  </div>
+  <p>{c.postP1} <strong>{c.postBills}</strong> {c.postP2}</p>
+  <p>{c.setupP}</p>
+  <ol>
+    <li>{c.setup1a} <a href="https://app.epost.ch">app.epost.ch</a> {c.setup1b} <strong>SmartSend</strong>{c.setup1c}</li>
+    <li>{c.setup2a} <strong>{c.setup2Path}</strong>{glue(c.setup2b)}{c.setup2b} <strong>SmartSend</strong>.</li>
+    <li>{c.setup3a} <code>NUXT_EPOST_API_KEY</code> {c.setup3b}</li>
+  </ol>
+  <p>{c.sendP1} <strong>{c.sendLabel}</strong>{glue(c.sendP2)}{c.sendP2} <strong>{c.checkStatus}</strong> {c.sendP3}</p>
+  <p>{c.unclearP1} <strong>{c.release}</strong> {c.unclearP2}</p>
+
+  <h3 id="before-the-first-letter">{c.firstH3}</h3>
+  <ul>
+    <li>{c.first1a} <code>NUXT_EPOST_BASE_URL</code> {c.first1b}</li>
+    <li>{c.first2}</li>
+  </ul>
+  <CodeBlock prompt={false} label=".env" code={`NUXT_EPOST_API_KEY=<your key>
+NUXT_EPOST_BASE_URL=https://api-test.klara-epost.tech`} />
+  <p>{c.postRolesP}</p>
+</DocsLayout>

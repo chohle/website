@@ -31,6 +31,13 @@ import DocEnvironmentVariables from "../../components/docs/DocEnvironmentVariabl
 import DocBackups from "../../components/docs/DocBackups.astro";
 import DocDemoMode from "../../components/docs/DocDemoMode.astro";
 import DocAssistant from "../../components/docs/DocAssistant.astro";
+import DocUpgrading from "../../components/docs/DocUpgrading.astro";
+import DocLetters from "../../components/docs/DocLetters.astro";
+import DocTeam from "../../components/docs/DocTeam.astro";
+import DocSignIn from "../../components/docs/DocSignIn.astro";
+import DocHistory from "../../components/docs/DocHistory.astro";
+import DocMcp from "../../components/docs/DocMcp.astro";
+import DocChangelog from "../../components/docs/DocChangelog.astro";
 
 // One catch-all route renders every localized non-home page. getStaticPaths
 // emits the language-translated slug for each canonical path; the matching
@@ -77,6 +84,13 @@ const COMPONENTS: Record<string, any> = {
   "/docs/backups": DocBackups,
   "/docs/demo-mode": DocDemoMode,
   "/docs/assistant": DocAssistant,
+  "/docs/upgrading": DocUpgrading,
+  "/docs/letters": DocLetters,
+  "/docs/team": DocTeam,
+  "/docs/sign-in": DocSignIn,
+  "/docs/history": DocHistory,
+  "/docs/mcp": DocMcp,
+  "/docs/changelog": DocChangelog,
 };
 
 const { canonical, lang } = Astro.props as { canonical: string; lang: Lang };

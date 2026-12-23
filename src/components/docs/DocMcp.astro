@@ -1,0 +1,315 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { getLangFromUrl } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  en: {
+    metaTitle: "chohle docs: MCP server",
+    metaDescription: "Connect an AI assistant you already use to your chohle books through the Model Context Protocol.",
+    h1: "MCP server",
+    intro1: "chohle can act as a",
+    intro2: "server. An AI assistant you already use (Claude, an IDE, any MCP client) can then read your books and draft records for you, without a model running on your server. It is the alternative to the built-in assistant for people who do not want to host a local LLM.",
+    offNote: "It is off until you create an access token. It is not available in demo mode.",
+    enableH2: "Turning it on",
+    step1a: "Open",
+    settingsPath: "Settings > MCP access",
+    step2a: "Create a token. Give it a name (one per device or client) and choose what it may do:",
+    scopeRead: "Read only",
+    step2or: "or",
+    scopeWrite: "Read, create and change",
+    step3: "Copy the token. It is shown once; chohle keeps only a hash of it.",
+    step4a: "Add the server to your client. The address is",
+    step4b: "and the token goes in the header",
+    claudeCodeP: "For Claude Code, this command adds the server:",
+    otherClientsP: "Other clients take the same two things, an HTTP server address and a header, in their own configuration format.",
+    revokeP: "Revoking a token in Settings locks its client out at once. Revoke all tokens and MCP access is off again.",
+    canH2: "What a client can do",
+    canP: "The tools are the ones the built-in assistant has.",
+    matrixCols: { entity: "Entity", read: "Read", create: "Create", edit: "Change" },
+    entityNames: {
+      customers: "Customers",
+      invoices: "Invoices",
+      quotes: "Quotes",
+      articles: "Articles",
+      signatures: "Signatures",
+      expenses: "Expenses",
+      income: "Income",
+      categories: "Categories",
+      overview: "Overview",
+    },
+    matrixNote: "Create and Change need a token that may write.",
+    rules: [
+      { t: "Nothing can be deleted and no email can be sent", d: "There are no such tools." },
+      { t: "Invoices and quotes are created as drafts", d: "Sending stays a step you take in the app." },
+      { t: "Every write is validated", d: "by the same code the app uses, and recorded in the History under" },
+    ],
+    diffH2: "How this differs from the built-in assistant",
+    diffP1: "The built-in assistant shows an Approve / Cancel card before anything is saved. Over MCP there is no such card in chohle: a write tool saves when it is called. The confirmation step is your MCP client's own, which asks before it runs a tool. If you want to be sure nothing is written, use a read-only token.",
+    diffP2: "Your data leaves your server when a client reads it: whatever a tool returns is sent to the model your client uses. With a local LLM and the built-in assistant it does not.",
+    securityH2: "Security",
+    securityItems: [
+      "The endpoint accepts only a valid access token. The login session is not used, so a web page you visit cannot reach it through your browser.",
+      "Tokens are 256 bits of randomness and are stored hashed.",
+      "Requests are rate limited (120 a minute per client address).",
+      "Use it over HTTPS only; the token travels in a header.",
+    ],
+    techH2: "Technical notes",
+    tech1a: "Transport: Streamable HTTP, stateless. Each",
+    tech1b: "carries one JSON-RPC message (or a batch) and receives a JSON answer. There is no session and no server-sent stream, so",
+    tech1c: "answers 405.",
+    tech2: "Supported methods:",
+  },
+  de: {
+    metaTitle: "chohle Doku: MCP-Server",
+    metaDescription: "Verbinde einen KI-Assistenten, den du bereits nutzt, über das Model Context Protocol mit deiner chohle-Buchhaltung.",
+    h1: "MCP-Server",
+    intro1: "chohle kann als",
+    intro2: "-Server arbeiten. Ein KI-Assistent, den du bereits nutzt (Claude, eine IDE, ein beliebiger MCP-Client), kann dann deine Buchhaltung lesen und Einträge für dich entwerfen, ohne dass auf deinem Server ein Modell läuft. Das ist die Alternative zum eingebauten Assistenten für alle, die kein lokales LLM betreiben wollen.",
+    offNote: "Er ist aus, bis du ein Zugriffstoken erstellst. Im Demo-Modus ist er nicht verfügbar.",
+    enableH2: "Einschalten",
+    step1a: "Öffne",
+    settingsPath: "Einstellungen > MCP-Zugriff",
+    step2a: "Erstelle ein Token. Gib ihm einen Namen (eines pro Gerät oder Client) und wähle, was es darf:",
+    scopeRead: "Nur lesen",
+    step2or: "oder",
+    scopeWrite: "Lesen, erstellen und ändern",
+    step3: "Kopiere das Token. Es wird einmal angezeigt; chohle behält nur einen Hash davon.",
+    step4a: "Trage den Server in deinem Client ein. Die Adresse ist",
+    step4b: "und das Token gehört in den Header",
+    claudeCodeP: "Für Claude Code fügt dieser Befehl den Server hinzu:",
+    otherClientsP: "Andere Clients brauchen dieselben zwei Angaben, die Adresse eines HTTP-Servers und einen Header, in ihrem eigenen Konfigurationsformat.",
+    revokeP: "Widerrufst du ein Token in den Einstellungen, ist sein Client sofort ausgesperrt. Widerrufe alle Token und der MCP-Zugriff ist wieder aus.",
+    canH2: "Was ein Client tun kann",
+    canP: "Die Werkzeuge sind dieselben, die der eingebaute Assistent hat.",
+    matrixCols: { entity: "Bereich", read: "Lesen", create: "Erstellen", edit: "Ändern" },
+    entityNames: {
+      customers: "Kunden",
+      invoices: "Rechnungen",
+      quotes: "Offerten",
+      articles: "Artikel",
+      signatures: "Signaturen",
+      expenses: "Ausgaben",
+      income: "Einnahmen",
+      categories: "Kategorien",
+      overview: "Übersicht",
+    },
+    matrixNote: "Erstellen und Ändern brauchen ein Token mit Schreibrecht.",
+    rules: [
+      { t: "Nichts kann gelöscht und keine E-Mail gesendet werden", d: "Solche Werkzeuge gibt es nicht." },
+      { t: "Rechnungen und Offerten entstehen als Entwürfe", d: "Das Senden bleibt ein Schritt, den du in der App machst." },
+      { t: "Jeder Schreibvorgang wird geprüft", d: "vom selben Code, den die App verwendet, und im Verlauf festgehalten unter" },
+    ],
+    diffH2: "Der Unterschied zum eingebauten Assistenten",
+    diffP1: "Der eingebaute Assistent zeigt eine Karte mit Bestätigen / Abbrechen, bevor etwas gespeichert wird. Über MCP gibt es in chohle keine solche Karte: Ein Schreibwerkzeug speichert, sobald es aufgerufen wird. Die Bestätigung ist die deines MCP-Clients, der fragt, bevor er ein Werkzeug ausführt. Wenn du sicher sein willst, dass nichts geschrieben wird, verwende ein Token, das nur lesen darf.",
+    diffP2: "Deine Daten verlassen deinen Server, wenn ein Client sie liest: Was ein Werkzeug zurückgibt, geht an das Modell, das dein Client verwendet. Mit einem lokalen LLM und dem eingebauten Assistenten tun sie das nicht.",
+    securityH2: "Sicherheit",
+    securityItems: [
+      "Der Endpunkt nimmt nur ein gültiges Zugriffstoken an. Die Login-Sitzung wird nicht verwendet, eine Webseite, die du besuchst, kann ihn also nicht über deinen Browser erreichen.",
+      "Token bestehen aus 256 Bit Zufall und werden als Hash gespeichert.",
+      "Anfragen sind begrenzt (120 pro Minute und Client-Adresse).",
+      "Verwende ihn nur über HTTPS; das Token reist in einem Header.",
+    ],
+    techH2: "Technische Hinweise",
+    tech1a: "Transport: Streamable HTTP, zustandslos. Jedes",
+    tech1b: "trägt eine JSON-RPC-Nachricht (oder einen Batch) und erhält eine JSON-Antwort. Es gibt keine Sitzung und keinen vom Server gesendeten Stream, deshalb antwortet",
+    tech1c: "mit 405.",
+    tech2: "Unterstützte Methoden:",
+  },
+  fr: {
+    metaTitle: "Doc chohle: Serveur MCP",
+    metaDescription: "Connectez un assistant IA que vous utilisez déjà à votre comptabilité chohle via le Model Context Protocol.",
+    h1: "Serveur MCP",
+    intro1: "chohle peut servir de serveur",
+    intro2: ". Un assistant IA que vous utilisez déjà (Claude, un IDE, tout client MCP) peut alors lire votre comptabilité et préparer des enregistrements pour vous, sans qu'un modèle tourne sur votre serveur. C'est l'alternative à l'assistant intégré pour ceux qui ne veulent pas héberger un LLM local.",
+    offNote: "Il est désactivé tant que vous n'avez pas créé de jeton d'accès. Il n'est pas disponible en mode démo.",
+    enableH2: "L'activer",
+    step1a: "Ouvrez",
+    settingsPath: "Paramètres > Accès MCP",
+    step2a: "Créez un jeton. Donnez-lui un nom (un par appareil ou client) et choisissez ce qu'il peut faire :",
+    scopeRead: "Lecture seule",
+    step2or: "ou",
+    scopeWrite: "Lire, créer et modifier",
+    step3: "Copiez le jeton. Il est affiché une seule fois ; chohle n'en garde qu'un hash.",
+    step4a: "Ajoutez le serveur à votre client. L'adresse est",
+    step4b: "et le jeton va dans l'en-tête",
+    claudeCodeP: "Pour Claude Code, cette commande ajoute le serveur :",
+    otherClientsP: "Les autres clients demandent les deux mêmes éléments, une adresse de serveur HTTP et un en-tête, dans leur propre format de configuration.",
+    revokeP: "Révoquer un jeton dans les paramètres bloque aussitôt son client. Révoquez tous les jetons et l'accès MCP est de nouveau désactivé.",
+    canH2: "Ce qu'un client peut faire",
+    canP: "Les outils sont ceux de l'assistant intégré.",
+    matrixCols: { entity: "Entité", read: "Lire", create: "Créer", edit: "Modifier" },
+    entityNames: {
+      customers: "Clients",
+      invoices: "Factures",
+      quotes: "Offres",
+      articles: "Articles",
+      signatures: "Signatures",
+      expenses: "Dépenses",
+      income: "Revenus",
+      categories: "Catégories",
+      overview: "Vue d'ensemble",
+    },
+    matrixNote: "Créer et Modifier demandent un jeton avec droit d'écriture.",
+    rules: [
+      { t: "Rien ne peut être supprimé et aucun e-mail ne peut être envoyé", d: "Ces outils n'existent pas." },
+      { t: "Les factures et les offres sont créées comme brouillons", d: "L'envoi reste une étape que vous faites dans l'application." },
+      { t: "Chaque écriture est validée", d: "par le même code que l'application, et consignée dans l'historique sous" },
+    ],
+    diffH2: "La différence avec l'assistant intégré",
+    diffP1: "L'assistant intégré affiche une carte Approuver / Annuler avant tout enregistrement. Par MCP, chohle n'affiche pas de telle carte : un outil d'écriture enregistre dès qu'il est appelé. La confirmation est celle de votre client MCP, qui demande avant d'exécuter un outil. Si vous voulez être sûr que rien n'est écrit, utilisez un jeton en lecture seule.",
+    diffP2: "Vos données quittent votre serveur quand un client les lit : tout ce qu'un outil renvoie est transmis au modèle utilisé par votre client. Avec un LLM local et l'assistant intégré, ce n'est pas le cas.",
+    securityH2: "Sécurité",
+    securityItems: [
+      "Le point d'accès n'accepte qu'un jeton d'accès valide. La session de connexion n'est pas utilisée, une page web que vous visitez ne peut donc pas l'atteindre par votre navigateur.",
+      "Les jetons comptent 256 bits d'aléa et sont stockés sous forme de hash.",
+      "Les requêtes sont limitées (120 par minute et par adresse de client).",
+      "Utilisez-le uniquement en HTTPS ; le jeton voyage dans un en-tête.",
+    ],
+    techH2: "Notes techniques",
+    tech1a: "Transport : Streamable HTTP, sans état. Chaque",
+    tech1b: "porte un message JSON-RPC (ou un lot) et reçoit une réponse JSON. Il n'y a ni session ni flux envoyé par le serveur, donc",
+    tech1c: "répond 405.",
+    tech2: "Méthodes prises en charge :",
+  },
+  it: {
+    metaTitle: "Documentazione chohle: Server MCP",
+    metaDescription: "Collega un assistente IA che usi già alla tua contabilità chohle tramite il Model Context Protocol.",
+    h1: "Server MCP",
+    intro1: "chohle può funzionare come server",
+    intro2: ". Un assistente IA che usi già (Claude, un IDE, qualsiasi client MCP) può allora leggere la tua contabilità e preparare registrazioni per te, senza che un modello giri sul tuo server. È l'alternativa all'assistente integrato per chi non vuole ospitare un LLM locale.",
+    offNote: "È disattivato finché non crei un token di accesso. Non è disponibile in modalità demo.",
+    enableH2: "Attivarlo",
+    step1a: "Apri",
+    settingsPath: "Impostazioni > Accesso MCP",
+    step2a: "Crea un token. Dagli un nome (uno per dispositivo o client) e scegli cosa può fare:",
+    scopeRead: "Sola lettura",
+    step2or: "oppure",
+    scopeWrite: "Leggere, creare e modificare",
+    step3: "Copia il token. Viene mostrato una sola volta; chohle ne conserva solo un hash.",
+    step4a: "Aggiungi il server al tuo client. L'indirizzo è",
+    step4b: "e il token va nell'intestazione",
+    claudeCodeP: "Per Claude Code, questo comando aggiunge il server:",
+    otherClientsP: "Gli altri client richiedono le stesse due cose, un indirizzo di server HTTP e un'intestazione, nel proprio formato di configurazione.",
+    revokeP: "Revocare un token nelle impostazioni blocca subito il suo client. Revoca tutti i token e l'accesso MCP è di nuovo disattivato.",
+    canH2: "Cosa può fare un client",
+    canP: "Gli strumenti sono quelli dell'assistente integrato.",
+    matrixCols: { entity: "Entità", read: "Leggere", create: "Creare", edit: "Modificare" },
+    entityNames: {
+      customers: "Clienti",
+      invoices: "Fatture",
+      quotes: "Offerte",
+      articles: "Articoli",
+      signatures: "Firme",
+      expenses: "Spese",
+      income: "Entrate",
+      categories: "Categorie",
+      overview: "Panoramica",
+    },
+    matrixNote: "Creare e Modificare richiedono un token con diritto di scrittura.",
+    rules: [
+      { t: "Nulla può essere eliminato e nessuna e-mail può essere inviata", d: "Questi strumenti non esistono." },
+      { t: "Fatture e offerte vengono create come bozze", d: "L'invio resta un passo che fai nell'app." },
+      { t: "Ogni scrittura viene convalidata", d: "dallo stesso codice usato dall'app, e registrata nella cronologia sotto" },
+    ],
+    diffH2: "La differenza rispetto all'assistente integrato",
+    diffP1: "L'assistente integrato mostra una scheda Approva / Annulla prima che qualcosa venga salvato. Tramite MCP in chohle questa scheda non c'è: uno strumento di scrittura salva quando viene chiamato. La conferma è quella del tuo client MCP, che chiede prima di eseguire uno strumento. Se vuoi essere sicuro che non venga scritto nulla, usa un token di sola lettura.",
+    diffP2: "I tuoi dati lasciano il tuo server quando un client li legge: tutto ciò che uno strumento restituisce viene inviato al modello usato dal tuo client. Con un LLM locale e l'assistente integrato questo non succede.",
+    securityH2: "Sicurezza",
+    securityItems: [
+      "L'endpoint accetta solo un token di accesso valido. La sessione di login non viene usata, quindi una pagina web che visiti non può raggiungerlo tramite il tuo browser.",
+      "I token hanno 256 bit di casualità e sono salvati come hash.",
+      "Le richieste sono limitate (120 al minuto per indirizzo del client).",
+      "Usalo solo tramite HTTPS; il token viaggia in un'intestazione.",
+    ],
+    techH2: "Note tecniche",
+    tech1a: "Trasporto: Streamable HTTP, senza stato. Ogni",
+    tech1b: "porta un messaggio JSON-RPC (o un batch) e riceve una risposta JSON. Non c'è sessione né flusso inviato dal server, quindi",
+    tech1c: "risponde 405.",
+    tech2: "Metodi supportati:",
+  },
+} as const;
+const c = content[lang] ?? content.en;
+
+const matrix = [
+  { key: "customers", read: true, create: true, edit: true },
+  { key: "invoices", read: true, create: true, edit: true },
+  { key: "quotes", read: true, create: true, edit: true },
+  { key: "articles", read: true, create: true, edit: true },
+  { key: "signatures", read: true, create: true, edit: true },
+  { key: "expenses", read: true, create: true, edit: false },
+  { key: "income", read: false, create: true, edit: false },
+  { key: "categories", read: true, create: false, edit: false },
+  { key: "overview", read: true, create: false, edit: false },
+] as const;
+const cell = (on: boolean) => (on ? "✓" : "");
+---
+
+<DocsLayout title={c.metaTitle} description={c.metaDescription}>
+  <h1>{c.h1}</h1>
+  <p>{c.intro1} <a href="https://modelcontextprotocol.io">Model Context Protocol</a>{/^[.-]/.test(c.intro2) ? "" : " "}{c.intro2}</p>
+  <p><strong>{c.offNote}</strong></p>
+
+  <h2 id="turn-it-on">{c.enableH2}</h2>
+  <ol>
+    <li>{c.step1a} <strong>{c.settingsPath}</strong>.</li>
+    <li>{c.step2a} <strong>{c.scopeRead}</strong> {c.step2or} <strong>{c.scopeWrite}</strong>.</li>
+    <li>{c.step3}</li>
+    <li>{c.step4a} <code>{"https://<your domain>/mcp"}</code> {c.step4b} <code>{"Authorization: Bearer <token>"}</code>.</li>
+  </ol>
+  <p>{c.claudeCodeP}</p>
+  <CodeBlock prompt={false} label="bash" code={`claude mcp add --transport http chohle https://<your domain>/mcp \\
+  --header "Authorization: Bearer <token>"`} />
+  <p>{c.otherClientsP}</p>
+  <p>{c.revokeP}</p>
+
+  <h2 id="what-a-client-can-do">{c.canH2}</h2>
+  <p>{c.canP}</p>
+  <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
+    <table class="w-full border-collapse text-left text-sm/6">
+      <thead>
+        <tr class="border-b border-mauve-950/10 text-mauve-950 dark:border-white/10 dark:text-white">
+          <th class="px-4 py-3 font-medium">{c.matrixCols.entity}</th>
+          <th class="px-4 py-3 text-center font-medium">{c.matrixCols.read}</th>
+          <th class="px-4 py-3 text-center font-medium">{c.matrixCols.create}</th>
+          <th class="px-4 py-3 text-center font-medium">{c.matrixCols.edit}</th>
+        </tr>
+      </thead>
+      <tbody class="text-mauve-700 dark:text-mauve-400">
+        {matrix.map((row) => (
+          <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+            <td class="px-4 py-3">{c.entityNames[row.key]}</td>
+            <td class="px-4 py-3 text-center text-mauve-950 dark:text-white">{cell(row.read)}</td>
+            <td class="px-4 py-3 text-center text-mauve-950 dark:text-white">{cell(row.create)}</td>
+            <td class="px-4 py-3 text-center text-mauve-950 dark:text-white">{cell(row.edit)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>{c.matrixNote}</p>
+  <ul>
+    <li><strong>{c.rules[0].t}.</strong> {c.rules[0].d}</li>
+    <li><strong>{c.rules[1].t}.</strong> {c.rules[1].d}</li>
+    <li><strong>{c.rules[2].t}</strong> {c.rules[2].d} <code>{"mcp:<token name>"}</code>.</li>
+  </ul>
+
+  <h2 id="difference">{c.diffH2}</h2>
+  <p>{c.diffP1}</p>
+  <p>{c.diffP2}</p>
+
+  <h2 id="security">{c.securityH2}</h2>
+  <ul>
+    {c.securityItems.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+
+  <h2 id="technical-notes">{c.techH2}</h2>
+  <ul>
+    <li>{c.tech1a} <code>POST /mcp</code> {c.tech1b} <code>GET /mcp</code> {c.tech1c}</li>
+    <li>{c.tech2} <code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>.</li>
+  </ul>
+</DocsLayout>

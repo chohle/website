@@ -1,0 +1,411 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { getLangFromUrl } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  en: {
+    metaTitle: "chohle docs: Signing in securely",
+    metaDescription: "Two-factor sign-in with an authenticator app, the list of signed-in devices, and sign-in with Google or Microsoft.",
+    h1: "Signing in securely",
+    intro: "Three things protect an account beyond its password: two-factor sign-in with an authenticator app, a list of the devices that are signed in, and sign-in with the Google or Microsoft account of your organisation. None of them is available in demo mode.",
+    tfaH2: "Two-factor sign-in",
+    tfaP: "With two-factor sign-in, the password alone is not enough: signing in also needs a six-digit code from an authenticator app on your phone. It works for a single owner and for every user in company mode. It is off by default and each account switches it on for itself.",
+    tfaSetupH3: "Setting it up",
+    tfaSetup: [
+      "Open <strong>Profile > Two-factor sign-in</strong> and choose <strong>Set up</strong>.",
+      "Scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Aegis and others), or type the key in by hand.",
+      "Enter the code the app shows. Only then is it switched on.",
+      "Save the eight recovery codes. They are shown once.",
+    ],
+    tfaSecret: "The server needs <code>CHOHLE_SECRET</code>, because the key shared with the app is stored encrypted.",
+    tfaLoginH3: "Signing in",
+    tfaLogin: "After the password, the login page asks for the code. Each code works once, and a wrong code counts as a failed attempt for the login throttle.",
+    tfaLostH3: "Lost phone",
+    tfaLost: [
+      "<strong>Recovery code:</strong> type one instead of the app's code. Each works once.",
+      "<strong>In company mode:</strong> an admin opens <strong>Settings > Team</strong> and chooses <strong>Reset two-factor</strong> for the user, who then signs in with the password alone. An admin cannot reset their own this way. That needs the password, in the profile.",
+      "<strong>Sole admin with no recovery codes left:</strong> run the admin command on the server with <code>--reset</code>, with the login name of the locked-out account. It sets a new password and switches two-factor sign-in off for that account. The account can then set it up again.",
+    ],
+    tfaRequireH3: "Requiring it for everyone",
+    tfaRequire: "In <strong>Settings > Team</strong> an admin can switch on <strong>Require two-factor sign-in for everyone</strong>. The admin has to have set it up for their own account first. From then on, an account without it can open nothing but its profile until the setup is done. A newly invited user does it right after choosing a password. While it is required, nobody can switch their own off.",
+    tfaOffH3: "Switching it off",
+    tfaOff: "<strong>Profile > Two-factor sign-in > Switch off</strong>, confirmed with the password. This also deletes the recovery codes.",
+    tfaNotes: [
+      "The codes follow the open TOTP standard (RFC 6238), so any authenticator app works and nothing is sent to an outside service.",
+      "The server's clock must be roughly right. Codes from 30 seconds earlier or later are still accepted.",
+      "Recovery codes are stored hashed and cannot be shown again. To get new ones, switch two-factor off and set it up again. Where it is required you cannot switch it off yourself: ask another admin to reset yours in <strong>Settings > Team</strong>, or, as the only admin, lift the requirement for a moment.",
+      "MCP access tokens are not affected: a token is its own credential.",
+    ],
+    devH2: "Signed-in devices",
+    devP: "Every sign-in is a session the server knows about. Under <strong>Profile > Signed-in devices</strong> each account sees where it is signed in: the browser and system, the address, when it signed in and when it was last active.",
+    devEndH3: "Ending sessions",
+    devEnd: [
+      "<strong>Sign out</strong> next to a session ends that one.",
+      "<strong>Sign out everywhere else</strong> ends all but the browser you are using.",
+      "Signing out normally ends the session on the server too, so a copy of the browser's cookie is worthless afterwards.",
+      "Changing the password ends every other session of the account.",
+      "A disabled or removed account, and <code>chohle admin:create &lt;name&gt; --reset</code>, end all of the account's sessions.",
+    ],
+    devExpire: "A session nobody has used for 30 days ends by itself.",
+    devNewH3: "A sign-in from a new device",
+    devNew1: "When an account signs in from a browser it has not used before, it gets an email naming the device, the address and the time. The very first sign-in of an account sends nothing, and neither does the first one after upgrading to the version that introduced this: there is nothing to compare it with yet.",
+    devNew2: "The email goes to the account's own address. An admin created with <code>chohle admin:create</code> has no address of their own. Theirs goes to the email address in the business profile, so fill that in to get these notices. Without a mail server nothing is sent, and signing in is never delayed by it.",
+    devNew3: "If you get such an email and it was not you: sign in, change your password, choose <strong>Sign out everywhere else</strong>, and set up two-factor sign-in.",
+    devNotes: [
+      "The address shown is the one the server sees. Behind your own reverse proxy, set <code>NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS</code>, or every session shows the proxy's address.",
+      "\"New device\" is decided from the browser's identification, which a browser update changes. An occasional notice after an update is normal. Two machines with the very same browser and system version look alike and count as one, so this is a warning sign, not a guarantee.",
+      "Upgrading to the version that introduced this signs everyone out once.",
+    ],
+    ssoH2: "Sign-in with Google or Microsoft",
+    ssoP: "People can sign in with the Google or Microsoft account of their organisation instead of a password. It is switched on in <code>.env</code>. Nothing has to be set up in the app.",
+    ssoSetupH3: "Setting it up",
+    ssoGoogle: "<strong>Google</strong> (Google Cloud console, \"OAuth client ID\", type \"Web application\"):",
+    ssoMicrosoft: "<strong>Microsoft</strong> (Entra admin center, \"App registrations\", \"Accounts in this organizational directory only\", platform \"Web\"):",
+    ssoRedirect: "The redirect address to register with the provider is your instance's address (<code>NUXT_SITE_URL</code>) followed by <code>/api/auth/sso/google/callback</code> or <code>/api/auth/sso/microsoft/callback</code>.",
+    ssoRestart: "Restart the app. The login page now shows a button per provider (<strong>Sign in with Google</strong>, <strong>Sign in with Microsoft</strong>). If a setting is incomplete, the server log says which one and the button stays away.",
+    ssoWhoH3: "Who gets in",
+    ssoWhoP: "Signing in with a provider never creates an admin, and by default it creates nobody:",
+    ssoWho: [
+      "<strong>An existing account.</strong> The provider confirms an email address. The person is signed in to the account with that address (the address they were invited with, or a username that is the address). An invitation that was still open is accepted by this.",
+      "<strong>A whole domain, if you allow it.</strong> In company mode, with <code>CHOHLE_SSO_DOMAINS=your-company.ch</code>, anyone whose confirmed address is in that domain gets a member account on their first sign-in, without an invitation. Several domains are separated by commas.",
+      "<strong>Everyone else is refused</strong>, and the attempt is in the history.",
+    ],
+    ssoTie1: "After the first sign-in the account is tied to that provider account, not to the address: a changed address at the provider still signs in to the same account, and another provider account that later carries the old address does not. An account is tied to one provider account only, so someone who signed in with Google cannot add Microsoft later.",
+    ssoTie2: "To let a person sign in with a different provider account (a new Google account, or Microsoft instead of Google), an admin disables their account under <strong>Settings > Team</strong> and enables it again. That lifts the tie. The next sign-in with the account's address makes a new one.",
+    ssoNotes: [
+      "<strong>Two-factor still applies.</strong> An account with two-factor sign-in is asked for its code after the provider said yes. Where two-factor is required for everyone, a new account sets it up before anything else.",
+      "<strong>Passwords keep working</strong> next to it. An account created through a domain has no password. An admin can send it a link to set one (<strong>Settings > Team</strong>).",
+      "<strong>To lock someone out, disable the account</strong> rather than removing it. A removed person from an allowed domain would get a new account at the next sign-in.",
+      "<strong>Microsoft needs your directory id.</strong> \"common\" or \"organizations\" would let any Microsoft account in the world try, with an address Microsoft does not vouch for, so they are refused.",
+      "<strong>Google must vouch for the address.</strong> A <code>gmail.com</code> address is Google's own. An address of your domain is accepted only from your organisation's Google Workspace: a private Google account that someone once opened on a company address is refused, because it outlives the mailbox.",
+      "<strong>Microsoft: the sign-in name counts</strong>, which is always in a domain your directory has proven to own. The free-text email field of a directory entry is ignored.",
+      "Only what is needed is asked from the provider: the address and the name. No access to mail, calendar or files. Mailbox sync is a separate connection.",
+    ],
+    notesH3: "Good to know",
+  },
+  de: {
+    metaTitle: "chohle Doku: Sicher anmelden",
+    metaDescription: "Zwei-Faktor-Anmeldung mit einer Authenticator-App, die Liste der angemeldeten Geräte und die Anmeldung mit Google oder Microsoft.",
+    h1: "Sicher anmelden",
+    intro: "Drei Dinge schützen ein Konto über das Passwort hinaus: die Zwei-Faktor-Anmeldung mit einer Authenticator-App, eine Liste der angemeldeten Geräte und die Anmeldung mit dem Google- oder Microsoft-Konto deiner Organisation. Im Demo-Modus ist keines davon verfügbar.",
+    tfaH2: "Zwei-Faktor-Anmeldung",
+    tfaP: "Mit der Zwei-Faktor-Anmeldung reicht das Passwort allein nicht: Für die Anmeldung braucht es zusätzlich einen sechsstelligen Code aus einer Authenticator-App auf deinem Handy. Sie funktioniert für eine einzelne Person und für jeden Benutzer im Firmenmodus. Standardmässig ist sie aus, und jedes Konto schaltet sie für sich selbst ein.",
+    tfaSetupH3: "Einrichten",
+    tfaSetup: [
+      "Öffne <strong>Profil > Zwei-Faktor-Anmeldung</strong> und wähle <strong>Einrichten</strong>.",
+      "Scanne den QR-Code mit einer Authenticator-App (Google Authenticator, Microsoft Authenticator, 1Password, Aegis und andere) oder tippe den Schlüssel von Hand ein.",
+      "Gib den Code ein, den die App anzeigt. Erst dann ist sie eingeschaltet.",
+      "Speichere die acht Wiederherstellungscodes. Sie werden einmal angezeigt.",
+    ],
+    tfaSecret: "Der Server braucht <code>CHOHLE_SECRET</code>, weil der mit der App geteilte Schlüssel verschlüsselt gespeichert wird.",
+    tfaLoginH3: "Anmelden",
+    tfaLogin: "Nach dem Passwort fragt die Anmeldeseite nach dem Code. Jeder Code funktioniert einmal, und ein falscher Code zählt als Fehlversuch für die Anmeldebremse.",
+    tfaLostH3: "Handy verloren",
+    tfaLost: [
+      "<strong>Wiederherstellungscode:</strong> Gib einen davon statt des Codes aus der App ein. Jeder funktioniert einmal.",
+      "<strong>Im Firmenmodus:</strong> Ein Admin öffnet <strong>Einstellungen > Team</strong> und wählt beim Benutzer <strong>Zwei-Faktor zurücksetzen</strong>. Der Benutzer meldet sich danach nur mit dem Passwort an. Ein Admin kann die eigene so nicht zurücksetzen. Dafür braucht es das Passwort, im Profil.",
+      "<strong>Einziger Admin ohne Wiederherstellungscodes:</strong> Führe den Admin-Befehl auf dem Server mit <code>--reset</code> aus, mit dem Benutzernamen des ausgesperrten Kontos. Er setzt ein neues Passwort und schaltet die Zwei-Faktor-Anmeldung für dieses Konto aus. Das Konto kann sie danach wieder einrichten.",
+    ],
+    tfaRequireH3: "Für alle verlangen",
+    tfaRequire: "Unter <strong>Einstellungen > Team</strong> kann ein Admin <strong>Zwei-Faktor-Anmeldung für alle verlangen</strong> einschalten. Der Admin muss sie zuerst für das eigene Konto eingerichtet haben. Von da an kann ein Konto ohne sie nur sein Profil öffnen, bis die Einrichtung erledigt ist. Ein neu eingeladener Benutzer macht das direkt nach der Wahl des Passworts. Solange sie verlangt ist, kann niemand die eigene ausschalten.",
+    tfaOffH3: "Ausschalten",
+    tfaOff: "<strong>Profil > Zwei-Faktor-Anmeldung > Ausschalten</strong>, bestätigt mit dem Passwort. Dabei werden auch die Wiederherstellungscodes gelöscht.",
+    tfaNotes: [
+      "Die Codes folgen dem offenen TOTP-Standard (RFC 6238). Jede Authenticator-App funktioniert, und nichts wird an einen fremden Dienst gesendet.",
+      "Die Uhr des Servers muss ungefähr stimmen. Codes von 30 Sekunden früher oder später werden noch akzeptiert.",
+      "Wiederherstellungscodes werden gehasht gespeichert und können nicht noch einmal angezeigt werden. Für neue schaltest du Zwei-Faktor aus und richtest es neu ein. Wo es verlangt ist, kannst du es nicht selbst ausschalten: Bitte einen anderen Admin, deines unter <strong>Einstellungen > Team</strong> zurückzusetzen, oder hebe als einziger Admin die Pflicht für einen Moment auf.",
+      "MCP-Zugriffstoken sind nicht betroffen: Ein Token ist ein eigener Zugang.",
+    ],
+    devH2: "Angemeldete Geräte",
+    devP: "Jede Anmeldung ist eine Sitzung, die der Server kennt. Unter <strong>Profil > Angemeldete Geräte</strong> sieht jedes Konto, wo es angemeldet ist: Browser und System, die Adresse, wann es sich angemeldet hat und wann es zuletzt aktiv war.",
+    devEndH3: "Sitzungen beenden",
+    devEnd: [
+      "<strong>Abmelden</strong> neben einer Sitzung beendet diese eine.",
+      "<strong>Überall sonst abmelden</strong> beendet alle ausser dem Browser, den du gerade benutzt.",
+      "Die normale Abmeldung beendet die Sitzung auch auf dem Server. Eine Kopie des Browser-Cookies ist danach wertlos.",
+      "Eine Passwortänderung beendet alle anderen Sitzungen des Kontos.",
+      "Ein deaktiviertes oder entferntes Konto und <code>chohle admin:create &lt;name&gt; --reset</code> beenden alle Sitzungen des Kontos.",
+    ],
+    devExpire: "Eine Sitzung, die 30 Tage lang niemand benutzt hat, endet von selbst.",
+    devNewH3: "Anmeldung von einem neuen Gerät",
+    devNew1: "Meldet sich ein Konto von einem Browser an, den es noch nie benutzt hat, erhält es eine E-Mail mit dem Gerät, der Adresse und der Zeit. Die allererste Anmeldung eines Kontos sendet nichts, ebenso die erste nach dem Upgrade auf die Version, die das eingeführt hat: Es gibt noch nichts zum Vergleichen.",
+    devNew2: "Die E-Mail geht an die eigene Adresse des Kontos. Ein mit <code>chohle admin:create</code> angelegter Admin hat keine eigene Adresse. Seine geht an die E-Mail-Adresse im Firmenprofil, trag sie also ein, um diese Hinweise zu erhalten. Ohne Mailserver wird nichts gesendet, und die Anmeldung wird dadurch nie verzögert.",
+    devNew3: "Wenn du eine solche E-Mail erhältst und es nicht du warst: Melde dich an, ändere dein Passwort, wähle <strong>Überall sonst abmelden</strong> und richte die Zwei-Faktor-Anmeldung ein.",
+    devNotes: [
+      "Die angezeigte Adresse ist die, die der Server sieht. Hinter deinem eigenen Reverse Proxy setzt du <code>NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS</code>, sonst zeigt jede Sitzung die Adresse des Proxys.",
+      "«Neues Gerät» wird anhand der Kennung des Browsers entschieden, und die ändert sich mit einem Browser-Update. Ein gelegentlicher Hinweis nach einem Update ist normal. Zwei Rechner mit genau derselben Browser- und Systemversion sehen gleich aus und zählen als einer. Es ist also ein Warnsignal, keine Garantie.",
+      "Das Upgrade auf die Version, die das eingeführt hat, meldet alle einmal ab.",
+    ],
+    ssoH2: "Anmeldung mit Google oder Microsoft",
+    ssoP: "Statt mit einem Passwort können sich Personen mit dem Google- oder Microsoft-Konto ihrer Organisation anmelden. Eingeschaltet wird das in <code>.env</code>. In der App muss nichts eingerichtet werden.",
+    ssoSetupH3: "Einrichten",
+    ssoGoogle: "<strong>Google</strong> (Google Cloud Console, «OAuth client ID», Typ «Web application»):",
+    ssoMicrosoft: "<strong>Microsoft</strong> (Entra Admin Center, «App registrations», «Accounts in this organizational directory only», Plattform «Web»):",
+    ssoRedirect: "Die Weiterleitungsadresse, die du beim Anbieter einträgst, ist die Adresse deiner Instanz (<code>NUXT_SITE_URL</code>), gefolgt von <code>/api/auth/sso/google/callback</code> oder <code>/api/auth/sso/microsoft/callback</code>.",
+    ssoRestart: "Starte die App neu. Die Anmeldeseite zeigt jetzt pro Anbieter eine Schaltfläche (<strong>Mit Google anmelden</strong>, <strong>Mit Microsoft anmelden</strong>). Ist eine Einstellung unvollständig, nennt das Server-Log sie, und die Schaltfläche erscheint nicht.",
+    ssoWhoH3: "Wer hineinkommt",
+    ssoWhoP: "Die Anmeldung über einen Anbieter legt nie einen Admin an, und standardmässig legt sie niemanden an:",
+    ssoWho: [
+      "<strong>Ein bestehendes Konto.</strong> Der Anbieter bestätigt eine E-Mail-Adresse. Die Person wird in das Konto mit dieser Adresse angemeldet (die Adresse, mit der sie eingeladen wurde, oder ein Benutzername, der die Adresse ist). Eine noch offene Einladung wird damit angenommen.",
+      "<strong>Eine ganze Domain, wenn du es erlaubst.</strong> Im Firmenmodus, mit <code>CHOHLE_SSO_DOMAINS=your-company.ch</code>, erhält jede Person, deren bestätigte Adresse in dieser Domain liegt, bei der ersten Anmeldung ein Mitglied-Konto, ohne Einladung. Mehrere Domains werden mit Kommas getrennt.",
+      "<strong>Alle anderen werden abgelehnt</strong>, und der Versuch steht im Verlauf.",
+    ],
+    ssoTie1: "Nach der ersten Anmeldung ist das Konto an dieses Anbieterkonto gebunden, nicht an die Adresse: Mit einer geänderten Adresse beim Anbieter kommt man weiterhin in dasselbe Konto, und ein anderes Anbieterkonto, das später die alte Adresse trägt, kommt nicht hinein. Ein Konto ist nur an ein Anbieterkonto gebunden. Wer sich mit Google angemeldet hat, kann also später nicht Microsoft hinzufügen.",
+    ssoTie2: "Damit sich eine Person mit einem anderen Anbieterkonto anmelden kann (ein neues Google-Konto oder Microsoft statt Google), deaktiviert ein Admin ihr Konto unter <strong>Einstellungen > Team</strong> und aktiviert es wieder. Das löst die Bindung. Die nächste Anmeldung mit der Adresse des Kontos erstellt eine neue.",
+    ssoNotes: [
+      "<strong>Zwei-Faktor gilt weiterhin.</strong> Ein Konto mit Zwei-Faktor-Anmeldung wird nach dem Ja des Anbieters nach seinem Code gefragt. Wo Zwei-Faktor für alle verlangt ist, richtet ein neues Konto es vor allem anderen ein.",
+      "<strong>Passwörter funktionieren daneben weiter.</strong> Ein über eine Domain erstelltes Konto hat kein Passwort. Ein Admin kann ihm einen Link senden, um eines zu setzen (<strong>Einstellungen > Team</strong>).",
+      "<strong>Um jemanden auszusperren, deaktiviere das Konto</strong>, statt es zu entfernen. Eine entfernte Person aus einer erlaubten Domain würde bei der nächsten Anmeldung ein neues Konto erhalten.",
+      "<strong>Microsoft braucht deine Verzeichnis-ID.</strong> «common» oder «organizations» würden jedes Microsoft-Konto der Welt einen Versuch machen lassen, mit einer Adresse, für die Microsoft nicht bürgt. Sie werden deshalb abgelehnt.",
+      "<strong>Google muss für die Adresse bürgen.</strong> Eine <code>gmail.com</code>-Adresse gehört Google selbst. Eine Adresse deiner Domain wird nur aus dem Google Workspace deiner Organisation akzeptiert: Ein privates Google-Konto, das jemand einmal auf eine Firmenadresse eröffnet hat, wird abgelehnt, weil es das Postfach überlebt.",
+      "<strong>Microsoft: Es zählt der Anmeldename</strong>, der immer in einer Domain liegt, deren Besitz dein Verzeichnis nachgewiesen hat. Das Freitextfeld für die E-Mail eines Verzeichniseintrags wird ignoriert.",
+      "Vom Anbieter wird nur verlangt, was nötig ist: die Adresse und der Name. Kein Zugriff auf E-Mails, Kalender oder Dateien. Die Postfach-Synchronisation ist eine separate Verbindung.",
+    ],
+    notesH3: "Gut zu wissen",
+  },
+  fr: {
+    metaTitle: "Doc chohle: Se connecter en sécurité",
+    metaDescription: "Double authentification avec une application d'authentification, liste des appareils connectés et connexion avec Google ou Microsoft.",
+    h1: "Se connecter en sécurité",
+    intro: "Trois choses protègent un compte au-delà de son mot de passe : la double authentification avec une application d'authentification, la liste des appareils connectés et la connexion avec le compte Google ou Microsoft de votre organisation. Aucune n'est disponible en mode démo.",
+    tfaH2: "Double authentification",
+    tfaP: "Avec la double authentification, le mot de passe seul ne suffit pas : la connexion demande aussi un code à six chiffres d'une application d'authentification sur votre téléphone. Elle fonctionne pour une personne seule et pour chaque utilisateur en mode entreprise. Elle est désactivée par défaut et chaque compte l'active pour lui-même.",
+    tfaSetupH3: "La configurer",
+    tfaSetup: [
+      "Ouvrez <strong>Profil > Double authentification</strong> et choisissez <strong>Configurer</strong>.",
+      "Scannez le code QR avec une application d'authentification (Google Authenticator, Microsoft Authenticator, 1Password, Aegis et autres), ou saisissez la clé à la main.",
+      "Saisissez le code affiché par l'application. C'est seulement alors qu'elle est activée.",
+      "Enregistrez les huit codes de récupération. Ils sont affichés une seule fois.",
+    ],
+    tfaSecret: "Le serveur a besoin de <code>CHOHLE_SECRET</code>, car la clé partagée avec l'application est stockée chiffrée.",
+    tfaLoginH3: "Se connecter",
+    tfaLogin: "Après le mot de passe, la page de connexion demande le code. Chaque code fonctionne une fois, et un code erroné compte comme une tentative échouée pour la limitation des connexions.",
+    tfaLostH3: "Téléphone perdu",
+    tfaLost: [
+      "<strong>Code de récupération :</strong> saisissez-en un à la place du code de l'application. Chacun fonctionne une fois.",
+      "<strong>En mode entreprise :</strong> un admin ouvre <strong>Paramètres > Équipe</strong> et choisit <strong>Réinitialiser la double authentification</strong> pour l'utilisateur, qui se connecte ensuite avec le mot de passe seul. Un admin ne peut pas réinitialiser la sienne de cette façon. Il faut pour cela le mot de passe, dans le profil.",
+      "<strong>Seul admin sans code de récupération :</strong> lancez la commande admin sur le serveur avec <code>--reset</code>, avec le nom d'utilisateur du compte bloqué. Elle définit un nouveau mot de passe et désactive la double authentification pour ce compte. Le compte peut ensuite la configurer à nouveau.",
+    ],
+    tfaRequireH3: "L'exiger pour tous",
+    tfaRequire: "Dans <strong>Paramètres > Équipe</strong>, un admin peut activer <strong>Exiger la double authentification pour tous</strong>. L'admin doit d'abord l'avoir configurée pour son propre compte. Dès lors, un compte qui ne l'a pas ne peut ouvrir que son profil tant que la configuration n'est pas faite. Un utilisateur nouvellement invité la fait juste après avoir choisi son mot de passe. Tant qu'elle est exigée, personne ne peut désactiver la sienne.",
+    tfaOffH3: "La désactiver",
+    tfaOff: "<strong>Profil > Double authentification > Désactiver</strong>, confirmé avec le mot de passe. Cela supprime aussi les codes de récupération.",
+    tfaNotes: [
+      "Les codes suivent le standard ouvert TOTP (RFC 6238). Toute application d'authentification fonctionne et rien n'est envoyé à un service externe.",
+      "L'horloge du serveur doit être à peu près juste. Les codes de 30 secondes plus tôt ou plus tard sont encore acceptés.",
+      "Les codes de récupération sont stockés sous forme de hachage et ne peuvent pas être affichés à nouveau. Pour en obtenir de nouveaux, désactivez la double authentification et configurez-la à nouveau. Là où elle est exigée, vous ne pouvez pas la désactiver vous-même : demandez à un autre admin de réinitialiser la vôtre dans <strong>Paramètres > Équipe</strong> ou, si vous êtes le seul admin, levez l'obligation un instant.",
+      "Les jetons d'accès MCP ne sont pas concernés : un jeton est un identifiant à part entière.",
+    ],
+    devH2: "Appareils connectés",
+    devP: "Chaque connexion est une session connue du serveur. Sous <strong>Profil > Appareils connectés</strong>, chaque compte voit où il est connecté : le navigateur et le système, l'adresse, le moment de la connexion et la dernière activité.",
+    devEndH3: "Fermer des sessions",
+    devEnd: [
+      "<strong>Déconnecter</strong> à côté d'une session ferme celle-ci.",
+      "<strong>Déconnecter partout ailleurs</strong> ferme toutes les sessions sauf celle du navigateur que vous utilisez.",
+      "La déconnexion normale ferme aussi la session sur le serveur. Une copie du cookie du navigateur ne vaut donc plus rien ensuite.",
+      "Un changement de mot de passe ferme toutes les autres sessions du compte.",
+      "Un compte désactivé ou supprimé, ainsi que <code>chohle admin:create &lt;name&gt; --reset</code>, ferment toutes les sessions du compte.",
+    ],
+    devExpire: "Une session que personne n'a utilisée pendant 30 jours se ferme d'elle-même.",
+    devNewH3: "Une connexion depuis un nouvel appareil",
+    devNew1: "Quand un compte se connecte depuis un navigateur qu'il n'a jamais utilisé, il reçoit un e-mail qui indique l'appareil, l'adresse et l'heure. La toute première connexion d'un compte n'envoie rien, pas plus que la première après la mise à niveau vers la version qui a introduit cette fonction : il n'y a encore rien à comparer.",
+    devNew2: "L'e-mail est envoyé à l'adresse du compte. Un admin créé avec <code>chohle admin:create</code> n'a pas d'adresse propre. Le sien est envoyé à l'adresse e-mail du profil de l'entreprise, renseignez-la donc pour recevoir ces avis. Sans serveur de messagerie, rien n'est envoyé, et la connexion n'est jamais retardée pour cela.",
+    devNew3: "Si vous recevez un tel e-mail et que ce n'était pas vous : connectez-vous, changez votre mot de passe, choisissez <strong>Déconnecter partout ailleurs</strong> et configurez la double authentification.",
+    devNotes: [
+      "L'adresse affichée est celle que voit le serveur. Derrière votre propre reverse proxy, définissez <code>NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS</code>, sinon chaque session affiche l'adresse du proxy.",
+      "« Nouvel appareil » est décidé à partir de l'identification du navigateur, qu'une mise à jour du navigateur modifie. Un avis occasionnel après une mise à jour est normal. Deux machines avec exactement la même version de navigateur et de système se ressemblent et comptent pour une seule. C'est donc un signal d'alerte, pas une garantie.",
+      "La mise à niveau vers la version qui a introduit cette fonction déconnecte tout le monde une fois.",
+    ],
+    ssoH2: "Connexion avec Google ou Microsoft",
+    ssoP: "Les personnes peuvent se connecter avec le compte Google ou Microsoft de leur organisation au lieu d'un mot de passe. Cela s'active dans <code>.env</code>. Rien n'est à configurer dans l'application.",
+    ssoSetupH3: "La configurer",
+    ssoGoogle: "<strong>Google</strong> (console Google Cloud, « OAuth client ID », type « Web application ») :",
+    ssoMicrosoft: "<strong>Microsoft</strong> (centre d'administration Entra, « App registrations », « Accounts in this organizational directory only », plateforme « Web ») :",
+    ssoRedirect: "L'adresse de redirection à enregistrer chez le fournisseur est l'adresse de votre instance (<code>NUXT_SITE_URL</code>) suivie de <code>/api/auth/sso/google/callback</code> ou de <code>/api/auth/sso/microsoft/callback</code>.",
+    ssoRestart: "Redémarrez l'application. La page de connexion affiche maintenant un bouton par fournisseur (<strong>Se connecter avec Google</strong>, <strong>Se connecter avec Microsoft</strong>). Si un réglage est incomplet, le journal du serveur indique lequel et le bouton n'apparaît pas.",
+    ssoWhoH3: "Qui peut entrer",
+    ssoWhoP: "La connexion avec un fournisseur ne crée jamais d'admin et, par défaut, ne crée personne :",
+    ssoWho: [
+      "<strong>Un compte existant.</strong> Le fournisseur confirme une adresse e-mail. La personne est connectée au compte qui a cette adresse (l'adresse avec laquelle elle a été invitée, ou un nom d'utilisateur qui est cette adresse). Une invitation encore ouverte est ainsi acceptée.",
+      "<strong>Un domaine entier, si vous l'autorisez.</strong> En mode entreprise, avec <code>CHOHLE_SSO_DOMAINS=your-company.ch</code>, toute personne dont l'adresse confirmée est dans ce domaine reçoit un compte de membre à sa première connexion, sans invitation. Plusieurs domaines sont séparés par des virgules.",
+      "<strong>Tous les autres sont refusés</strong>, et la tentative figure dans l'historique.",
+    ],
+    ssoTie1: "Après la première connexion, le compte est lié à ce compte du fournisseur, pas à l'adresse : une adresse modifiée chez le fournisseur connecte toujours au même compte, et un autre compte du fournisseur qui porte plus tard l'ancienne adresse n'y accède pas. Un compte n'est lié qu'à un seul compte de fournisseur. Une personne qui s'est connectée avec Google ne peut donc pas ajouter Microsoft plus tard.",
+    ssoTie2: "Pour qu'une personne puisse se connecter avec un autre compte de fournisseur (un nouveau compte Google, ou Microsoft au lieu de Google), un admin désactive son compte sous <strong>Paramètres > Équipe</strong> puis le réactive. Cela lève le lien. La prochaine connexion avec l'adresse du compte en crée un nouveau.",
+    ssoNotes: [
+      "<strong>La double authentification s'applique toujours.</strong> Un compte avec double authentification doit saisir son code après l'accord du fournisseur. Là où elle est exigée pour tous, un nouveau compte la configure avant toute autre chose.",
+      "<strong>Les mots de passe continuent de fonctionner</strong> en parallèle. Un compte créé par un domaine n'a pas de mot de passe. Un admin peut lui envoyer un lien pour en définir un (<strong>Paramètres > Équipe</strong>).",
+      "<strong>Pour bloquer quelqu'un, désactivez le compte</strong> au lieu de le supprimer. Une personne supprimée d'un domaine autorisé recevrait un nouveau compte à la prochaine connexion.",
+      "<strong>Microsoft a besoin de l'identifiant de votre annuaire.</strong> « common » ou « organizations » laisseraient n'importe quel compte Microsoft au monde essayer, avec une adresse dont Microsoft ne se porte pas garant. Ils sont donc refusés.",
+      "<strong>Google doit se porter garant de l'adresse.</strong> Une adresse <code>gmail.com</code> appartient à Google. Une adresse de votre domaine n'est acceptée que depuis le Google Workspace de votre organisation : un compte Google privé que quelqu'un a ouvert un jour sur une adresse de l'entreprise est refusé, car il survit à la boîte mail.",
+      "<strong>Microsoft : c'est le nom de connexion qui compte</strong>, et il se trouve toujours dans un domaine dont votre annuaire a prouvé la propriété. Le champ e-mail en texte libre d'une entrée d'annuaire est ignoré.",
+      "Seul le nécessaire est demandé au fournisseur : l'adresse et le nom. Aucun accès aux e-mails, au calendrier ni aux fichiers. La synchronisation des boîtes mail est une connexion séparée.",
+    ],
+    notesH3: "Bon à savoir",
+  },
+  it: {
+    metaTitle: "Documentazione chohle: Accedere in sicurezza",
+    metaDescription: "Accesso a due fattori con un'app di autenticazione, elenco dei dispositivi connessi e accesso con Google o Microsoft.",
+    h1: "Accedere in sicurezza",
+    intro: "Tre cose proteggono un account oltre la password: l'accesso a due fattori con un'app di autenticazione, l'elenco dei dispositivi connessi e l'accesso con l'account Google o Microsoft della tua organizzazione. Nessuna è disponibile in modalità demo.",
+    tfaH2: "Accesso a due fattori",
+    tfaP: "Con l'accesso a due fattori la password da sola non basta: per accedere serve anche un codice a sei cifre di un'app di autenticazione sul telefono. Funziona per una persona sola e per ogni utente in modalità azienda. È disattivato per impostazione predefinita e ogni account lo attiva per sé.",
+    tfaSetupH3: "Configurarlo",
+    tfaSetup: [
+      "Apri <strong>Profilo > Accesso a due fattori</strong> e scegli <strong>Configura</strong>.",
+      "Scansiona il codice QR con un'app di autenticazione (Google Authenticator, Microsoft Authenticator, 1Password, Aegis e altre), oppure inserisci la chiave a mano.",
+      "Inserisci il codice mostrato dall'app. Solo allora viene attivato.",
+      "Salva gli otto codici di recupero. Vengono mostrati una sola volta.",
+    ],
+    tfaSecret: "Il server ha bisogno di <code>CHOHLE_SECRET</code>, perché la chiave condivisa con l'app è salvata cifrata.",
+    tfaLoginH3: "Accedere",
+    tfaLogin: "Dopo la password, la pagina di accesso chiede il codice. Ogni codice funziona una volta, e un codice sbagliato conta come tentativo fallito per il limite dei tentativi di accesso.",
+    tfaLostH3: "Telefono perso",
+    tfaLost: [
+      "<strong>Codice di recupero:</strong> inseriscine uno al posto del codice dell'app. Ognuno funziona una volta.",
+      "<strong>In modalità azienda:</strong> un admin apre <strong>Impostazioni > Team</strong> e sceglie <strong>Reimposta due fattori</strong> per l'utente, che poi accede con la sola password. Un admin non può reimpostare il proprio in questo modo. Per farlo serve la password, nel profilo.",
+      "<strong>Unico admin senza codici di recupero:</strong> esegui il comando admin sul server con <code>--reset</code>, con il nome utente dell'account bloccato. Imposta una nuova password e disattiva l'accesso a due fattori per quell'account. L'account può poi configurarlo di nuovo.",
+    ],
+    tfaRequireH3: "Richiederlo a tutti",
+    tfaRequire: "In <strong>Impostazioni > Team</strong> un admin può attivare <strong>Richiedi l'accesso a due fattori a tutti</strong>. L'admin deve prima averlo configurato per il proprio account. Da quel momento un account che non lo ha può aprire solo il proprio profilo finché la configurazione non è fatta. Un utente appena invitato lo fa subito dopo aver scelto la password. Finché è richiesto, nessuno può disattivare il proprio.",
+    tfaOffH3: "Disattivarlo",
+    tfaOff: "<strong>Profilo > Accesso a due fattori > Disattiva</strong>, confermato con la password. Questo elimina anche i codici di recupero.",
+    tfaNotes: [
+      "I codici seguono lo standard aperto TOTP (RFC 6238). Qualsiasi app di autenticazione funziona e nulla viene inviato a un servizio esterno.",
+      "L'orologio del server deve essere più o meno giusto. I codici di 30 secondi prima o dopo sono ancora accettati.",
+      "I codici di recupero sono salvati come hash e non possono essere mostrati di nuovo. Per averne di nuovi, disattiva i due fattori e configurali di nuovo. Dove è richiesto non puoi disattivarlo da solo: chiedi a un altro admin di reimpostare il tuo in <strong>Impostazioni > Team</strong> oppure, se sei l'unico admin, togli l'obbligo per un momento.",
+      "I token di accesso MCP non sono interessati: un token è una credenziale a sé.",
+    ],
+    devH2: "Dispositivi connessi",
+    devP: "Ogni accesso è una sessione nota al server. Sotto <strong>Profilo > Dispositivi connessi</strong> ogni account vede dove è connesso: il browser e il sistema, l'indirizzo, quando ha effettuato l'accesso e quando è stato attivo l'ultima volta.",
+    devEndH3: "Chiudere le sessioni",
+    devEnd: [
+      "<strong>Disconnetti</strong> accanto a una sessione chiude quella.",
+      "<strong>Disconnetti ovunque altrove</strong> chiude tutte le sessioni tranne quella del browser che stai usando.",
+      "La disconnessione normale chiude la sessione anche sul server. Una copia del cookie del browser dopo non vale più nulla.",
+      "Il cambio della password chiude tutte le altre sessioni dell'account.",
+      "Un account disattivato o rimosso, e <code>chohle admin:create &lt;name&gt; --reset</code>, chiudono tutte le sessioni dell'account.",
+    ],
+    devExpire: "Una sessione che nessuno usa da 30 giorni si chiude da sola.",
+    devNewH3: "Un accesso da un nuovo dispositivo",
+    devNew1: "Quando un account accede da un browser che non ha mai usato, riceve un'e-mail che indica il dispositivo, l'indirizzo e l'ora. Il primissimo accesso di un account non invia nulla, e nemmeno il primo dopo l'aggiornamento alla versione che ha introdotto questa funzione: non c'è ancora nulla con cui confrontarlo.",
+    devNew2: "L'e-mail va all'indirizzo dell'account. Un admin creato con <code>chohle admin:create</code> non ha un indirizzo proprio. La sua va all'indirizzo e-mail del profilo aziendale, quindi compilalo per ricevere questi avvisi. Senza un server di posta non viene inviato nulla, e l'accesso non viene mai ritardato per questo.",
+    devNew3: "Se ricevi un'e-mail del genere e non eri tu: accedi, cambia la password, scegli <strong>Disconnetti ovunque altrove</strong> e configura l'accesso a due fattori.",
+    devNotes: [
+      "L'indirizzo mostrato è quello che vede il server. Dietro il tuo reverse proxy imposta <code>NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS</code>, altrimenti ogni sessione mostra l'indirizzo del proxy.",
+      "«Nuovo dispositivo» viene deciso in base all'identificazione del browser, che cambia con un aggiornamento del browser. Un avviso occasionale dopo un aggiornamento è normale. Due computer con la stessa identica versione di browser e sistema sembrano uguali e contano come uno. È quindi un segnale di avvertimento, non una garanzia.",
+      "L'aggiornamento alla versione che ha introdotto questa funzione disconnette tutti una volta.",
+    ],
+    ssoH2: "Accesso con Google o Microsoft",
+    ssoP: "Le persone possono accedere con l'account Google o Microsoft della loro organizzazione invece che con una password. Si attiva in <code>.env</code>. Nell'app non c'è nulla da configurare.",
+    ssoSetupH3: "Configurarlo",
+    ssoGoogle: "<strong>Google</strong> (console Google Cloud, «OAuth client ID», tipo «Web application»):",
+    ssoMicrosoft: "<strong>Microsoft</strong> (interfaccia di amministrazione Entra, «App registrations», «Accounts in this organizational directory only», piattaforma «Web»):",
+    ssoRedirect: "L'indirizzo di reindirizzamento da registrare presso il provider è l'indirizzo della tua istanza (<code>NUXT_SITE_URL</code>) seguito da <code>/api/auth/sso/google/callback</code> o <code>/api/auth/sso/microsoft/callback</code>.",
+    ssoRestart: "Riavvia l'app. La pagina di accesso mostra ora un pulsante per provider (<strong>Accedi con Google</strong>, <strong>Accedi con Microsoft</strong>). Se un'impostazione è incompleta, il log del server dice quale e il pulsante non compare.",
+    ssoWhoH3: "Chi può entrare",
+    ssoWhoP: "L'accesso con un provider non crea mai un admin e, per impostazione predefinita, non crea nessuno:",
+    ssoWho: [
+      "<strong>Un account esistente.</strong> Il provider conferma un indirizzo e-mail. La persona accede all'account con quell'indirizzo (l'indirizzo con cui è stata invitata, o un nome utente che è l'indirizzo). Un invito ancora aperto viene così accettato.",
+      "<strong>Un intero dominio, se lo permetti.</strong> In modalità azienda, con <code>CHOHLE_SSO_DOMAINS=your-company.ch</code>, chiunque abbia un indirizzo confermato in quel dominio riceve un account membro al primo accesso, senza invito. Più domini si separano con virgole.",
+      "<strong>Tutti gli altri vengono rifiutati</strong>, e il tentativo compare nella cronologia.",
+    ],
+    ssoTie1: "Dopo il primo accesso l'account è legato a quell'account del provider, non all'indirizzo: un indirizzo cambiato presso il provider accede ancora allo stesso account, e un altro account del provider che in seguito porta il vecchio indirizzo non vi accede. Un account è legato a un solo account del provider. Chi ha effettuato l'accesso con Google non può quindi aggiungere Microsoft in seguito.",
+    ssoTie2: "Per permettere a una persona di accedere con un altro account del provider (un nuovo account Google, o Microsoft al posto di Google), un admin disattiva il suo account in <strong>Impostazioni > Team</strong> e lo riattiva. Questo scioglie il legame. Il prossimo accesso con l'indirizzo dell'account ne crea uno nuovo.",
+    ssoNotes: [
+      "<strong>I due fattori valgono comunque.</strong> A un account con accesso a due fattori viene chiesto il codice dopo il sì del provider. Dove i due fattori sono richiesti a tutti, un nuovo account li configura prima di ogni altra cosa.",
+      "<strong>Le password continuano a funzionare</strong> in parallelo. Un account creato tramite un dominio non ha password. Un admin può inviargli un link per impostarne una (<strong>Impostazioni > Team</strong>).",
+      "<strong>Per bloccare qualcuno, disattiva l'account</strong> invece di rimuoverlo. Una persona rimossa di un dominio autorizzato riceverebbe un nuovo account al prossimo accesso.",
+      "<strong>Microsoft ha bisogno dell'ID della tua directory.</strong> «common» o «organizations» lascerebbero tentare qualsiasi account Microsoft al mondo, con un indirizzo di cui Microsoft non si fa garante. Per questo vengono rifiutati.",
+      "<strong>Google deve farsi garante dell'indirizzo.</strong> Un indirizzo <code>gmail.com</code> è di Google. Un indirizzo del tuo dominio è accettato solo dal Google Workspace della tua organizzazione: un account Google privato che qualcuno ha aperto una volta su un indirizzo aziendale viene rifiutato, perché sopravvive alla casella di posta.",
+      "<strong>Microsoft: conta il nome di accesso</strong>, che si trova sempre in un dominio di cui la tua directory ha dimostrato la proprietà. Il campo e-mail a testo libero di una voce della directory viene ignorato.",
+      "Al provider viene chiesto solo il necessario: l'indirizzo e il nome. Nessun accesso a posta, calendario o file. La sincronizzazione delle caselle di posta è un collegamento separato.",
+    ],
+    notesH3: "Buono a sapersi",
+  },
+} as const;
+const c = content[lang] ?? content.en;
+---
+
+<DocsLayout title={c.metaTitle} description={c.metaDescription}>
+  <h1>{c.h1}</h1>
+  <p>{c.intro}</p>
+
+  <h2 id="two-factor">{c.tfaH2}</h2>
+  <p>{c.tfaP}</p>
+
+  <h3 id="two-factor-setup">{c.tfaSetupH3}</h3>
+  <ol>
+    {c.tfaSetup.map((s) => <li set:html={s} />)}
+  </ol>
+  <p set:html={c.tfaSecret} />
+
+  <h3 id="two-factor-sign-in">{c.tfaLoginH3}</h3>
+  <p>{c.tfaLogin}</p>
+
+  <h3 id="lost-phone">{c.tfaLostH3}</h3>
+  <ul>
+    {c.tfaLost.map((s) => <li set:html={s} />)}
+  </ul>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml exec app chohle admin:create owner --reset`} />
+
+  <h3 id="two-factor-required">{c.tfaRequireH3}</h3>
+  <p set:html={c.tfaRequire} />
+
+  <h3 id="two-factor-off">{c.tfaOffH3}</h3>
+  <p set:html={c.tfaOff} />
+
+  <h3 id="two-factor-notes">{c.notesH3}</h3>
+  <ul>
+    {c.tfaNotes.map((s) => <li set:html={s} />)}
+  </ul>
+
+  <h2 id="devices">{c.devH2}</h2>
+  <p set:html={c.devP} />
+
+  <h3 id="ending-sessions">{c.devEndH3}</h3>
+  <ul>
+    {c.devEnd.map((s) => <li set:html={s} />)}
+  </ul>
+  <p>{c.devExpire}</p>
+
+  <h3 id="new-device">{c.devNewH3}</h3>
+  <p>{c.devNew1}</p>
+  <p set:html={c.devNew2} />
+  <p set:html={c.devNew3} />
+
+  <h3 id="devices-notes">{c.notesH3}</h3>
+  <ul>
+    {c.devNotes.map((s) => <li set:html={s} />)}
+  </ul>
+
+  <h2 id="sso">{c.ssoH2}</h2>
+  <p set:html={c.ssoP} />
+
+  <h3 id="sso-setup">{c.ssoSetupH3}</h3>
+  <p set:html={c.ssoGoogle} />
+  <CodeBlock prompt={false} label=".env" code={`CHOHLE_GOOGLE_CLIENT_ID=...
+CHOHLE_GOOGLE_CLIENT_SECRET=...`} />
+  <p set:html={c.ssoMicrosoft} />
+  <CodeBlock prompt={false} label=".env" code={`CHOHLE_MICROSOFT_CLIENT_ID=...
+CHOHLE_MICROSOFT_CLIENT_SECRET=...
+CHOHLE_MICROSOFT_TENANT=<directory (tenant) id>`} />
+  <p set:html={c.ssoRedirect} />
+  <p set:html={c.ssoRestart} />
+
+  <h3 id="sso-who">{c.ssoWhoH3}</h3>
+  <p>{c.ssoWhoP}</p>
+  <ol>
+    {c.ssoWho.map((s) => <li set:html={s} />)}
+  </ol>
+  <p>{c.ssoTie1}</p>
+  <p set:html={c.ssoTie2} />
+
+  <h3 id="sso-notes">{c.notesH3}</h3>
+  <ul>
+    {c.ssoNotes.map((s) => <li set:html={s} />)}
+  </ul>
+</DocsLayout>

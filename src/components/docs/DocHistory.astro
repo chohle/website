@@ -1,0 +1,194 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { getLangFromUrl } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  en: {
+    metaTitle: "chohle docs: History",
+    metaDescription: "The admin's record of every change, sign-in and refused attempt in chohle: who did what, when, and from which address.",
+    h1: "History",
+    navLabel: "History",
+    navSection: "Administration",
+    intro1: "in the sidebar, under",
+    intro2: ", is the admin's record of what happened in the instance: who did what, when, and from which address.",
+    recordedH2: "What is recorded",
+    recordedItems: [
+      { t: "Every change", d: "anything added, changed, deleted, sent or synchronised, in every part of the app. This is recorded in one place for all requests, so a feature added later is covered without extra work." },
+      { t: "Sign-ins and sign-outs", d: "with the device." },
+      { t: "Failed sign-ins", d: "with the name that was tried. A run of these against a real account name means someone is guessing." },
+      { t: "Refused attempts", d: "a member trying something only an admin may do." },
+      { t: "Requests that broke or were cut off", d: "while changing something, marked as such, because the change may have been saved all the same." },
+      { t: "Account security", d: "password changed, two-factor switched on or off, devices signed out, an invitation used." },
+      { t: "What happens outside the browser", d: "an assistant writing through MCP (with the access token's name), and the command line creating or resetting an admin or restoring a backup." },
+    ],
+    viewingP: "Looking at something is not recorded, only changing it. Requests from someone who is not signed in are not recorded either, apart from failed sign-ins: anyone on the internet could fill the history with them.",
+    notRecordedH2: "What is not recorded",
+    notRecordedP: "The content. An entry says that invoice 12 was changed, not what the amounts were before and after; no request body, password or email text is kept. Secrets that travel in an address, such as an invitation link, are left out.",
+    readingH2: "Reading it",
+    readingP1: "Search by name, action or address, filter by user, or show only refused attempts with",
+    refusedOnly: "Only refused attempts",
+    readingP2: "An entry for a customer, invoice or quote links to the record.",
+    keptP: "Entries are kept for two years and name the user even after the account has been removed.",
+    authorH2: "Who wrote a document",
+    authorP1: "Invoices and quotes show",
+    createdBy: "Created by",
+    authorP2: "under their title, for documents written after this was introduced.",
+    goodH2: "Good to know",
+    goodAdmins: "Only admins can open the history; for a member the page and its data are closed.",
+    goodAddress1: "The address is the one the server sees. Behind your own reverse proxy, set",
+    activityLabel: "Activity",
+    goodActivity: "is a different page: a feed of business events (paid, sent, overdue) composed from the books themselves.",
+    goodDemo: "Not available in demo mode.",
+    goodRestore: "Restoring a backup brings back the history as it was in that backup, with a line for the restore added.",
+  },
+  de: {
+    metaTitle: "chohle Doku: Verlauf",
+    metaDescription: "Das Protokoll des Admins über jede Änderung, Anmeldung und jeden abgelehnten Versuch in chohle: wer was getan hat, wann und von welcher Adresse.",
+    h1: "Verlauf",
+    navLabel: "Verlauf",
+    navSection: "Administration",
+    intro1: "in der Seitenleiste, unter",
+    intro2: ", ist das Protokoll des Admins über das, was in der Instanz passiert ist: wer was getan hat, wann und von welcher Adresse.",
+    recordedH2: "Was festgehalten wird",
+    recordedItems: [
+      { t: "Jede Änderung", d: "alles, was hinzugefügt, geändert, gelöscht, gesendet oder synchronisiert wird, in jedem Teil der App. Das wird an einer Stelle für alle Anfragen festgehalten, eine später hinzugefügte Funktion ist also ohne Zusatzarbeit abgedeckt." },
+      { t: "An- und Abmeldungen", d: "mit dem Gerät." },
+      { t: "Fehlgeschlagene Anmeldungen", d: "mit dem Namen, der versucht wurde. Eine Reihe davon gegen einen echten Kontonamen heisst, dass jemand rät." },
+      { t: "Abgelehnte Versuche", d: "ein Mitglied versucht etwas, das nur ein Admin darf." },
+      { t: "Anfragen, die abgebrochen sind oder unterbrochen wurden", d: "während sie etwas änderten, als solche markiert, weil die Änderung trotzdem gespeichert worden sein kann." },
+      { t: "Kontosicherheit", d: "Passwort geändert, Zwei-Faktor ein- oder ausgeschaltet, Geräte abgemeldet, eine Einladung verwendet." },
+      { t: "Was ausserhalb des Browsers passiert", d: "ein Assistent, der über MCP schreibt (mit dem Namen des Zugriffstokens), und die Kommandozeile, die einen Admin erstellt oder zurücksetzt oder ein Backup wiederherstellt." },
+    ],
+    viewingP: "Etwas anzusehen wird nicht festgehalten, nur es zu ändern. Anfragen von jemandem, der nicht angemeldet ist, werden ebenfalls nicht festgehalten, ausser fehlgeschlagene Anmeldungen: Sonst könnte jeder im Internet den Verlauf damit füllen.",
+    notRecordedH2: "Was nicht festgehalten wird",
+    notRecordedP: "Der Inhalt. Ein Eintrag sagt, dass Rechnung 12 geändert wurde, nicht welche Beträge vorher und nachher standen; kein Anfrageinhalt, kein Passwort und kein E-Mail-Text wird aufbewahrt. Geheimnisse, die in einer Adresse reisen, etwa ein Einladungslink, werden weggelassen.",
+    readingH2: "Den Verlauf lesen",
+    readingP1: "Suche nach Name, Aktion oder Adresse, filtere nach Benutzer oder zeige nur abgelehnte Versuche mit",
+    refusedOnly: "Nur abgelehnte Versuche",
+    readingP2: "Ein Eintrag zu einem Kunden, einer Rechnung oder einer Offerte verlinkt auf den Datensatz.",
+    keptP: "Einträge werden zwei Jahre aufbewahrt und nennen den Benutzer auch dann, wenn das Konto entfernt wurde.",
+    authorH2: "Wer ein Dokument geschrieben hat",
+    authorP1: "Rechnungen und Offerten zeigen",
+    createdBy: "Erstellt von",
+    authorP2: "unter ihrem Titel, bei Dokumenten, die nach der Einführung dieser Funktion geschrieben wurden.",
+    goodH2: "Gut zu wissen",
+    goodAdmins: "Nur Admins können den Verlauf öffnen; für ein Mitglied sind die Seite und ihre Daten gesperrt.",
+    goodAddress1: "Die Adresse ist die, die der Server sieht. Hinter deinem eigenen Reverse Proxy setzt du",
+    activityLabel: "Aktivität",
+    goodActivity: "ist eine andere Seite: ein Feed von Geschäftsereignissen (bezahlt, gesendet, überfällig), zusammengestellt aus der Buchhaltung selbst.",
+    goodDemo: "Im Demo-Modus nicht verfügbar.",
+    goodRestore: "Das Wiederherstellen eines Backups bringt den Verlauf so zurück, wie er in diesem Backup war, ergänzt um eine Zeile für die Wiederherstellung.",
+  },
+  fr: {
+    metaTitle: "Doc chohle: Historique",
+    metaDescription: "Le journal de l'admin sur chaque modification, connexion et tentative refusée dans chohle : qui a fait quoi, quand et depuis quelle adresse.",
+    h1: "Historique",
+    navLabel: "Historique",
+    navSection: "Administration",
+    intro1: "dans la barre latérale, sous",
+    intro2: ", est le journal de l'admin sur ce qui s'est passé dans l'instance : qui a fait quoi, quand et depuis quelle adresse.",
+    recordedH2: "Ce qui est consigné",
+    recordedItems: [
+      { t: "Chaque modification", d: "tout ce qui est ajouté, modifié, supprimé, envoyé ou synchronisé, dans chaque partie de l'application. C'est consigné à un seul endroit pour toutes les requêtes, une fonction ajoutée plus tard est donc couverte sans travail supplémentaire." },
+      { t: "Les connexions et déconnexions", d: "avec l'appareil." },
+      { t: "Les connexions échouées", d: "avec le nom qui a été essayé. Une série de celles-ci contre un vrai nom de compte signifie que quelqu'un devine." },
+      { t: "Les tentatives refusées", d: "un membre qui essaie quelque chose que seul un admin peut faire." },
+      { t: "Les requêtes qui ont échoué ou ont été interrompues", d: "pendant une modification, marquées comme telles, car la modification a pu être enregistrée malgré tout." },
+      { t: "La sécurité du compte", d: "mot de passe modifié, double authentification activée ou désactivée, appareils déconnectés, invitation utilisée." },
+      { t: "Ce qui se passe hors du navigateur", d: "un assistant qui écrit via MCP (avec le nom du jeton d'accès), et la ligne de commande qui crée ou réinitialise un admin ou restaure une sauvegarde." },
+    ],
+    viewingP: "Consulter quelque chose n'est pas consigné, seulement le modifier. Les requêtes de quelqu'un qui n'est pas connecté ne sont pas consignées non plus, sauf les connexions échouées : n'importe qui sur Internet pourrait sinon remplir l'historique.",
+    notRecordedH2: "Ce qui n'est pas consigné",
+    notRecordedP: "Le contenu. Une entrée dit que la facture 12 a été modifiée, pas quels étaient les montants avant et après ; aucun corps de requête, mot de passe ou texte d'e-mail n'est conservé. Les secrets qui voyagent dans une adresse, comme un lien d'invitation, sont omis.",
+    readingH2: "Le consulter",
+    readingP1: "Recherchez par nom, action ou adresse, filtrez par utilisateur, ou n'affichez que les tentatives refusées avec",
+    refusedOnly: "Seulement les tentatives refusées",
+    readingP2: "Une entrée concernant un client, une facture ou une offre renvoie à l'enregistrement.",
+    keptP: "Les entrées sont conservées deux ans et nomment l'utilisateur même après la suppression du compte.",
+    authorH2: "Qui a rédigé un document",
+    authorP1: "Les factures et les offres affichent",
+    createdBy: "Créé par",
+    authorP2: "sous leur titre, pour les documents rédigés après l'introduction de cette fonction.",
+    goodH2: "Bon à savoir",
+    goodAdmins: "Seuls les admins peuvent ouvrir l'historique ; pour un membre, la page et ses données sont fermées.",
+    goodAddress1: "L'adresse est celle que voit le serveur. Derrière votre propre reverse proxy, définissez",
+    activityLabel: "Activité",
+    goodActivity: "est une autre page : un fil d'événements commerciaux (payé, envoyé, en retard) composé à partir de la comptabilité elle-même.",
+    goodDemo: "Non disponible en mode démo.",
+    goodRestore: "Restaurer une sauvegarde ramène l'historique tel qu'il était dans cette sauvegarde, avec une ligne ajoutée pour la restauration.",
+  },
+  it: {
+    metaTitle: "Documentazione chohle: Cronologia",
+    metaDescription: "Il registro dell'admin su ogni modifica, accesso e tentativo rifiutato in chohle: chi ha fatto cosa, quando e da quale indirizzo.",
+    h1: "Cronologia",
+    navLabel: "Cronologia",
+    navSection: "Amministrazione",
+    intro1: "nella barra laterale, sotto",
+    intro2: ", è il registro dell'admin su ciò che è successo nell'istanza: chi ha fatto cosa, quando e da quale indirizzo.",
+    recordedH2: "Cosa viene registrato",
+    recordedItems: [
+      { t: "Ogni modifica", d: "tutto ciò che viene aggiunto, modificato, eliminato, inviato o sincronizzato, in ogni parte dell'app. Viene registrato in un solo punto per tutte le richieste, quindi una funzione aggiunta in seguito è coperta senza lavoro in più." },
+      { t: "Accessi e disconnessioni", d: "con il dispositivo." },
+      { t: "Accessi falliti", d: "con il nome che è stato provato. Una serie di questi contro un vero nome di account significa che qualcuno sta tirando a indovinare." },
+      { t: "Tentativi rifiutati", d: "un membro che prova qualcosa che solo un admin può fare." },
+      { t: "Richieste fallite o interrotte", d: "mentre modificavano qualcosa, contrassegnate come tali, perché la modifica può essere stata salvata lo stesso." },
+      { t: "Sicurezza dell'account", d: "password modificata, due fattori attivati o disattivati, dispositivi disconnessi, un invito utilizzato." },
+      { t: "Ciò che succede fuori dal browser", d: "un assistente che scrive tramite MCP (con il nome del token di accesso), e la riga di comando che crea o reimposta un admin o ripristina un backup." },
+    ],
+    viewingP: "Guardare qualcosa non viene registrato, solo modificarlo. Nemmeno le richieste di chi non ha effettuato l'accesso vengono registrate, a parte gli accessi falliti: altrimenti chiunque su Internet potrebbe riempire la cronologia.",
+    notRecordedH2: "Cosa non viene registrato",
+    notRecordedP: "Il contenuto. Una voce dice che la fattura 12 è stata modificata, non quali erano gli importi prima e dopo; non viene conservato alcun corpo della richiesta, password o testo di e-mail. I segreti che viaggiano in un indirizzo, come un link di invito, vengono omessi.",
+    readingH2: "Leggerla",
+    readingP1: "Cerca per nome, azione o indirizzo, filtra per utente, oppure mostra solo i tentativi rifiutati con",
+    refusedOnly: "Solo tentativi rifiutati",
+    readingP2: "Una voce relativa a un cliente, una fattura o un'offerta rimanda al record.",
+    keptP: "Le voci vengono conservate per due anni e indicano l'utente anche dopo la rimozione dell'account.",
+    authorH2: "Chi ha scritto un documento",
+    authorP1: "Fatture e offerte mostrano",
+    createdBy: "Creato da",
+    authorP2: "sotto il titolo, per i documenti scritti dopo l'introduzione di questa funzione.",
+    goodH2: "Buono a sapersi",
+    goodAdmins: "Solo gli admin possono aprire la cronologia; per un membro la pagina e i suoi dati sono chiusi.",
+    goodAddress1: "L'indirizzo è quello che vede il server. Dietro il tuo reverse proxy, imposta",
+    activityLabel: "Attività",
+    goodActivity: "è un'altra pagina: un feed di eventi aziendali (pagato, inviato, scaduto) composto dalla contabilità stessa.",
+    goodDemo: "Non disponibile in modalità demo.",
+    goodRestore: "Ripristinare un backup riporta la cronologia com'era in quel backup, con una riga aggiunta per il ripristino.",
+  },
+} as const;
+const c = content[lang] ?? content.en;
+---
+
+<DocsLayout title={c.metaTitle} description={c.metaDescription}>
+  <h1>{c.h1}</h1>
+  <p><strong>{c.navLabel}</strong> {c.intro1} <strong>{c.navSection}</strong>{c.intro2}</p>
+
+  <h2 id="recorded">{c.recordedH2}</h2>
+  <ul>
+    {c.recordedItems.map((item) => (
+      <li><strong>{item.t}:</strong> {item.d}</li>
+    ))}
+  </ul>
+  <p>{c.viewingP}</p>
+
+  <h2 id="not-recorded">{c.notRecordedH2}</h2>
+  <p>{c.notRecordedP}</p>
+
+  <h2 id="reading">{c.readingH2}</h2>
+  <p>{c.readingP1} <strong>{c.refusedOnly}</strong>. {c.readingP2}</p>
+  <p>{c.keptP}</p>
+
+  <h2 id="created-by">{c.authorH2}</h2>
+  <p>{c.authorP1} <strong>{c.createdBy}</strong> {c.authorP2}</p>
+
+  <h2 id="good-to-know">{c.goodH2}</h2>
+  <ul>
+    <li>{c.goodAdmins}</li>
+    <li>{c.goodAddress1} <code>NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1</code>.</li>
+    <li><strong>{c.activityLabel}</strong> {c.goodActivity}</li>
+    <li>{c.goodDemo}</li>
+    <li>{c.goodRestore}</li>
+  </ul>
+</DocsLayout>

@@ -8,63 +8,143 @@ const lang = getLangFromUrl(Astro.url);
 const content = {
   en: {
     metaTitle: "chohle docs: Backups",
-    metaDescription: "How to back up and restore your chohle data: it's all one folder.",
+    metaDescription: "chohle backs up its database and uploads every night and before an upgrade. How to restore, and why you still copy the data off the machine.",
     h1: "Backups",
-    introP1: "All of chohle's data, the SQLite database and your uploaded receipts and logos, lives in the",
-    introP2: "folder. Back up that folder and you've backed up everything.",
-    snapshotH2: "Create a backup",
-    snapshotP: "Stop the app so the database isn't mid-write, copy the folder, then start it again:",
-    runningP: "If you can't stop it, copying the folder while it runs is usually fine for SQLite, but a brief stop is the safe choice.",
+    intro: "chohle backs up its own data: a consistent copy of the database and the uploaded files (receipts, logos, quote documents), one folder per backup.",
+    whenH2: "When",
+    when1: "Every night, after 03:00 Swiss time. An instance that was off at that time catches up when it starts.",
+    when2: "Before an upgrade changes the database. The new version copies the books as the old version left them, then migrates. If that copy cannot be made, the upgrade does not start and nothing is changed.",
+    whereH2: "Where",
+    whereP1: "In",
+    whereP2: "next to the database:",
+    whereP3: "in the Docker setup, which is inside the",
+    whereP4: " volume.",
+    whereNote: "A file that has not changed since the previous backup is not copied again, so keeping many backups of the same receipts takes little extra space.",
+    settingsH2: "Settings",
+    colVariable: "Variable",
+    colDefault: "Default",
+    colMeaning: "Meaning",
+    keepDesc: "Nightly backups kept. 0 switches all backups off.",
+    pathDefault: "backups/ next to the database",
+    pathDesc: "Folder for the backups. Must be writable by the app.",
+    settingsNote: "The last three upgrade backups are kept as well, whatever the nightly number. Backups are not taken in demo mode or by yarn dev.",
     restoreH2: "Restore",
-    restoreP: "Stop the app, put your saved folder back in place, and start it again:",
-    scheduleH2: "Automate it",
-    scheduleP1: "Run a copy on a schedule with",
-    scheduleP2: "and send it off the machine (another disk, another server, or object storage) so a dead drive never costs you your invoices.",
+    restoreP: "Restoring replaces the current database with the one from the backup. Uploaded files from the backup are put back; files added since stay. The database that is replaced is kept next to the new one (chohle.db.replaced-…), so a restore can be undone.",
+    restoreStop: "Stop the app first. A restore under a running app can damage the database.",
+    restoreNoDocker: "Without Docker, in the project folder with the app stopped: yarn chohle backup:list and yarn chohle backup:restore <name>.",
+    restoreOlder: "To go back to an older version of chohle after an upgrade, restore the before-upgrade backup and start the older image: an older version cannot read a database a newer one has migrated.",
+    scheduleH2: "Copy it off the machine",
+    scheduleWarn: "These backups share a disk with the data. They get you out of a bad upgrade, a mistake or a damaged database. They do not survive the loss of the server.",
+    scheduleP1: "Copy the backup folder somewhere else on a schedule, for example with",
+    scheduleP2: ", or set BACKUP_PATH to a folder on another disk. A copy of the whole appdata volume (or of the data/ folder for a local install) on another machine is a backup of everything, so a dead drive never costs you your invoices.",
+    notInH2: "What is not in a backup",
+    notIn1: "Your .env. Keep CHOHLE_SECRET somewhere safe: without it the stored mailbox and bank credentials in a backup cannot be read.",
+    notIn2: "The backups themselves, when BACKUP_PATH points into the uploads folder.",
   },
   de: {
     metaTitle: "chohle Doku: Backups",
-    metaDescription: "Wie du deine chohle-Daten sicherst und wiederherstellst: alles in einem Ordner.",
+    metaDescription: "chohle sichert Datenbank und Uploads jede Nacht und vor einem Upgrade. Wie du wiederherstellst und warum du die Daten trotzdem von der Maschine weg kopierst.",
     h1: "Backups",
-    introP1: "Alle Daten von chohle, die SQLite-Datenbank und deine hochgeladenen Belege und Logos, liegen im Ordner",
-    introP2: ". Sichere diesen Ordner und du hast alles gesichert.",
-    snapshotH2: "Backup erstellen",
-    snapshotP: "Stoppe die App, damit die Datenbank nicht mitten im Schreiben ist, kopiere den Ordner und starte sie wieder:",
-    runningP: "Wenn du nicht stoppen kannst, ist das Kopieren im laufenden Betrieb bei SQLite meist in Ordnung, aber ein kurzer Stopp ist die sichere Wahl.",
+    intro: "chohle sichert seine Daten selbst: eine konsistente Kopie der Datenbank und der hochgeladenen Dateien (Belege, Logos, Offertendokumente), ein Ordner pro Backup.",
+    whenH2: "Wann",
+    when1: "Jede Nacht, nach 03:00 Uhr Schweizer Zeit. Eine Instanz, die zu dieser Zeit aus war, holt es beim Start nach.",
+    when2: "Bevor ein Upgrade die Datenbank verändert. Die neue Version kopiert die Bücher so, wie die alte Version sie hinterlassen hat, und migriert danach. Kann diese Kopie nicht erstellt werden, startet das Upgrade nicht und nichts wird verändert.",
+    whereH2: "Wo",
+    whereP1: "In",
+    whereP2: "neben der Datenbank:",
+    whereP3: "im Docker-Setup, also im Volume",
+    whereP4: ".",
+    whereNote: "Eine Datei, die sich seit dem letzten Backup nicht geändert hat, wird nicht noch einmal kopiert. Viele Backups derselben Belege brauchen deshalb kaum zusätzlichen Platz.",
+    settingsH2: "Einstellungen",
+    colVariable: "Variable",
+    colDefault: "Standard",
+    colMeaning: "Bedeutung",
+    keepDesc: "Anzahl aufbewahrter nächtlicher Backups. 0 schaltet alle Backups aus.",
+    pathDefault: "backups/ neben der Datenbank",
+    pathDesc: "Ordner für die Backups. Die App muss darin schreiben können.",
+    settingsNote: "Die letzten drei Upgrade-Backups bleiben zusätzlich erhalten, unabhängig von der Zahl der nächtlichen Backups. Im Demo-Modus und unter yarn dev werden keine Backups erstellt.",
     restoreH2: "Wiederherstellen",
-    restoreP: "Stoppe die App, leg deinen gesicherten Ordner zurück und starte sie wieder:",
-    scheduleH2: "Automatisieren",
-    scheduleP1: "Führe eine Kopie planmässig mit",
-    scheduleP2: "aus und schick sie von der Maschine weg (andere Festplatte, anderer Server oder Object Storage), damit eine defekte Platte dich nie deine Rechnungen kostet.",
+    restoreP: "Das Wiederherstellen ersetzt die aktuelle Datenbank durch die aus dem Backup. Hochgeladene Dateien aus dem Backup werden zurückgelegt; seither hinzugefügte Dateien bleiben. Die ersetzte Datenbank bleibt neben der neuen liegen (chohle.db.replaced-…), eine Wiederherstellung lässt sich also rückgängig machen.",
+    restoreStop: "Stoppe zuerst die App. Eine Wiederherstellung unter einer laufenden App kann die Datenbank beschädigen.",
+    restoreNoDocker: "Ohne Docker, im Projektordner bei gestoppter App: yarn chohle backup:list und yarn chohle backup:restore <name>.",
+    restoreOlder: "Um nach einem Upgrade zu einer älteren Version von chohle zurückzukehren, stelle das before-upgrade-Backup wieder her und starte das ältere Image: Eine ältere Version kann eine Datenbank nicht lesen, die eine neuere migriert hat.",
+    scheduleH2: "Von der Maschine weg kopieren",
+    scheduleWarn: "Diese Backups liegen auf derselben Festplatte wie die Daten. Sie helfen nach einem misslungenen Upgrade, einem Fehler oder einer beschädigten Datenbank. Den Verlust des Servers überstehen sie nicht.",
+    scheduleP1: "Kopiere den Backup-Ordner planmässig an einen anderen Ort, zum Beispiel mit",
+    scheduleP2: ", oder setze BACKUP_PATH auf einen Ordner auf einer anderen Festplatte. Eine Kopie des ganzen Volumes appdata (oder des Ordners data/ bei einer lokalen Installation) auf einer anderen Maschine ist ein Backup von allem. So kostet dich eine defekte Platte nie deine Rechnungen.",
+    notInH2: "Was nicht im Backup ist",
+    notIn1: "Deine .env. Bewahre CHOHLE_SECRET an einem sicheren Ort auf: Ohne ihn lassen sich die gespeicherten Postfach- und Bank-Zugangsdaten in einem Backup nicht lesen.",
+    notIn2: "Die Backups selbst, wenn BACKUP_PATH in den Upload-Ordner zeigt.",
   },
   fr: {
     metaTitle: "Doc chohle: Sauvegardes",
-    metaDescription: "Comment sauvegarder et restaurer vos données chohle : tout tient dans un seul dossier.",
+    metaDescription: "chohle sauvegarde sa base et ses fichiers chaque nuit et avant une mise à niveau. Comment restaurer, et pourquoi copier quand même les données hors de la machine.",
     h1: "Sauvegardes",
-    introP1: "Toutes les données de chohle, la base SQLite et vos justificatifs et logos téléversés, vivent dans le dossier",
-    introP2: ". Sauvegardez ce dossier et vous avez tout sauvegardé.",
-    snapshotH2: "Créer une sauvegarde",
-    snapshotP: "Arrêtez l'application pour que la base ne soit pas en pleine écriture, copiez le dossier, puis redémarrez :",
-    runningP: "Si vous ne pouvez pas l'arrêter, copier le dossier pendant qu'il tourne convient généralement à SQLite, mais un bref arrêt est le choix sûr.",
+    intro: "chohle sauvegarde lui-même ses données : une copie cohérente de la base et des fichiers téléversés (justificatifs, logos, documents d'offre), un dossier par sauvegarde.",
+    whenH2: "Quand",
+    when1: "Chaque nuit, après 03:00 heure suisse. Une instance qui était arrêtée à ce moment-là rattrape la sauvegarde au démarrage.",
+    when2: "Avant qu'une mise à niveau ne modifie la base. La nouvelle version copie les comptes tels que l'ancienne version les a laissés, puis migre. Si cette copie ne peut pas être faite, la mise à niveau ne démarre pas et rien n'est modifié.",
+    whereH2: "Où",
+    whereP1: "Dans",
+    whereP2: "à côté de la base :",
+    whereP3: "dans la configuration Docker, donc à l'intérieur du volume",
+    whereP4: ".",
+    whereNote: "Un fichier qui n'a pas changé depuis la sauvegarde précédente n'est pas copié de nouveau. Garder de nombreuses sauvegardes des mêmes justificatifs prend donc peu de place en plus.",
+    settingsH2: "Réglages",
+    colVariable: "Variable",
+    colDefault: "Valeur par défaut",
+    colMeaning: "Signification",
+    keepDesc: "Nombre de sauvegardes nocturnes conservées. 0 désactive toutes les sauvegardes.",
+    pathDefault: "backups/ à côté de la base",
+    pathDesc: "Dossier des sauvegardes. L'application doit pouvoir y écrire.",
+    settingsNote: "Les trois dernières sauvegardes de mise à niveau sont conservées en plus, quel que soit le nombre de sauvegardes nocturnes. Aucune sauvegarde n'est faite en mode démo ni avec yarn dev.",
     restoreH2: "Restaurer",
-    restoreP: "Arrêtez l'application, remettez votre dossier sauvegardé en place et redémarrez :",
-    scheduleH2: "Automatiser",
-    scheduleP1: "Lancez une copie de façon planifiée avec",
-    scheduleP2: "et envoyez-la hors de la machine (autre disque, autre serveur ou stockage objet) afin qu'un disque mort ne vous coûte jamais vos factures.",
+    restoreP: "La restauration remplace la base actuelle par celle de la sauvegarde. Les fichiers téléversés de la sauvegarde sont remis en place ; les fichiers ajoutés depuis restent. La base remplacée est conservée à côté de la nouvelle (chohle.db.replaced-…), une restauration peut donc être annulée.",
+    restoreStop: "Arrêtez d'abord l'application. Une restauration sous une application en marche peut endommager la base.",
+    restoreNoDocker: "Sans Docker, dans le dossier du projet avec l'application arrêtée : yarn chohle backup:list et yarn chohle backup:restore <name>.",
+    restoreOlder: "Pour revenir à une version plus ancienne de chohle après une mise à niveau, restaurez la sauvegarde before-upgrade et lancez l'ancienne image : une version plus ancienne ne peut pas lire une base qu'une version plus récente a migrée.",
+    scheduleH2: "Copier hors de la machine",
+    scheduleWarn: "Ces sauvegardes partagent un disque avec les données. Elles vous sortent d'une mise à niveau ratée, d'une erreur ou d'une base endommagée. Elles ne survivent pas à la perte du serveur.",
+    scheduleP1: "Copiez le dossier des sauvegardes ailleurs de façon planifiée, par exemple avec",
+    scheduleP2: ", ou pointez BACKUP_PATH vers un dossier sur un autre disque. Une copie de tout le volume appdata (ou du dossier data/ pour une installation locale) sur une autre machine est une sauvegarde de tout. Ainsi, un disque mort ne vous coûte jamais vos factures.",
+    notInH2: "Ce qui n'est pas dans une sauvegarde",
+    notIn1: "Votre .env. Gardez CHOHLE_SECRET en lieu sûr : sans lui, les identifiants de boîtes mail et de banque enregistrés dans une sauvegarde ne peuvent pas être lus.",
+    notIn2: "Les sauvegardes elles-mêmes, quand BACKUP_PATH pointe dans le dossier des fichiers téléversés.",
   },
   it: {
     metaTitle: "Documentazione chohle: Backup",
-    metaDescription: "Come eseguire il backup e ripristinare i tuoi dati chohle: è tutto in una cartella.",
+    metaDescription: "chohle fa il backup di database e file caricati ogni notte e prima di un aggiornamento. Come ripristinare, e perché copiare comunque i dati fuori dalla macchina.",
     h1: "Backup",
-    introP1: "Tutti i dati di chohle, il database SQLite e le ricevute e i loghi caricati, vivono nella cartella",
-    introP2: ". Fai il backup di quella cartella e avrai salvato tutto.",
-    snapshotH2: "Crea un backup",
-    snapshotP: "Ferma l'app così il database non è a metà scrittura, copia la cartella, poi riavvia:",
-    runningP: "Se non puoi fermarla, copiare la cartella mentre gira di solito va bene per SQLite, ma un breve arresto è la scelta sicura.",
+    intro: "chohle fa da solo il backup dei propri dati: una copia coerente del database e dei file caricati (ricevute, loghi, documenti delle offerte), una cartella per backup.",
+    whenH2: "Quando",
+    when1: "Ogni notte, dopo le 03:00 ora svizzera. Un'istanza che a quell'ora era spenta recupera all'avvio.",
+    when2: "Prima che un aggiornamento modifichi il database. La nuova versione copia la contabilità così come l'ha lasciata la vecchia versione, poi esegue la migrazione. Se quella copia non può essere fatta, l'aggiornamento non parte e nulla viene modificato.",
+    whereH2: "Dove",
+    whereP1: "In",
+    whereP2: "accanto al database:",
+    whereP3: "nella configurazione Docker, cioè dentro il volume",
+    whereP4: ".",
+    whereNote: "Un file che non è cambiato dal backup precedente non viene copiato di nuovo, quindi conservare molti backup delle stesse ricevute occupa poco spazio in più.",
+    settingsH2: "Impostazioni",
+    colVariable: "Variabile",
+    colDefault: "Predefinito",
+    colMeaning: "Significato",
+    keepDesc: "Numero di backup notturni conservati. 0 disattiva tutti i backup.",
+    pathDefault: "backups/ accanto al database",
+    pathDesc: "Cartella dei backup. L'app deve poterci scrivere.",
+    settingsNote: "Anche gli ultimi tre backup di aggiornamento vengono conservati, qualunque sia il numero di quelli notturni. In modalità demo e con yarn dev non vengono fatti backup.",
     restoreH2: "Ripristina",
-    restoreP: "Ferma l'app, rimetti al suo posto la cartella salvata e riavvia:",
-    scheduleH2: "Automatizzalo",
-    scheduleP1: "Esegui una copia in modo pianificato con",
-    scheduleP2: "e inviala fuori dalla macchina (un altro disco, un altro server o object storage) così un disco guasto non ti costerà mai le tue fatture.",
+    restoreP: "Il ripristino sostituisce il database attuale con quello del backup. I file caricati presenti nel backup vengono rimessi al loro posto; i file aggiunti dopo restano. Il database sostituito viene conservato accanto a quello nuovo (chohle.db.replaced-…), quindi un ripristino può essere annullato.",
+    restoreStop: "Ferma prima l'app. Un ripristino con l'app in esecuzione può danneggiare il database.",
+    restoreNoDocker: "Senza Docker, nella cartella del progetto con l'app ferma: yarn chohle backup:list e yarn chohle backup:restore <name>.",
+    restoreOlder: "Per tornare a una versione precedente di chohle dopo un aggiornamento, ripristina il backup before-upgrade e avvia l'immagine precedente: una versione più vecchia non può leggere un database migrato da una più recente.",
+    scheduleH2: "Copialo fuori dalla macchina",
+    scheduleWarn: "Questi backup condividono il disco con i dati. Ti salvano da un aggiornamento andato male, da un errore o da un database danneggiato. Non sopravvivono alla perdita del server.",
+    scheduleP1: "Copia la cartella dei backup altrove in modo pianificato, per esempio con",
+    scheduleP2: ", oppure imposta BACKUP_PATH su una cartella di un altro disco. Una copia dell'intero volume appdata (o della cartella data/ per un'installazione locale) su un'altra macchina è un backup di tutto, così un disco guasto non ti costerà mai le tue fatture.",
+    notInH2: "Cosa non c'è in un backup",
+    notIn1: "Il tuo .env. Conserva CHOHLE_SECRET in un posto sicuro: senza, le credenziali di posta e banca salvate in un backup non possono essere lette.",
+    notIn2: "I backup stessi, quando BACKUP_PATH punta dentro la cartella dei file caricati.",
   },
 } as const;
 const c = content[lang] ?? content.en;
@@ -72,21 +152,66 @@ const c = content[lang] ?? content.en;
 
 <DocsLayout title={c.metaTitle} description={c.metaDescription}>
   <h1>{c.h1}</h1>
-  <p>{c.introP1} <code>data/</code> {c.introP2}</p>
+  <p>{c.intro}</p>
 
-  <h2 id="snapshot">{c.snapshotH2}</h2>
-  <p>{c.snapshotP}</p>
-  <CodeBlock prompt={false} label="bash" code={`docker compose stop app
-cp -r data "backup-data-$(date +%F)"
-docker compose start app`} />
-  <p>{c.runningP}</p>
+  <h2 id="when">{c.whenH2}</h2>
+  <ul>
+    <li>{c.when1}</li>
+    <li>{c.when2}</li>
+  </ul>
+
+  <h2 id="where">{c.whereH2}</h2>
+  <p>{c.whereP1} <code>backups/</code> {c.whereP2} <code>/app/data/backups</code> {c.whereP3} <code>appdata</code>{c.whereP4}</p>
+  <CodeBlock prompt={false} label="backups/" code={`backups/
+  2026-03-14_020512_nightly/
+    chohle.db
+    uploads/
+  2026-03-15_084211_before-upgrade/`} />
+  <p>{c.whereNote}</p>
+
+  <h2 id="settings">{c.settingsH2}</h2>
+  <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
+    <table class="w-full border-collapse text-left text-sm/6">
+      <thead>
+        <tr class="border-b border-mauve-950/10 text-mauve-950 dark:border-white/10 dark:text-white">
+          <th class="px-4 py-3 font-medium">{c.colVariable}</th>
+          <th class="px-4 py-3 font-medium">{c.colDefault}</th>
+          <th class="px-4 py-3 font-medium">{c.colMeaning}</th>
+        </tr>
+      </thead>
+      <tbody class="text-mauve-700 dark:text-mauve-400">
+        <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+          <td class="px-4 py-3 align-top"><code class="rounded bg-mauve-950/5 px-1.5 py-0.5 font-mono text-[0.85em] text-mauve-950 dark:bg-white/10 dark:text-white">CHOHLE_BACKUP_KEEP</code></td>
+          <td class="px-4 py-3 align-top font-mono text-[0.85em]">7</td>
+          <td class="px-4 py-3 align-top">{c.keepDesc}</td>
+        </tr>
+        <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+          <td class="px-4 py-3 align-top"><code class="rounded bg-mauve-950/5 px-1.5 py-0.5 font-mono text-[0.85em] text-mauve-950 dark:bg-white/10 dark:text-white">BACKUP_PATH</code></td>
+          <td class="px-4 py-3 align-top">{c.pathDefault}</td>
+          <td class="px-4 py-3 align-top">{c.pathDesc}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>{c.settingsNote}</p>
 
   <h2 id="restore">{c.restoreH2}</h2>
   <p>{c.restoreP}</p>
-  <CodeBlock prompt={false} label="bash" code={`docker compose down
-rm -rf data && cp -r backup-data-2026-01-01 data
-docker compose up -d`} />
+  <p><strong>{c.restoreStop}</strong></p>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml stop app
+docker compose -f docker-compose.prod.yml run --rm app chohle backup:list
+docker compose -f docker-compose.prod.yml run --rm app chohle backup:restore 2026-03-14_020512_nightly
+docker compose -f docker-compose.prod.yml start app`} />
+  <p>{c.restoreNoDocker}</p>
+  <p>{c.restoreOlder}</p>
 
   <h2 id="schedule">{c.scheduleH2}</h2>
-  <p>{c.scheduleP1} <code>cron</code> {c.scheduleP2}</p>
+  <p>{c.scheduleWarn}</p>
+  <p>{c.scheduleP1} <code>cron</code>{c.scheduleP2}</p>
+
+  <h2 id="not-included">{c.notInH2}</h2>
+  <ul>
+    <li>{c.notIn1}</li>
+    <li>{c.notIn2}</li>
+  </ul>
 </DocsLayout>
