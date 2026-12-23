@@ -76,6 +76,7 @@ const content = {
         ],
       },
     ],
+    v010Date: "23 December 2026",
     v001Date: "25 June 2026",
     v001P: "The first public release: invoices with QR-bill, quotes, customers, projects, expenses, income, bank reconciliation, mail sync, reminders, the assistant and the year-end tax export.",
   },
@@ -147,6 +148,7 @@ const content = {
         ],
       },
     ],
+    v010Date: "23. Dezember 2026",
     v001Date: "25. Juni 2026",
     v001P: "Die erste öffentliche Version: Rechnungen mit QR-Rechnung, Offerten, Kunden, Projekte, Ausgaben, Einnahmen, Bankabgleich, Mail-Sync, Mahnungen, der Assistent und der Steuerexport zum Jahresende.",
   },
@@ -218,6 +220,7 @@ const content = {
         ],
       },
     ],
+    v010Date: "23 décembre 2026",
     v001Date: "25 juin 2026",
     v001P: "La première version publique : factures avec QR-facture, devis, clients, projets, dépenses, revenus, rapprochement bancaire, synchronisation des e-mails, rappels, l'assistant et l'export fiscal de fin d'année.",
   },
@@ -289,6 +292,7 @@ const content = {
         ],
       },
     ],
+    v010Date: "23 dicembre 2026",
     v001Date: "25 giugno 2026",
     v001P: "La prima versione pubblica: fatture con QR-fattura, preventivi, clienti, progetti, uscite, entrate, riconciliazione bancaria, sincronizzazione della posta, solleciti, l'assistente e l'export fiscale di fine anno.",
   },
@@ -305,6 +309,7 @@ const upgrading = getDocsFlat(lang).find((l) => l.slug === "/docs/upgrading")!;
   </p>
 
   <h2 id="v0-1-0">0.1.0</h2>
+  <p>{c.v010Date}</p>
   <h3>{c.upgradeH}</h3>
   <p>{c.upgradeP} <a href={upgrading.href}>{upgrading.title}</a></p>
   {
