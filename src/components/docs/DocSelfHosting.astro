@@ -10,69 +10,89 @@ const content = {
     metaTitle: "chohle docs: Self-hosting",
     metaDescription: "Run chohle on your own server with Docker Compose, keep your data, and put it behind HTTPS.",
     h1: "Self-hosting",
-    intro: "chohle is designed to run on your own server. All you need is Docker. Clone the repo, set strong secrets, and start the stack.",
+    intro: "chohle is designed to run on your own server. You need a Linux server with Docker and a domain that points to it. Clone the repo, set strong secrets, and start the stack.",
     runHeading: "Run it",
-    runNote: "Edit .env first: set a real NUXT_ADMIN_PASSWORD and long random NUXT_SESSION_PASSWORD and CHOHLE_SECRET values before the first start.",
+    runNote: "Edit .env first: set DOMAIN to your domain, and long random values for NUXT_APP_SECRET and CHOHLE_SECRET (openssl rand -base64 32) before the first start. The app does not start while they still hold the change-me placeholders.",
+    accountP: "Then create your admin account. The command asks for a password of at least 10 characters. After signing in, set up two-factor sign-in under Profile.",
     dataHeading: "Your data",
-    dataA: "Everything lives in the",
-    dataB: "folder next to the compose file, so it survives restarts and updates. Keep it safe with",
+    dataA: "Everything lives in the Docker volume",
+    dataB: ", so it survives restarts and updates. docker compose down keeps it; down -v deletes it. Keep it safe with",
     dataLink: "Backups",
     dataEnd: ".",
+    rootP: "The server runs as an unprivileged user (uid 1000), not as root. A folder you mount into the container, for example a bank statement folder, must be readable and writable by uid 1000. CHOHLE_RUN_AS_ROOT=true in .env restores the old behaviour.",
     httpsHeading: "HTTPS and a domain",
-    httpsP: "chohle serves plain HTTP on port 3000. Put it behind a reverse proxy such as Caddy, nginx or Traefik to add HTTPS and your own domain.",
+    httpsP: "docker-compose.prod.yml starts Caddy in front of the app. Caddy gets a Let's Encrypt certificate for DOMAIN by itself, so the domain must already resolve to the server and ports 80 and 443 must be open. If you run your own reverse proxy instead of the bundled Caddy, set NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1; otherwise all visitors count as one client and share one rate limit.",
     updateHeading: "Updating",
-    updateP: "Pull the latest code and rebuild. Your data folder is left untouched:",
+    updateP: "Pull the new image and recreate the app. Your data is left untouched, and database migrations run on startup. To pin a version, set CHOHLE_TAG in .env first, for example CHOHLE_TAG=0.1.0.",
+    upgradeA: "Coming from 0.0.1? Follow",
+    upgradeLink: "Upgrading from 0.0.1 to 0.1.0",
+    upgradeEnd: " before you pull.",
   },
   de: {
     metaTitle: "chohle Doku: Self-Hosting",
     metaDescription: "Betreibe chohle auf deinem eigenen Server mit Docker Compose, behalte deine Daten und stell es hinter HTTPS.",
     h1: "Self-Hosting",
-    intro: "chohle ist für den Betrieb auf dem eigenen Server gemacht. Du brauchst nur Docker. Klone das Repo, setze starke Secrets und starte den Stack.",
+    intro: "chohle ist für den Betrieb auf dem eigenen Server gemacht. Du brauchst einen Linux-Server mit Docker und eine Domain, die darauf zeigt. Klone das Repo, setze starke Secrets und starte den Stack.",
     runHeading: "Betreiben",
-    runNote: "Bearbeite zuerst .env: setze ein echtes NUXT_ADMIN_PASSWORD und lange zufällige NUXT_SESSION_PASSWORD- und CHOHLE_SECRET-Werte vor dem ersten Start.",
+    runNote: "Bearbeite zuerst .env: Setze vor dem ersten Start DOMAIN auf deine Domain und lange zufällige Werte für NUXT_APP_SECRET und CHOHLE_SECRET (openssl rand -base64 32). Die App startet nicht, solange dort noch die change-me-Platzhalter stehen.",
+    accountP: "Lege danach dein Admin-Konto an. Der Befehl fragt nach einem Passwort mit mindestens 10 Zeichen. Richte nach der Anmeldung unter Profil die Zwei-Faktor-Anmeldung ein.",
     dataHeading: "Deine Daten",
-    dataA: "Alles liegt im Ordner",
-    dataB: "neben der Compose-Datei und übersteht so Neustarts und Updates. Sichere ihn mit",
+    dataA: "Alles liegt im Docker-Volume",
+    dataB: " und übersteht so Neustarts und Updates. docker compose down behält es, down -v löscht es. Sichere es mit",
     dataLink: "Backups",
     dataEnd: ".",
+    rootP: "Der Server läuft als unprivilegierter Benutzer (uid 1000), nicht als root. Ein Ordner, den du in den Container einbindest, zum Beispiel ein Ordner für Kontoauszüge, muss für uid 1000 lesbar und schreibbar sein. CHOHLE_RUN_AS_ROOT=true in .env stellt das alte Verhalten wieder her.",
     httpsHeading: "HTTPS und eine Domain",
-    httpsP: "chohle liefert einfaches HTTP auf Port 3000. Stell es hinter einen Reverse-Proxy wie Caddy, nginx oder Traefik für HTTPS und deine eigene Domain.",
+    httpsP: "docker-compose.prod.yml startet Caddy vor der App. Caddy holt selbst ein Let's-Encrypt-Zertifikat für DOMAIN. Die Domain muss deshalb bereits auf den Server zeigen, und die Ports 80 und 443 müssen offen sein. Wenn du statt des mitgelieferten Caddy einen eigenen Reverse-Proxy betreibst, setze NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1; sonst zählen alle Besucher als ein Client und teilen sich ein Rate-Limit.",
     updateHeading: "Aktualisieren",
-    updateP: "Hol den neuesten Code und baue neu. Dein Datenordner bleibt unangetastet:",
+    updateP: "Hol das neue Image und erstelle die App neu. Deine Daten bleiben unangetastet, und die Datenbank-Migrationen laufen beim Start. Um eine Version festzulegen, setze zuerst CHOHLE_TAG in .env, zum Beispiel CHOHLE_TAG=0.1.0.",
+    upgradeA: "Du kommst von 0.0.1? Folge",
+    upgradeLink: "Upgrade von 0.0.1 auf 0.1.0",
+    upgradeEnd: ", bevor du das Image holst.",
   },
   fr: {
     metaTitle: "Doc chohle: Auto-hébergement",
     metaDescription: "Faites tourner chohle sur votre propre serveur avec Docker Compose, gardez vos données et passez-le derrière HTTPS.",
     h1: "Auto-hébergement",
-    intro: "chohle est conçu pour tourner sur votre propre serveur. Il vous suffit de Docker. Clonez le dépôt, définissez des secrets solides et lancez la stack.",
+    intro: "chohle est conçu pour tourner sur votre propre serveur. Il vous faut un serveur Linux avec Docker et un domaine qui pointe vers lui. Clonez le dépôt, définissez des secrets solides et lancez la stack.",
     runHeading: "Lancez-le",
-    runNote: "Modifiez d'abord .env : définissez un vrai NUXT_ADMIN_PASSWORD et de longues valeurs aléatoires NUXT_SESSION_PASSWORD et CHOHLE_SECRET avant le premier démarrage.",
+    runNote: "Modifiez d'abord .env : avant le premier démarrage, mettez votre domaine dans DOMAIN et de longues valeurs aléatoires dans NUXT_APP_SECRET et CHOHLE_SECRET (openssl rand -base64 32). L'application ne démarre pas tant qu'ils contiennent les valeurs d'exemple change-me.",
+    accountP: "Créez ensuite votre compte admin. La commande demande un mot de passe d'au moins 10 caractères. Après la connexion, configurez la connexion à deux facteurs sous Profil.",
     dataHeading: "Vos données",
-    dataA: "Tout vit dans le dossier",
-    dataB: "à côté du fichier compose, et survit donc aux redémarrages et aux mises à jour. Gardez-le en sécurité avec les",
+    dataA: "Tout vit dans le volume Docker",
+    dataB: " et survit donc aux redémarrages et aux mises à jour. docker compose down le conserve, down -v le supprime. Gardez-le en sécurité avec les",
     dataLink: "Sauvegardes",
     dataEnd: ".",
+    rootP: "Le serveur tourne avec un utilisateur sans privilèges (uid 1000), pas en root. Un dossier que vous montez dans le conteneur, par exemple un dossier de relevés bancaires, doit être lisible et modifiable par l'uid 1000. CHOHLE_RUN_AS_ROOT=true dans .env rétablit l'ancien comportement.",
     httpsHeading: "HTTPS et un domaine",
-    httpsP: "chohle sert du HTTP simple sur le port 3000. Placez-le derrière un reverse proxy comme Caddy, nginx ou Traefik pour ajouter HTTPS et votre propre domaine.",
+    httpsP: "docker-compose.prod.yml lance Caddy devant l'application. Caddy obtient lui-même un certificat Let's Encrypt pour DOMAIN. Le domaine doit donc déjà pointer vers le serveur, et les ports 80 et 443 doivent être ouverts. Si vous utilisez votre propre reverse proxy à la place du Caddy fourni, définissez NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1 ; sinon tous les visiteurs comptent comme un seul client et partagent une seule limite de requêtes.",
     updateHeading: "Mise à jour",
-    updateP: "Récupérez le dernier code et reconstruisez. Votre dossier de données reste intact :",
+    updateP: "Récupérez la nouvelle image et recréez l'application. Vos données restent intactes et les migrations de la base s'exécutent au démarrage. Pour fixer une version, définissez d'abord CHOHLE_TAG dans .env, par exemple CHOHLE_TAG=0.1.0.",
+    upgradeA: "Vous venez de 0.0.1 ? Suivez",
+    upgradeLink: "Mise à niveau de 0.0.1 vers 0.1.0",
+    upgradeEnd: " avant de récupérer l'image.",
   },
   it: {
     metaTitle: "Doc chohle: Auto-hosting",
     metaDescription: "Esegui chohle sul tuo server con Docker Compose, conserva i tuoi dati e mettilo dietro HTTPS.",
     h1: "Auto-hosting",
-    intro: "chohle è progettato per girare sul tuo server. Ti basta Docker. Clona il repository, imposta segreti robusti e avvia lo stack.",
+    intro: "chohle è progettato per girare sul tuo server. Ti servono un server Linux con Docker e un dominio che punta al server. Clona il repository, imposta segreti robusti e avvia lo stack.",
     runHeading: "Eseguilo",
-    runNote: "Modifica prima .env: imposta una NUXT_ADMIN_PASSWORD vera e valori lunghi e casuali per NUXT_SESSION_PASSWORD e CHOHLE_SECRET prima del primo avvio.",
+    runNote: "Modifica prima .env: prima del primo avvio imposta DOMAIN sul tuo dominio e valori lunghi e casuali per NUXT_APP_SECRET e CHOHLE_SECRET (openssl rand -base64 32). L'app non si avvia finché contengono ancora i segnaposto change-me.",
+    accountP: "Poi crea il tuo account admin. Il comando chiede una password di almeno 10 caratteri. Dopo l'accesso, configura l'accesso a due fattori in Profilo.",
     dataHeading: "I tuoi dati",
-    dataA: "Tutto vive nella cartella",
-    dataB: "accanto al file compose, quindi sopravvive a riavvii e aggiornamenti. Tienila al sicuro con i",
+    dataA: "Tutto vive nel volume Docker",
+    dataB: ", quindi sopravvive a riavvii e aggiornamenti. docker compose down lo conserva, down -v lo elimina. Tienilo al sicuro con i",
     dataLink: "Backup",
     dataEnd: ".",
+    rootP: "Il server gira con un utente senza privilegi (uid 1000), non come root. Una cartella che monti nel container, per esempio una cartella di estratti conto, deve essere leggibile e scrivibile da uid 1000. CHOHLE_RUN_AS_ROOT=true in .env ripristina il comportamento precedente.",
     httpsHeading: "HTTPS e un dominio",
-    httpsP: "chohle serve HTTP semplice sulla porta 3000. Mettilo dietro un reverse proxy come Caddy, nginx o Traefik per aggiungere HTTPS e il tuo dominio.",
+    httpsP: "docker-compose.prod.yml avvia Caddy davanti all'app. Caddy ottiene da solo un certificato Let's Encrypt per DOMAIN. Il dominio deve quindi già puntare al server e le porte 80 e 443 devono essere aperte. Se usi un tuo reverse proxy al posto del Caddy incluso, imposta NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1; altrimenti tutti i visitatori contano come un solo client e condividono un unico limite di richieste.",
     updateHeading: "Aggiornamento",
-    updateP: "Scarica il codice più recente e ricostruisci. La cartella dei dati resta intatta:",
+    updateP: "Scarica la nuova immagine e ricrea l'app. I tuoi dati restano intatti e le migrazioni del database vengono eseguite all'avvio. Per fissare una versione, imposta prima CHOHLE_TAG in .env, per esempio CHOHLE_TAG=0.1.0.",
+    upgradeA: "Vieni da 0.0.1? Segui",
+    upgradeLink: "Aggiornamento da 0.0.1 a 0.1.0",
+    upgradeEnd: " prima di scaricare l'immagine.",
   },
 } as const;
 const c = content[lang] ?? content.en;
@@ -85,18 +105,22 @@ const c = content[lang] ?? content.en;
   <h2 id="run">{c.runHeading}</h2>
   <CodeBlock prompt={false} label="bash" code={`git clone https://github.com/chohle/chohle.git
 cd chohle
-cp .env.example .env
-docker compose up -d`} />
+cp .env.sample .env
+docker compose -f docker-compose.prod.yml up -d`} />
   <p>{c.runNote}</p>
+  <p>{c.accountP}</p>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml exec app chohle admin:create <username>`} />
 
   <h2 id="data">{c.dataHeading}</h2>
-  <p>{c.dataA} <code>data/</code> {c.dataB} <a href={localize("/docs/backups", lang)}>{c.dataLink}</a>{c.dataEnd}</p>
+  <p>{c.dataA} <code>appdata</code>{c.dataB} <a href={localize("/docs/backups", lang)}>{c.dataLink}</a>{c.dataEnd}</p>
+  <p>{c.rootP}</p>
 
   <h2 id="https">{c.httpsHeading}</h2>
   <p>{c.httpsP}</p>
 
   <h2 id="updating">{c.updateHeading}</h2>
   <p>{c.updateP}</p>
-  <CodeBlock prompt={false} label="bash" code={`git pull
-docker compose up -d --build`} />
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d`} />
+  <p>{c.upgradeA} <a href={localize("/docs/upgrading", lang)}>{c.upgradeLink}</a>{c.upgradeEnd}</p>
 </DocsLayout>

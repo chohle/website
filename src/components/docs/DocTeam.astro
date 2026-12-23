@@ -1,0 +1,558 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { getLangFromUrl } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  en: {
+    metaTitle: "chohle docs: Accounts, company mode & roles",
+    metaDescription: "Create the admin account, switch on company mode, invite users and see what an admin, a member and an accountant may do.",
+    h1: "Accounts, company mode & roles",
+    intro: "chohle starts as a tool for one person: one admin account and nothing to manage. A company switches on company mode and invites the people it works with. One instance is one company: everyone works in the same books.",
+    adminH2: "The admin account",
+    adminP: "No account is configured in <code>.env</code>. You create the admin on the server, with a command, once the app has started for the first time:",
+    adminCode: `# Production (docker-compose.prod.yml)
+docker compose -f docker-compose.prod.yml exec app chohle admin:create eli
+
+# Development (docker compose up)
+docker compose exec app yarn chohle admin:create eli
+
+# Without Docker, in the project folder
+yarn chohle admin:create eli`,
+    adminPassword: "The command asks for the password twice, without showing it. The password needs at least 10 characters and is stored only as a hash. For a script, pass it as the second argument (<code>chohle admin:create eli 'a-long-password'</code>) or pipe it in as a single line. A password on the command line ends up in the shell history, so prefer the prompt. A password that starts with dashes goes after <code>--</code>.",
+    adminEnv: "Without Docker the command reads the <code>.env</code> of the folder it is run in, as <code>yarn dev</code> does, so both open the same database (<code>DATABASE_PATH</code>). A server started by hand with <code>node .output/server/index.mjs</code> reads no <code>.env</code>: give it the same paths in its environment, or the command works on another database than the one the server uses.",
+    adminAgain: "You can run the command again for a further admin. It never changes an existing account unless you add <code>--reset</code>:",
+    adminReset: "<code>--reset</code> is the way back in after a lockout. It gives the account the new password, makes it an active admin again and switches its two-factor sign-in off. Whoever can run commands on the server can do this, so the server itself has to be protected. Nobody can do it from a browser.",
+    adminAfter: "After the first sign-in, set up two-factor sign-in under <strong>Profile</strong>.",
+    modeH2: "Company mode",
+    modeP: "Whether several people work in the instance is a setting of the installation, in <code>.env</code>:",
+    modeRestart: "Restart the app after changing it. It is off by default.",
+    modeCols: ["", "Off (on your own)", "CHOHLE_TEAM=true (company)"],
+    modeRows: [
+      ["Accounts", "Admins only", "Admins and members"],
+      ["Settings > Team", "Not shown", "Shown to admins"],
+      ["Inviting users", "Not possible", "By an admin"],
+      ["Member accounts", "Cannot sign in", "Can sign in"],
+      ["Two-factor for everyone", "Per account only", "An admin can require it"],
+    ],
+    modeOffH3: "Switching it off again",
+    modeOff: "Switching company mode off later locks every member out without deleting anything. Switching it on again lets them back in. A two-factor requirement for everyone is part of company mode: while the mode is off it does not apply, and each admin decides for their own account. It applies again when the mode comes back.",
+    inviteH2: "Inviting people",
+    inviteSteps: [
+      "Open <strong>Settings > Team</strong>.",
+      "Enter name, email address and role.",
+      "The person gets an email with a link, opens it and chooses their own password. The link works once and for 7 days. Their login name is their email address.",
+    ],
+    inviteNoMail: "Without a mail server the invitation cannot be emailed. The link is then shown to you in Settings, and you pass it on yourself.",
+    inviteSso: "With sign-in with Google or Microsoft set up, an invited person can also accept by signing in with the invited address, and a whole email domain can be allowed to join as members without invitations.",
+    rolesH2: "Roles",
+    rolesP: "There are three roles:",
+    roles: [
+      "<strong>Admin</strong>: the company owner or whoever keeps the books. Everything is open.",
+      "<strong>Member</strong>: staff who write quotes and invoices. They work with customers and sales and do not see the company's money.",
+      "<strong>Accountant</strong>: the fiduciary or bookkeeper from outside. They see the books and download the tax export, and cannot change anything.",
+    ],
+    permH3: "What each role can do",
+    permCols: ["Area", "What", "Admin", "Member", "Accountant"],
+    permRows: [
+      ["Customers", "See"],
+      ["", "Create, change, delete"],
+      ["Articles", "See"],
+      ["", "Create, change, delete"],
+      ["Quotes", "See, PDF"],
+      ["", "Write, change, send by email, attach documents"],
+      ["Invoices", "See, PDF with QR-bill"],
+      ["", "Write, change, send by email"],
+      ["", "Send payment reminders"],
+      ["Letters", "See, PDF"],
+      ["", "Write, finish, delete drafts, save templates"],
+      ["Sales pipeline", "See projects, stages, notes"],
+      ["", "Read the email conversations of a project"],
+      ["", "Change them"],
+      ["Procurement", "See supplier projects"],
+      ["", "Change them (closing one books an expense)"],
+      ["Search", "Customers, quotes, invoices, sales projects"],
+      ["", "Expenses, procurement projects in the results"],
+      ["Dashboard", "Turnover, open amounts, profit"],
+      ["", "Own start page: documents that wait, own latest documents"],
+      ["Money", "See income, expenses with receipts, payments, categories"],
+      ["", "Change them"],
+      ["Bank", "See statements and reconciliation"],
+      ["", "Bank connection, import, reconcile"],
+      ["Reminders", "See what is overdue"],
+      ["Tax export", "Download the year-end export"],
+      ["", "Add receipts, mark as not needed"],
+      ["Shared inbox", "Unassigned incoming mail"],
+      ["Activity", "Feed of business events (paid, sent, overdue)"],
+      ["History", "Who did what, sign-ins, refused attempts"],
+      ["Assistant and MCP", "In-app assistant, access tokens"],
+      ["Business profile", "Read the sender details (for documents)"],
+      ["", "Change them, logo, email template, reminder texts"],
+      ["Settings", "Appearance (theme) and language, for oneself"],
+      ["", "Mail connections, everything else"],
+      ["Own account", "Password, two-factor sign-in, signed-in devices"],
+      ["Users", "Invite, change role, disable, remove, reset two-factor"],
+      ["", "Require two-factor sign-in for everyone"],
+    ],
+    permAfter: "A member opens the app on their own start page (drafts, quotes without an answer, unpaid invoices, their latest documents), and the navigation only shows what they may use. An accountant sees the pages of the books without any button that adds, changes, sends or deletes.",
+    enforceH3: "How it is enforced",
+    enforceP: "The split is decided on the server, not by hiding buttons. There is a list of what a member and an accountant may call. Everything that is not on their list answers 403. For an accountant the list holds reading only. A feature added later is therefore admin-only until it is put on the list on purpose. The role is read from the database on every request, so a changed role applies at once.",
+    manageH2: "Managing users",
+    manageP: "In <strong>Settings > Team</strong> an admin can:",
+    manage: [
+      "make a member an admin and back;",
+      "send a new link, for a lost invitation or a forgotten password;",
+      "disable an account (it is signed out at once and can be enabled again);",
+      "reset a user's two-factor sign-in after a lost phone;",
+      "remove an account.",
+    ],
+    manageKeep: "The workspace always keeps at least one active admin, and an admin cannot remove their own account.",
+    notesH2: "Good to know",
+    notes: [
+      "Passwords need at least 10 characters. An admin never sees or sets someone else's password.",
+      "Accounts and company mode are not available in demo mode.",
+      "An instance set up before this command existed keeps its admin account and password. <code>NUXT_ADMIN_USERNAME</code> and <code>NUXT_ADMIN_PASSWORD</code> in <code>.env</code> are no longer read and can be deleted.",
+      "The app does not start in production while an admin still has the old default password <code>change-me</code>. The log names the command that fixes it.",
+    ],
+  },
+  de: {
+    metaTitle: "chohle Doku: Konten, Firmenmodus & Rollen",
+    metaDescription: "Admin-Konto anlegen, Firmenmodus einschalten, Benutzer einladen und sehen, was Admin, Mitglied und Buchhaltung dürfen.",
+    h1: "Konten, Firmenmodus & Rollen",
+    intro: "chohle startet als Werkzeug für eine Person: ein Admin-Konto und nichts zu verwalten. Eine Firma schaltet den Firmenmodus ein und lädt die Leute ein, mit denen sie arbeitet. Eine Instanz ist eine Firma: Alle arbeiten in derselben Buchhaltung.",
+    adminH2: "Das Admin-Konto",
+    adminP: "In <code>.env</code> ist kein Konto konfiguriert. Du legst den Admin auf dem Server mit einem Befehl an, sobald die App zum ersten Mal gestartet ist:",
+    adminCode: `# Produktion (docker-compose.prod.yml)
+docker compose -f docker-compose.prod.yml exec app chohle admin:create eli
+
+# Entwicklung (docker compose up)
+docker compose exec app yarn chohle admin:create eli
+
+# Ohne Docker, im Projektordner
+yarn chohle admin:create eli`,
+    adminPassword: "Der Befehl fragt zweimal nach dem Passwort, ohne es anzuzeigen. Das Passwort braucht mindestens 10 Zeichen und wird nur als Hash gespeichert. Für ein Skript übergibst du es als zweites Argument (<code>chohle admin:create eli 'a-long-password'</code>) oder leitest es als eine einzelne Zeile per Pipe hinein. Ein Passwort auf der Befehlszeile landet im Verlauf der Shell, nimm deshalb lieber die Abfrage. Ein Passwort, das mit Bindestrichen beginnt, steht nach <code>--</code>.",
+    adminEnv: "Ohne Docker liest der Befehl die <code>.env</code> des Ordners, in dem er ausgeführt wird, so wie <code>yarn dev</code>. Beide öffnen also dieselbe Datenbank (<code>DATABASE_PATH</code>). Ein von Hand mit <code>node .output/server/index.mjs</code> gestarteter Server liest keine <code>.env</code>: Gib ihm dieselben Pfade in seiner Umgebung mit, sonst arbeitet der Befehl auf einer anderen Datenbank als der Server.",
+    adminAgain: "Du kannst den Befehl für einen weiteren Admin erneut ausführen. Er ändert nie ein bestehendes Konto, ausser du hängst <code>--reset</code> an:",
+    adminReset: "<code>--reset</code> ist der Weg zurück, wenn du ausgesperrt bist. Das Konto erhält das neue Passwort, wird wieder ein aktiver Admin, und seine Zwei-Faktor-Anmeldung wird ausgeschaltet. Das kann jeder, der auf dem Server Befehle ausführen kann, deshalb muss der Server selbst geschützt sein. Aus dem Browser kann es niemand.",
+    adminAfter: "Richte nach der ersten Anmeldung unter <strong>Profil</strong> die Zwei-Faktor-Anmeldung ein.",
+    modeH2: "Firmenmodus",
+    modeP: "Ob mehrere Personen in der Instanz arbeiten, ist eine Einstellung der Installation, in <code>.env</code>:",
+    modeRestart: "Starte die App nach der Änderung neu. Standardmässig ist der Firmenmodus aus.",
+    modeCols: ["", "Aus (allein)", "CHOHLE_TEAM=true (Firma)"],
+    modeRows: [
+      ["Konten", "Nur Admins", "Admins und Mitglieder"],
+      ["Einstellungen > Team", "Nicht sichtbar", "Für Admins sichtbar"],
+      ["Benutzer einladen", "Nicht möglich", "Durch einen Admin"],
+      ["Mitglieder-Konten", "Können sich nicht anmelden", "Können sich anmelden"],
+      ["Zwei-Faktor für alle", "Nur pro Konto", "Ein Admin kann es verlangen"],
+    ],
+    modeOffH3: "Wieder ausschalten",
+    modeOff: "Schaltest du den Firmenmodus später aus, sind alle Mitglieder ausgesperrt, gelöscht wird nichts. Schaltest du ihn wieder ein, kommen sie wieder hinein. Die Zwei-Faktor-Pflicht für alle gehört zum Firmenmodus: Solange er aus ist, gilt sie nicht, und jeder Admin entscheidet für sein eigenes Konto. Sie gilt wieder, sobald der Modus zurück ist.",
+    inviteH2: "Leute einladen",
+    inviteSteps: [
+      "Öffne <strong>Einstellungen > Team</strong>.",
+      "Gib Name, E-Mail-Adresse und Rolle ein.",
+      "Die Person erhält eine E-Mail mit einem Link, öffnet ihn und wählt ihr eigenes Passwort. Der Link funktioniert einmal und 7 Tage lang. Der Benutzername ist die E-Mail-Adresse.",
+    ],
+    inviteNoMail: "Ohne Mailserver kann die Einladung nicht per E-Mail gesendet werden. Der Link wird dir dann in den Einstellungen angezeigt, und du gibst ihn selbst weiter.",
+    inviteSso: "Ist die Anmeldung mit Google oder Microsoft eingerichtet, kann eine eingeladene Person die Einladung auch annehmen, indem sie sich mit der eingeladenen Adresse anmeldet. Zudem kann eine ganze E-Mail-Domain ohne Einladungen als Mitglieder zugelassen werden.",
+    rolesH2: "Rollen",
+    rolesP: "Es gibt drei Rollen:",
+    roles: [
+      "<strong>Admin</strong>: die Inhaberin oder der Inhaber der Firma oder wer die Bücher führt. Alles ist offen.",
+      "<strong>Mitglied</strong>: Mitarbeitende, die Offerten und Rechnungen schreiben. Sie arbeiten mit Kunden und Vertrieb und sehen das Geld der Firma nicht.",
+      "<strong>Buchhaltung</strong>: das Treuhandbüro oder die Buchhaltung von aussen. Sie sieht die Bücher und lädt den Steuerexport herunter und kann nichts ändern.",
+    ],
+    permH3: "Was jede Rolle darf",
+    permCols: ["Bereich", "Was", "Admin", "Mitglied", "Buchhaltung"],
+    permRows: [
+      ["Kunden", "Sehen"],
+      ["", "Erstellen, ändern, löschen"],
+      ["Artikel", "Sehen"],
+      ["", "Erstellen, ändern, löschen"],
+      ["Offerten", "Sehen, PDF"],
+      ["", "Schreiben, ändern, per E-Mail senden, Dokumente anhängen"],
+      ["Rechnungen", "Sehen, PDF mit QR-Rechnung"],
+      ["", "Schreiben, ändern, per E-Mail senden"],
+      ["", "Mahnungen senden"],
+      ["Briefe", "Sehen, PDF"],
+      ["", "Schreiben, abschliessen, Entwürfe löschen, Vorlagen speichern"],
+      ["Vertrieb", "Projekte, Phasen und Notizen sehen"],
+      ["", "Die E-Mail-Konversationen eines Projekts lesen"],
+      ["", "Ändern"],
+      ["Einkauf", "Lieferantenprojekte sehen"],
+      ["", "Ändern (das Abschliessen bucht eine Ausgabe)"],
+      ["Suche", "Kunden, Offerten, Rechnungen, Vertriebsprojekte"],
+      ["", "Ausgaben und Einkaufsprojekte in den Resultaten"],
+      ["Dashboard", "Umsatz, offene Beträge, Gewinn"],
+      ["", "Eigene Startseite: Dokumente, die warten, eigene neueste Dokumente"],
+      ["Geld", "Einnahmen, Ausgaben mit Belegen, Zahlungen und Kategorien sehen"],
+      ["", "Ändern"],
+      ["Bank", "Auszüge und Abgleich sehen"],
+      ["", "Bankverbindung, Import, Abgleichen"],
+      ["Mahnungen", "Sehen, was überfällig ist"],
+      ["Steuerexport", "Den Jahresexport herunterladen"],
+      ["", "Belege hinzufügen, als nicht nötig markieren"],
+      ["Gemeinsamer Posteingang", "Nicht zugeordnete eingehende E-Mails"],
+      ["Aktivität", "Feed der Geschäftsereignisse (bezahlt, gesendet, überfällig)"],
+      ["Verlauf", "Wer was getan hat, Anmeldungen, abgelehnte Versuche"],
+      ["Assistent und MCP", "Assistent in der App, Zugriffstoken"],
+      ["Firmenprofil", "Die Absenderangaben lesen (für Dokumente)"],
+      ["", "Ändern, Logo, E-Mail-Vorlage, Mahntexte"],
+      ["Einstellungen", "Erscheinungsbild (Theme) und Sprache, für sich selbst"],
+      ["", "Mailverbindungen, alles andere"],
+      ["Eigenes Konto", "Passwort, Zwei-Faktor-Anmeldung, angemeldete Geräte"],
+      ["Benutzer", "Einladen, Rolle ändern, deaktivieren, entfernen, Zwei-Faktor zurücksetzen"],
+      ["", "Zwei-Faktor-Anmeldung für alle verlangen"],
+    ],
+    permAfter: "Ein Mitglied öffnet die App auf seiner eigenen Startseite (Entwürfe, Offerten ohne Antwort, unbezahlte Rechnungen, die eigenen neuesten Dokumente), und die Navigation zeigt nur, was es nutzen darf. Die Buchhaltung sieht die Seiten der Bücher ohne Schaltflächen zum Hinzufügen, Ändern, Senden oder Löschen.",
+    enforceH3: "Wie es durchgesetzt wird",
+    enforceP: "Die Trennung wird auf dem Server entschieden, nicht durch das Ausblenden von Schaltflächen. Es gibt eine Liste dessen, was ein Mitglied und die Buchhaltung aufrufen dürfen. Alles, was nicht auf ihrer Liste steht, antwortet mit 403. Für die Buchhaltung enthält die Liste nur Lesezugriffe. Eine später hinzugefügte Funktion ist deshalb nur für Admins offen, bis sie bewusst auf die Liste gesetzt wird. Die Rolle wird bei jeder Anfrage aus der Datenbank gelesen, eine geänderte Rolle gilt also sofort.",
+    manageH2: "Benutzer verwalten",
+    manageP: "Unter <strong>Einstellungen > Team</strong> kann ein Admin:",
+    manage: [
+      "ein Mitglied zum Admin machen und zurück;",
+      "einen neuen Link senden, bei einer verlorenen Einladung oder einem vergessenen Passwort;",
+      "ein Konto deaktivieren (es wird sofort abgemeldet und kann wieder aktiviert werden);",
+      "die Zwei-Faktor-Anmeldung eines Benutzers nach einem verlorenen Handy zurücksetzen;",
+      "ein Konto entfernen.",
+    ],
+    manageKeep: "Es bleibt immer mindestens ein aktiver Admin, und ein Admin kann sein eigenes Konto nicht entfernen.",
+    notesH2: "Gut zu wissen",
+    notes: [
+      "Passwörter brauchen mindestens 10 Zeichen. Ein Admin sieht oder setzt nie das Passwort einer anderen Person.",
+      "Konten und Firmenmodus sind im Demo-Modus nicht verfügbar.",
+      "Eine Instanz, die eingerichtet wurde, bevor es diesen Befehl gab, behält ihr Admin-Konto und ihr Passwort. <code>NUXT_ADMIN_USERNAME</code> und <code>NUXT_ADMIN_PASSWORD</code> in <code>.env</code> werden nicht mehr gelesen und können gelöscht werden.",
+      "Die App startet in Produktion nicht, solange ein Admin noch das alte Standardpasswort <code>change-me</code> hat. Das Log nennt den Befehl, der das behebt.",
+    ],
+  },
+  fr: {
+    metaTitle: "Doc chohle: Comptes, mode entreprise & rôles",
+    metaDescription: "Créer le compte admin, activer le mode entreprise, inviter des utilisateurs et voir ce que peuvent faire un admin, un membre et un comptable.",
+    h1: "Comptes, mode entreprise & rôles",
+    intro: "chohle démarre comme un outil pour une seule personne : un compte admin et rien à gérer. Une entreprise active le mode entreprise et invite les personnes avec qui elle travaille. Une instance correspond à une entreprise : tout le monde travaille dans la même comptabilité.",
+    adminH2: "Le compte admin",
+    adminP: "Aucun compte n'est configuré dans <code>.env</code>. Vous créez l'admin sur le serveur, avec une commande, une fois que l'application a démarré pour la première fois :",
+    adminCode: `# Production (docker-compose.prod.yml)
+docker compose -f docker-compose.prod.yml exec app chohle admin:create eli
+
+# Développement (docker compose up)
+docker compose exec app yarn chohle admin:create eli
+
+# Sans Docker, dans le dossier du projet
+yarn chohle admin:create eli`,
+    adminPassword: "La commande demande le mot de passe deux fois, sans l'afficher. Le mot de passe doit comporter au moins 10 caractères et n'est stocké que sous forme de hachage. Pour un script, passez-le comme deuxième argument (<code>chohle admin:create eli 'a-long-password'</code>) ou envoyez-le par un pipe, sur une seule ligne. Un mot de passe sur la ligne de commande se retrouve dans l'historique du shell, préférez donc la saisie. Un mot de passe qui commence par des tirets se place après <code>--</code>.",
+    adminEnv: "Sans Docker, la commande lit le <code>.env</code> du dossier où elle est lancée, comme <code>yarn dev</code>. Les deux ouvrent donc la même base de données (<code>DATABASE_PATH</code>). Un serveur démarré à la main avec <code>node .output/server/index.mjs</code> ne lit aucun <code>.env</code> : donnez-lui les mêmes chemins dans son environnement, sinon la commande travaille sur une autre base que celle du serveur.",
+    adminAgain: "Vous pouvez relancer la commande pour un admin supplémentaire. Elle ne modifie jamais un compte existant, sauf si vous ajoutez <code>--reset</code> :",
+    adminReset: "<code>--reset</code> permet de revenir quand vous êtes bloqué dehors. Le compte reçoit le nouveau mot de passe, redevient un admin actif et sa double authentification est désactivée. Toute personne qui peut lancer des commandes sur le serveur peut le faire, le serveur lui-même doit donc être protégé. Personne ne peut le faire depuis un navigateur.",
+    adminAfter: "Après la première connexion, configurez la double authentification sous <strong>Profil</strong>.",
+    modeH2: "Mode entreprise",
+    modeP: "Le fait que plusieurs personnes travaillent dans l'instance est un réglage de l'installation, dans <code>.env</code> :",
+    modeRestart: "Redémarrez l'application après la modification. Le mode entreprise est désactivé par défaut.",
+    modeCols: ["", "Désactivé (seul)", "CHOHLE_TEAM=true (entreprise)"],
+    modeRows: [
+      ["Comptes", "Admins uniquement", "Admins et membres"],
+      ["Paramètres > Équipe", "Non affiché", "Affiché aux admins"],
+      ["Inviter des utilisateurs", "Impossible", "Par un admin"],
+      ["Comptes de membres", "Ne peuvent pas se connecter", "Peuvent se connecter"],
+      ["Double authentification pour tous", "Par compte uniquement", "Un admin peut l'exiger"],
+    ],
+    modeOffH3: "Le désactiver à nouveau",
+    modeOff: "Si vous désactivez le mode entreprise plus tard, tous les membres sont bloqués, sans que rien ne soit supprimé. Si vous le réactivez, ils peuvent de nouveau entrer. L'obligation de double authentification pour tous fait partie du mode entreprise : tant que le mode est désactivé, elle ne s'applique pas et chaque admin décide pour son propre compte. Elle s'applique de nouveau quand le mode revient.",
+    inviteH2: "Inviter des personnes",
+    inviteSteps: [
+      "Ouvrez <strong>Paramètres > Équipe</strong>.",
+      "Saisissez le nom, l'adresse e-mail et le rôle.",
+      "La personne reçoit un e-mail avec un lien, l'ouvre et choisit son propre mot de passe. Le lien fonctionne une fois et pendant 7 jours. Son nom d'utilisateur est son adresse e-mail.",
+    ],
+    inviteNoMail: "Sans serveur de messagerie, l'invitation ne peut pas être envoyée par e-mail. Le lien vous est alors affiché dans les paramètres et vous le transmettez vous-même.",
+    inviteSso: "Si la connexion avec Google ou Microsoft est configurée, une personne invitée peut aussi accepter en se connectant avec l'adresse invitée, et un domaine e-mail entier peut être autorisé à rejoindre l'instance comme membres, sans invitation.",
+    rolesH2: "Rôles",
+    rolesP: "Il y a trois rôles :",
+    roles: [
+      "<strong>Admin</strong> : le propriétaire de l'entreprise ou la personne qui tient les comptes. Tout est ouvert.",
+      "<strong>Membre</strong> : les collaborateurs qui rédigent des devis et des factures. Ils travaillent avec les clients et les ventes et ne voient pas l'argent de l'entreprise.",
+      "<strong>Comptable</strong> : la fiduciaire ou le comptable externe. Il voit les comptes et télécharge l'export fiscal, et ne peut rien modifier.",
+    ],
+    permH3: "Ce que chaque rôle peut faire",
+    permCols: ["Domaine", "Quoi", "Admin", "Membre", "Comptable"],
+    permRows: [
+      ["Clients", "Voir"],
+      ["", "Créer, modifier, supprimer"],
+      ["Articles", "Voir"],
+      ["", "Créer, modifier, supprimer"],
+      ["Devis", "Voir, PDF"],
+      ["", "Rédiger, modifier, envoyer par e-mail, joindre des documents"],
+      ["Factures", "Voir, PDF avec QR-facture"],
+      ["", "Rédiger, modifier, envoyer par e-mail"],
+      ["", "Envoyer des relances"],
+      ["Lettres", "Voir, PDF"],
+      ["", "Rédiger, terminer, supprimer des brouillons, enregistrer des modèles"],
+      ["Ventes", "Voir les projets, les étapes, les notes"],
+      ["", "Lire les conversations e-mail d'un projet"],
+      ["", "Les modifier"],
+      ["Achats", "Voir les projets fournisseurs"],
+      ["", "Les modifier (en clôturer un comptabilise une dépense)"],
+      ["Recherche", "Clients, devis, factures, projets de vente"],
+      ["", "Dépenses et projets d'achat dans les résultats"],
+      ["Tableau de bord", "Chiffre d'affaires, montants ouverts, bénéfice"],
+      ["", "Page d'accueil personnelle : documents en attente, ses derniers documents"],
+      ["Argent", "Voir les revenus, les dépenses avec justificatifs, les paiements, les catégories"],
+      ["", "Les modifier"],
+      ["Banque", "Voir les relevés et le rapprochement"],
+      ["", "Connexion bancaire, import, rapprochement"],
+      ["Relances", "Voir ce qui est en retard"],
+      ["Export fiscal", "Télécharger l'export de fin d'année"],
+      ["", "Ajouter des justificatifs, marquer comme non nécessaire"],
+      ["Boîte de réception partagée", "E-mails entrants non attribués"],
+      ["Activité", "Fil des événements commerciaux (payé, envoyé, en retard)"],
+      ["Historique", "Qui a fait quoi, connexions, tentatives refusées"],
+      ["Assistant et MCP", "Assistant dans l'application, jetons d'accès"],
+      ["Profil de l'entreprise", "Lire les coordonnées de l'expéditeur (pour les documents)"],
+      ["", "Les modifier, logo, modèle d'e-mail, textes de relance"],
+      ["Paramètres", "Apparence (thème) et langue, pour soi-même"],
+      ["", "Connexions de messagerie, tout le reste"],
+      ["Son propre compte", "Mot de passe, double authentification, appareils connectés"],
+      ["Utilisateurs", "Inviter, changer le rôle, désactiver, supprimer, réinitialiser la double authentification"],
+      ["", "Exiger la double authentification pour tous"],
+    ],
+    permAfter: "Un membre ouvre l'application sur sa propre page d'accueil (brouillons, devis sans réponse, factures impayées, ses derniers documents), et la navigation ne montre que ce qu'il peut utiliser. Un comptable voit les pages de la comptabilité sans aucun bouton pour ajouter, modifier, envoyer ou supprimer.",
+    enforceH3: "Comment c'est appliqué",
+    enforceP: "La séparation est décidée sur le serveur, pas en masquant des boutons. Il existe une liste de ce qu'un membre et un comptable peuvent appeler. Tout ce qui n'est pas sur leur liste répond 403. Pour un comptable, la liste ne contient que de la lecture. Une fonction ajoutée plus tard est donc réservée aux admins tant qu'elle n'est pas mise sur la liste volontairement. Le rôle est lu dans la base de données à chaque requête, un rôle modifié s'applique donc immédiatement.",
+    manageH2: "Gérer les utilisateurs",
+    manageP: "Dans <strong>Paramètres > Équipe</strong>, un admin peut :",
+    manage: [
+      "faire d'un membre un admin et inversement ;",
+      "envoyer un nouveau lien, pour une invitation perdue ou un mot de passe oublié ;",
+      "désactiver un compte (il est déconnecté immédiatement et peut être réactivé) ;",
+      "réinitialiser la double authentification d'un utilisateur après la perte d'un téléphone ;",
+      "supprimer un compte.",
+    ],
+    manageKeep: "Il reste toujours au moins un admin actif, et un admin ne peut pas supprimer son propre compte.",
+    notesH2: "Bon à savoir",
+    notes: [
+      "Les mots de passe doivent comporter au moins 10 caractères. Un admin ne voit ni ne définit jamais le mot de passe de quelqu'un d'autre.",
+      "Les comptes et le mode entreprise ne sont pas disponibles en mode démo.",
+      "Une instance installée avant l'existence de cette commande garde son compte admin et son mot de passe. <code>NUXT_ADMIN_USERNAME</code> et <code>NUXT_ADMIN_PASSWORD</code> dans <code>.env</code> ne sont plus lus et peuvent être supprimés.",
+      "L'application ne démarre pas en production tant qu'un admin a encore l'ancien mot de passe par défaut <code>change-me</code>. Le journal indique la commande qui corrige cela.",
+    ],
+  },
+  it: {
+    metaTitle: "Documentazione chohle: Account, modalità azienda & ruoli",
+    metaDescription: "Crea l'account admin, attiva la modalità azienda, invita utenti e scopri cosa possono fare admin, membro e contabile.",
+    h1: "Account, modalità azienda & ruoli",
+    intro: "chohle nasce come strumento per una persona: un account admin e niente da gestire. Un'azienda attiva la modalità azienda e invita le persone con cui lavora. Un'istanza è un'azienda: tutti lavorano nella stessa contabilità.",
+    adminH2: "L'account admin",
+    adminP: "In <code>.env</code> non è configurato alcun account. Crei l'admin sul server, con un comando, dopo che l'app è stata avviata per la prima volta:",
+    adminCode: `# Produzione (docker-compose.prod.yml)
+docker compose -f docker-compose.prod.yml exec app chohle admin:create eli
+
+# Sviluppo (docker compose up)
+docker compose exec app yarn chohle admin:create eli
+
+# Senza Docker, nella cartella del progetto
+yarn chohle admin:create eli`,
+    adminPassword: "Il comando chiede la password due volte, senza mostrarla. La password deve avere almeno 10 caratteri ed è salvata solo come hash. Per uno script, passala come secondo argomento (<code>chohle admin:create eli 'a-long-password'</code>) oppure inviala con una pipe, su una sola riga. Una password sulla riga di comando finisce nella cronologia della shell, quindi preferisci la richiesta interattiva. Una password che inizia con dei trattini va dopo <code>--</code>.",
+    adminEnv: "Senza Docker il comando legge il <code>.env</code> della cartella in cui viene eseguito, come <code>yarn dev</code>. Entrambi aprono quindi lo stesso database (<code>DATABASE_PATH</code>). Un server avviato a mano con <code>node .output/server/index.mjs</code> non legge alcun <code>.env</code>: dagli gli stessi percorsi nel suo ambiente, altrimenti il comando lavora su un database diverso da quello del server.",
+    adminAgain: "Puoi eseguire di nuovo il comando per un altro admin. Non modifica mai un account esistente, a meno che tu non aggiunga <code>--reset</code>:",
+    adminReset: "<code>--reset</code> è il modo per rientrare quando sei rimasto chiuso fuori. L'account riceve la nuova password, torna a essere un admin attivo e il suo accesso a due fattori viene disattivato. Può farlo chiunque possa eseguire comandi sul server, quindi il server stesso deve essere protetto. Nessuno può farlo da un browser.",
+    adminAfter: "Dopo il primo accesso, configura l'accesso a due fattori sotto <strong>Profilo</strong>.",
+    modeH2: "Modalità azienda",
+    modeP: "Se nell'istanza lavorano più persone è un'impostazione dell'installazione, in <code>.env</code>:",
+    modeRestart: "Riavvia l'app dopo la modifica. La modalità azienda è disattivata per impostazione predefinita.",
+    modeCols: ["", "Disattivata (da solo)", "CHOHLE_TEAM=true (azienda)"],
+    modeRows: [
+      ["Account", "Solo admin", "Admin e membri"],
+      ["Impostazioni > Team", "Non visibile", "Visibile agli admin"],
+      ["Invitare utenti", "Non possibile", "Da parte di un admin"],
+      ["Account dei membri", "Non possono accedere", "Possono accedere"],
+      ["Due fattori per tutti", "Solo per account", "Un admin può richiederlo"],
+    ],
+    modeOffH3: "Disattivarla di nuovo",
+    modeOff: "Se disattivi la modalità azienda in seguito, tutti i membri restano chiusi fuori, senza che nulla venga eliminato. Se la riattivi, possono rientrare. L'obbligo dei due fattori per tutti fa parte della modalità azienda: finché la modalità è disattivata non si applica, e ogni admin decide per il proprio account. Si applica di nuovo quando la modalità torna attiva.",
+    inviteH2: "Invitare persone",
+    inviteSteps: [
+      "Apri <strong>Impostazioni > Team</strong>.",
+      "Inserisci nome, indirizzo e-mail e ruolo.",
+      "La persona riceve un'e-mail con un link, lo apre e sceglie la propria password. Il link funziona una volta e per 7 giorni. Il suo nome utente è il suo indirizzo e-mail.",
+    ],
+    inviteNoMail: "Senza un server di posta l'invito non può essere inviato per e-mail. Il link ti viene allora mostrato nelle impostazioni e lo inoltri tu.",
+    inviteSso: "Se l'accesso con Google o Microsoft è configurato, una persona invitata può accettare anche accedendo con l'indirizzo invitato, e un intero dominio e-mail può essere autorizzato a entrare come membri senza inviti.",
+    rolesH2: "Ruoli",
+    rolesP: "Ci sono tre ruoli:",
+    roles: [
+      "<strong>Admin</strong>: il titolare dell'azienda o chi tiene la contabilità. Tutto è aperto.",
+      "<strong>Membro</strong>: il personale che scrive offerte e fatture. Lavora con clienti e vendite e non vede il denaro dell'azienda.",
+      "<strong>Contabile</strong>: il fiduciario o il contabile esterno. Vede la contabilità e scarica l'esportazione fiscale, e non può modificare nulla.",
+    ],
+    permH3: "Cosa può fare ogni ruolo",
+    permCols: ["Area", "Cosa", "Admin", "Membro", "Contabile"],
+    permRows: [
+      ["Clienti", "Vedere"],
+      ["", "Creare, modificare, eliminare"],
+      ["Articoli", "Vedere"],
+      ["", "Creare, modificare, eliminare"],
+      ["Offerte", "Vedere, PDF"],
+      ["", "Scrivere, modificare, inviare per e-mail, allegare documenti"],
+      ["Fatture", "Vedere, PDF con QR-fattura"],
+      ["", "Scrivere, modificare, inviare per e-mail"],
+      ["", "Inviare solleciti"],
+      ["Lettere", "Vedere, PDF"],
+      ["", "Scrivere, completare, eliminare bozze, salvare modelli"],
+      ["Vendite", "Vedere progetti, fasi, note"],
+      ["", "Leggere le conversazioni e-mail di un progetto"],
+      ["", "Modificarli"],
+      ["Acquisti", "Vedere i progetti dei fornitori"],
+      ["", "Modificarli (chiuderne uno registra una spesa)"],
+      ["Ricerca", "Clienti, offerte, fatture, progetti di vendita"],
+      ["", "Spese e progetti di acquisto nei risultati"],
+      ["Dashboard", "Fatturato, importi aperti, utile"],
+      ["", "Pagina iniziale personale: documenti in attesa, i propri ultimi documenti"],
+      ["Denaro", "Vedere entrate, spese con ricevute, pagamenti, categorie"],
+      ["", "Modificarli"],
+      ["Banca", "Vedere estratti conto e riconciliazione"],
+      ["", "Collegamento bancario, importazione, riconciliazione"],
+      ["Solleciti", "Vedere cosa è scaduto"],
+      ["Esportazione fiscale", "Scaricare l'esportazione di fine anno"],
+      ["", "Aggiungere ricevute, segnare come non necessario"],
+      ["Casella condivisa", "E-mail in arrivo non assegnate"],
+      ["Attività", "Flusso degli eventi aziendali (pagato, inviato, scaduto)"],
+      ["Cronologia", "Chi ha fatto cosa, accessi, tentativi rifiutati"],
+      ["Assistente e MCP", "Assistente nell'app, token di accesso"],
+      ["Profilo aziendale", "Leggere i dati del mittente (per i documenti)"],
+      ["", "Modificarli, logo, modello di e-mail, testi dei solleciti"],
+      ["Impostazioni", "Aspetto (tema) e lingua, per sé"],
+      ["", "Collegamenti di posta, tutto il resto"],
+      ["Il proprio account", "Password, accesso a due fattori, dispositivi connessi"],
+      ["Utenti", "Invitare, cambiare ruolo, disattivare, rimuovere, reimpostare i due fattori"],
+      ["", "Richiedere l'accesso a due fattori a tutti"],
+    ],
+    permAfter: "Un membro apre l'app sulla propria pagina iniziale (bozze, offerte senza risposta, fatture non pagate, i suoi ultimi documenti), e la navigazione mostra solo ciò che può usare. Un contabile vede le pagine della contabilità senza alcun pulsante per aggiungere, modificare, inviare o eliminare.",
+    enforceH3: "Come viene applicato",
+    enforceP: "La separazione è decisa sul server, non nascondendo pulsanti. Esiste un elenco di ciò che un membro e un contabile possono chiamare. Tutto ciò che non è nel loro elenco risponde 403. Per un contabile l'elenco contiene solo la lettura. Una funzione aggiunta in seguito è quindi riservata agli admin finché non viene messa nell'elenco di proposito. Il ruolo viene letto dal database a ogni richiesta, quindi un ruolo modificato vale subito.",
+    manageH2: "Gestire gli utenti",
+    manageP: "In <strong>Impostazioni > Team</strong> un admin può:",
+    manage: [
+      "rendere admin un membro e viceversa;",
+      "inviare un nuovo link, per un invito perso o una password dimenticata;",
+      "disattivare un account (viene disconnesso subito e può essere riattivato);",
+      "reimpostare l'accesso a due fattori di un utente dopo la perdita del telefono;",
+      "rimuovere un account.",
+    ],
+    manageKeep: "Resta sempre almeno un admin attivo, e un admin non può rimuovere il proprio account.",
+    notesH2: "Buono a sapersi",
+    notes: [
+      "Le password devono avere almeno 10 caratteri. Un admin non vede né imposta mai la password di qualcun altro.",
+      "Gli account e la modalità azienda non sono disponibili in modalità demo.",
+      "Un'istanza configurata prima che esistesse questo comando mantiene il suo account admin e la sua password. <code>NUXT_ADMIN_USERNAME</code> e <code>NUXT_ADMIN_PASSWORD</code> in <code>.env</code> non vengono più letti e possono essere eliminati.",
+      "L'app non si avvia in produzione finché un admin ha ancora la vecchia password predefinita <code>change-me</code>. Il log indica il comando che risolve il problema.",
+    ],
+  },
+} as const;
+const c = content[lang] ?? content.en;
+
+// Admin, member, accountant: one flag per row of permRows, same order in every language.
+const permFlags = [
+  "111", "110", "111", "110", "111", "110", "111", "110", "100", "111",
+  "110", "111", "110", "110", "101", "100", "111", "101", "101", "010",
+  "101", "100", "101", "100", "101", "101", "100", "100", "101", "100",
+  "100", "111", "100", "111", "100", "111", "100", "100",
+];
+const perms = c.permRows.map(([area, what], i) => ({ area, what, flags: permFlags[i].split("") }));
+---
+
+<DocsLayout title={c.metaTitle} description={c.metaDescription}>
+  <h1>{c.h1}</h1>
+  <p>{c.intro}</p>
+
+  <h2 id="admin">{c.adminH2}</h2>
+  <p set:html={c.adminP} />
+  <CodeBlock prompt={false} label="bash" code={c.adminCode} />
+  <p set:html={c.adminPassword} />
+  <p set:html={c.adminEnv} />
+  <p set:html={c.adminAgain} />
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml exec app chohle admin:create eli --reset`} />
+  <p set:html={c.adminReset} />
+  <p set:html={c.adminAfter} />
+
+  <h2 id="company-mode">{c.modeH2}</h2>
+  <p set:html={c.modeP} />
+  <CodeBlock prompt={false} label=".env" code={`CHOHLE_TEAM=true`} />
+  <p>{c.modeRestart}</p>
+  <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
+    <table class="w-full border-collapse text-left text-sm/6">
+      <thead>
+        <tr class="border-b border-mauve-950/10 text-mauve-950 dark:border-white/10 dark:text-white">
+          {c.modeCols.map((col) => <th class="px-4 py-3 font-medium">{col}</th>)}
+        </tr>
+      </thead>
+      <tbody class="text-mauve-700 dark:text-mauve-400">
+        {c.modeRows.map((row) => (
+          <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+            <td class="px-4 py-3 align-top font-medium text-mauve-950 dark:text-white">{row[0]}</td>
+            <td class="px-4 py-3 align-top">{row[1]}</td>
+            <td class="px-4 py-3 align-top">{row[2]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="switching-off">{c.modeOffH3}</h3>
+  <p>{c.modeOff}</p>
+
+  <h2 id="inviting">{c.inviteH2}</h2>
+  <ol>
+    {c.inviteSteps.map((s) => <li set:html={s} />)}
+  </ol>
+  <p>{c.inviteNoMail}</p>
+  <p>{c.inviteSso}</p>
+
+  <h2 id="roles">{c.rolesH2}</h2>
+  <p>{c.rolesP}</p>
+  <ul>
+    {c.roles.map((r) => <li set:html={r} />)}
+  </ul>
+
+  <h3 id="permissions">{c.permH3}</h3>
+  <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
+    <table class="w-full border-collapse text-left text-sm/6">
+      <thead>
+        <tr class="border-b border-mauve-950/10 text-mauve-950 dark:border-white/10 dark:text-white">
+          <th class="px-4 py-3 font-medium">{c.permCols[0]}</th>
+          <th class="px-4 py-3 font-medium">{c.permCols[1]}</th>
+          <th class="px-4 py-3 text-center font-medium">{c.permCols[2]}</th>
+          <th class="px-4 py-3 text-center font-medium">{c.permCols[3]}</th>
+          <th class="px-4 py-3 text-center font-medium">{c.permCols[4]}</th>
+        </tr>
+      </thead>
+      <tbody class="text-mauve-700 dark:text-mauve-400">
+        {perms.map((p) => (
+          <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+            <td class="px-4 py-3 align-top font-medium text-mauve-950 dark:text-white">{p.area}</td>
+            <td class="px-4 py-3 align-top">{p.what}</td>
+            {p.flags.map((f) => <td class="px-4 py-3 text-center align-top text-mauve-950 dark:text-white">{f === "1" ? "✓" : ""}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>{c.permAfter}</p>
+
+  <h3 id="enforcement">{c.enforceH3}</h3>
+  <p>{c.enforceP}</p>
+
+  <h2 id="managing-users">{c.manageH2}</h2>
+  <p set:html={c.manageP} />
+  <ul>
+    {c.manage.map((m) => <li>{m}</li>)}
+  </ul>
+  <p>{c.manageKeep}</p>
+
+  <h2 id="good-to-know">{c.notesH2}</h2>
+  <ul>
+    {c.notes.map((n) => <li set:html={n} />)}
+  </ul>
+</DocsLayout>

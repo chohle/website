@@ -33,7 +33,19 @@ const content = {
     what4End: ", on a local LLM you host, that drafts customers and invoices for your approval",
     statusHeading: "Project status",
     status:
-      "chohle is a work in progress: usable day to day, but still evolving. A few features (like bank reconciliation) are experimental and live in a branch rather than the main release, so expect rough edges in places.",
+      "chohle is a work in progress: usable day to day, but still evolving, so expect rough edges in places.",
+    what5Strong: "Letters",
+    what5End: " to customers as a PDF for a window envelope, with templates",
+    what6Strong: "Team and roles",
+    what6End: ": one account by default, or a company with invited users as admin, member or accountant",
+    what7Strong: "Signing in",
+    what7End: " with optional two-factor codes, or with a Google or Microsoft account",
+    what8Strong: "MCP",
+    what8End: ": an optional server so Claude or another MCP client can work with your books",
+    what9Strong: "History",
+    what9End: ": who did what, when and from where",
+    what10Strong: "Upgrading",
+    what10End: " with a copy of the books taken before each upgrade",
   },
   de: {
     metaTitle: "chohle Doku: Einführung",
@@ -62,7 +74,19 @@ const content = {
     what4End: ", auf einem lokalen LLM, das du selbst betreibst, der Kunden und Rechnungen zu deiner Bestätigung entwirft",
     statusHeading: "Projektstatus",
     status:
-      "chohle ist in Arbeit: im Alltag nutzbar, aber noch in Bewegung. Einige Funktionen (etwa der Bankabgleich) sind experimentell und liegen in einem Branch statt in der Hauptversion, also rechne stellenweise mit Ecken und Kanten.",
+      "chohle ist in Arbeit: im Alltag nutzbar, aber noch in Bewegung, also rechne stellenweise mit Ecken und Kanten.",
+    what5Strong: "Briefe",
+    what5End: " an Kunden als PDF für das Fenstercouvert, mit Vorlagen",
+    what6Strong: "Team und Rollen",
+    what6End: ": standardmässig ein Konto, oder eine Firma mit eingeladenen Benutzern als Admin, Mitglied oder Buchhaltung",
+    what7Strong: "Anmeldung",
+    what7End: " mit optionaler Zwei-Faktor-Anmeldung oder mit einem Google- oder Microsoft-Konto",
+    what8Strong: "MCP",
+    what8End: ": ein optionaler Server, damit Claude oder ein anderer MCP-Client mit deinen Büchern arbeiten kann",
+    what9Strong: "Verlauf",
+    what9End: ": wer was wann und von wo getan hat",
+    what10Strong: "Upgrades",
+    what10End: " mit einer Kopie der Bücher vor jedem Upgrade",
   },
   fr: {
     metaTitle: "Doc chohle: Introduction",
@@ -91,7 +115,19 @@ const content = {
     what4End: " optionnel, sur un LLM local que tu héberges, qui prépare clients et factures à ta validation",
     statusHeading: "État du projet",
     status:
-      "chohle est un travail en cours : utilisable au quotidien, mais encore en évolution. Quelques fonctionnalités (comme le rapprochement bancaire) sont expérimentales et vivent dans une branche plutôt que dans la version principale, attendez-vous donc à quelques aspérités par endroits.",
+      "chohle est un travail en cours : utilisable au quotidien, mais encore en évolution, attendez-vous donc à quelques aspérités par endroits.",
+    what5Strong: "Lettres",
+    what5End: " aux clients en PDF pour une enveloppe à fenêtre, avec des modèles",
+    what6Strong: "Équipe et rôles",
+    what6End: " : un seul compte par défaut, ou une entreprise avec des utilisateurs invités comme admin, membre ou comptable",
+    what7Strong: "Connexion",
+    what7End: " avec double authentification en option, ou avec un compte Google ou Microsoft",
+    what8Strong: "MCP",
+    what8End: " : un serveur optionnel pour que Claude ou un autre client MCP travaille avec vos comptes",
+    what9Strong: "Historique",
+    what9End: " : qui a fait quoi, quand et d'où",
+    what10Strong: "Mises à jour",
+    what10End: " avec une copie des comptes avant chaque mise à jour",
   },
   it: {
     metaTitle: "Doc chohle: Introduzione",
@@ -120,7 +156,19 @@ const content = {
     what4End: " opzionale, su un LLM locale che ospiti tu, che prepara clienti e fatture da confermare",
     statusHeading: "Stato del progetto",
     status:
-      "chohle è un lavoro in corso: usabile ogni giorno, ma ancora in evoluzione. Alcune funzioni (come la riconciliazione bancaria) sono sperimentali e vivono in un branch invece che nella versione principale, quindi aspettati qualche imperfezione qua e là.",
+      "chohle è un lavoro in corso: usabile ogni giorno, ma ancora in evoluzione, quindi aspettati qualche imperfezione qua e là.",
+    what5Strong: "Lettere",
+    what5End: " ai clienti in PDF per una busta con finestra, con modelli",
+    what6Strong: "Team e ruoli",
+    what6End: ": un solo account di default, oppure un'azienda con utenti invitati come admin, membro o contabile",
+    what7Strong: "Accesso",
+    what7End: " con codice a due fattori opzionale, oppure con un account Google o Microsoft",
+    what8Strong: "MCP",
+    what8End: ": un server opzionale perché Claude o un altro client MCP lavori con i tuoi conti",
+    what9Strong: "Cronologia",
+    what9End: ": chi ha fatto cosa, quando e da dove",
+    what10Strong: "Aggiornamenti",
+    what10End: " con una copia dei conti prima di ogni aggiornamento",
   },
 } as const;
 const c = content[lang] ?? content.en;
@@ -151,6 +199,12 @@ const c = content[lang] ?? content.en;
     <li><strong>{c.what2Strong}</strong> {c.what2End}</li>
     <li>{c.what3} <strong>{c.what3Strong}</strong>{c.what3End}</li>
     <li>{c.what4} <a href={localize("/docs/assistant", lang)}><strong>{c.what4Strong}</strong></a>{c.what4End}</li>
+    <li><strong>{c.what5Strong}</strong>{c.what5End}</li>
+    <li><strong>{c.what6Strong}</strong>{c.what6End}</li>
+    <li><strong>{c.what7Strong}</strong>{c.what7End}</li>
+    <li><strong>{c.what8Strong}</strong>{c.what8End}</li>
+    <li><strong>{c.what9Strong}</strong>{c.what9End}</li>
+    <li><strong>{c.what10Strong}</strong>{c.what10End}</li>
   </ul>
 
   <h2 id="status">{c.statusHeading}</h2>

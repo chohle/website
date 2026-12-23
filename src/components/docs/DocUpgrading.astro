@@ -1,0 +1,302 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { getLangFromUrl, localize } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  en: {
+    metaTitle: "chohle docs: Upgrading from 0.0.1 to 0.1.0",
+    metaDescription: "What to do when moving an existing chohle installation from 0.0.1 to 0.1.0: back up, check .env, take the new deployment files, start the new version.",
+    h1: "Upgrading from 0.0.1 to 0.1.0",
+    intro: "What to do when moving an existing installation from 0.0.1 to 0.1.0. This page only covers what needs your attention.",
+    backupH2: "Back up first",
+    backupP1: "The database is migrated on the first start of a new version, and an older version cannot read it afterwards. From 0.1.0 on, chohle copies the database and the uploads by itself before it migrates. See",
+    backupLink: "Backups",
+    backupP2: "That copy sits on the same disk as the data, so for the step away from 0.0.1, which changes a lot, also back up the data volume yourself first.",
+    envH2: "1. Check your .env",
+    colSetting: "Setting",
+    colTodo: "What to do",
+    envRows: [
+      "Rename it to NUXT_APP_SECRET. The Docker image still accepts the old name; a start without Docker does not.",
+      "Must not be the change-me placeholders, and NUXT_APP_SECRET needs 32 or more characters. The app refuses to start otherwise. Generate one: openssl rand -base64 32.",
+      "No longer read. Delete both lines. Your account and its password stay as they are in the database.",
+      "New and optional. true if several people should work in the instance.",
+      "Only if you run your own reverse proxy instead of the bundled Caddy: set it to 1. Otherwise all visitors count as one client and share one rate limit.",
+      "New and optional. Pins the image version, for example CHOHLE_TAG=0.1.0.",
+    ],
+    envSecretP: "Changing CHOHLE_SECRET on an instance with connected mailboxes or a bank connection needs rotation; do not just replace it. Put the new value in CHOHLE_SECRET and the old one in CHOHLE_SECRET_PREVIOUS, then restart. chohle re-encrypts every stored secret and logs when the old line can be removed.",
+    envSampleP: "The template was renamed from .env.example to .env.sample. Your own .env is not affected.",
+    filesH2: "2. Take the new deployment files",
+    filesP: "If you copied docker-compose.prod.yml and Caddyfile from the repository, copy them again. The compose file reads CHOHLE_TAG, and Caddy now limits upload size and sends an HTTPS-only header. Caddy only reads its file when it starts, so restart it after step 3:",
+    startH2: "3. Start the new version",
+    startP: "The first start migrates the database and converts stored mailbox and bank credentials to the current format. After that, going back to 0.0.1 means restoring your backup.",
+    failH2: "4. If the app refuses to start",
+    failP: "The log says why. The two cases that come from 0.0.1:",
+    fail1Title: "A placeholder secret.",
+    fail1: "Fix .env as in step 1.",
+    fail2Title: "The admin still has the password change-me.",
+    fail2: "Give it a real one, then start again:",
+    diffH2: "5. Things that behave differently",
+    diffTitles: [
+      "The container no longer runs as root.",
+      "Signing in:",
+      "Accounts:",
+      "New and optional:",
+      "Amounts are exact to the Rappen.",
+      "Customers",
+      "Bank matching",
+      "Emails you receive",
+      "Demo mode",
+    ],
+    diffs: [
+      "It hands existing data over to an unprivileged user (uid 1000) by itself. A folder you mounted yourself, such as a bank statement folder, must be readable and writable by uid 1000 (imported statements are moved to a processed/ folder inside it); or set CHOHLE_RUN_AS_ROOT=true to keep the old behaviour.",
+      "everyone is signed out once by the upgrade. Repeated wrong passwords are slowed down, and requests are rate-limited per client address.",
+      "a further admin, or your way back in after a lost password, is the chohle admin:create command on the server. Two-factor sign-in can be set up under Profile.",
+      "a company can invite users with roles, sign in with Google or Microsoft, and see who did what under History. Profile lists the devices an account is signed in on, and a sign-in from a new device sends an email. None of it needs a setting to keep working as before.",
+      "MWST and totals are no longer rounded to 5 Rappen. Invoices and quotes that were already sent keep their old amounts; drafts and everything new are calculated exactly. The same goes for the input VAT of expenses in the tax export: expenses booked before the upgrade keep their old figure, so a year you have already filed exports unchanged.",
+      "with issued invoices can no longer be deleted.",
+      "leaves payments in a foreign currency unmatched instead of marking a CHF invoice as paid.",
+      "show remote images only after you choose to load them.",
+      "(CHOHLE_DEMO=true): sandboxes are limited per address and in size.",
+    ],
+  },
+  de: {
+    metaTitle: "chohle Doku: Upgrade von 0.0.1 auf 0.1.0",
+    metaDescription: "Was zu tun ist, wenn du eine bestehende chohle-Installation von 0.0.1 auf 0.1.0 bringst: sichern, .env prüfen, neue Deployment-Dateien holen, neue Version starten.",
+    h1: "Upgrade von 0.0.1 auf 0.1.0",
+    intro: "Was zu tun ist, wenn du eine bestehende Installation von 0.0.1 auf 0.1.0 bringst. Diese Seite behandelt nur, worauf du achten musst.",
+    backupH2: "Zuerst sichern",
+    backupP1: "Die Datenbank wird beim ersten Start einer neuen Version migriert, und eine ältere Version kann sie danach nicht mehr lesen. Ab 0.1.0 kopiert chohle die Datenbank und die Uploads selbst, bevor es migriert. Siehe",
+    backupLink: "Backups",
+    backupP2: "Diese Kopie liegt auf derselben Festplatte wie die Daten. Sichere deshalb für den Schritt weg von 0.0.1, der viel verändert, zuerst auch selbst das Daten-Volume.",
+    envH2: "1. Prüfe deine .env",
+    colSetting: "Einstellung",
+    colTodo: "Was zu tun ist",
+    envRows: [
+      "In NUXT_APP_SECRET umbenennen. Das Docker-Image akzeptiert den alten Namen weiterhin; ein Start ohne Docker nicht.",
+      "Dürfen nicht die change-me-Platzhalter sein, und NUXT_APP_SECRET braucht 32 oder mehr Zeichen. Sonst startet die App nicht. Einen Wert erzeugen: openssl rand -base64 32.",
+      "Werden nicht mehr gelesen. Lösche beide Zeilen. Dein Konto und sein Passwort bleiben in der Datenbank, wie sie sind.",
+      "Neu und optional. true, wenn mehrere Personen in der Instanz arbeiten sollen.",
+      "Nur wenn du statt des mitgelieferten Caddy einen eigenen Reverse-Proxy betreibst: auf 1 setzen. Sonst zählen alle Besucher als ein Client und teilen sich ein Rate-Limit.",
+      "Neu und optional. Legt die Image-Version fest, zum Beispiel CHOHLE_TAG=0.1.0.",
+    ],
+    envSecretP: "CHOHLE_SECRET auf einer Instanz mit verbundenen Postfächern oder einer Bankverbindung zu ändern, braucht eine Rotation; ersetze den Wert nicht einfach. Der neue Wert kommt in CHOHLE_SECRET, der alte in CHOHLE_SECRET_PREVIOUS, dann neu starten. chohle verschlüsselt jedes gespeicherte Geheimnis neu und schreibt ins Log, wann die alte Zeile entfernt werden kann.",
+    envSampleP: "Die Vorlage wurde von .env.example in .env.sample umbenannt. Deine eigene .env ist davon nicht betroffen.",
+    filesH2: "2. Hol die neuen Deployment-Dateien",
+    filesP: "Wenn du docker-compose.prod.yml und Caddyfile aus dem Repository kopiert hast, kopiere sie erneut. Die Compose-Datei liest CHOHLE_TAG, und Caddy begrenzt jetzt die Upload-Grösse und sendet einen Header, der nur HTTPS zulässt. Caddy liest seine Datei nur beim Start, starte es also nach Schritt 3 neu:",
+    startH2: "3. Starte die neue Version",
+    startP: "Der erste Start migriert die Datenbank und wandelt gespeicherte Postfach- und Bank-Zugangsdaten ins aktuelle Format um. Danach heisst zurück zu 0.0.1: dein Backup wiederherstellen.",
+    failH2: "4. Wenn die App nicht startet",
+    failP: "Das Log nennt den Grund. Die zwei Fälle, die von 0.0.1 herrühren:",
+    fail1Title: "Ein Platzhalter-Secret.",
+    fail1: "Korrigiere .env wie in Schritt 1.",
+    fail2Title: "Der Admin hat noch das Passwort change-me.",
+    fail2: "Gib ihm ein echtes und starte dann erneut:",
+    diffH2: "5. Was sich anders verhält",
+    diffTitles: [
+      "Der Container läuft nicht mehr als root.",
+      "Anmeldung:",
+      "Konten:",
+      "Neu und optional:",
+      "Beträge sind auf den Rappen genau.",
+      "Kunden",
+      "Der Bankabgleich",
+      "E-Mails, die du erhältst,",
+      "Demo-Modus",
+    ],
+    diffs: [
+      "Er übergibt bestehende Daten selbst an einen unprivilegierten Benutzer (uid 1000). Ein Ordner, den du selbst eingebunden hast, etwa ein Ordner für Kontoauszüge, muss für uid 1000 lesbar und schreibbar sein (importierte Auszüge werden darin in einen Ordner processed/ verschoben); oder setze CHOHLE_RUN_AS_ROOT=true, um das alte Verhalten zu behalten.",
+      "Das Upgrade meldet alle einmal ab. Wiederholte falsche Passwörter werden gebremst, und Anfragen werden pro Client-Adresse begrenzt.",
+      "Ein weiterer Admin, oder dein Weg zurück nach einem verlorenen Passwort, ist der Befehl chohle admin:create auf dem Server. Die Zwei-Faktor-Anmeldung lässt sich unter Profil einrichten.",
+      "Eine Firma kann Benutzer mit Rollen einladen, sich mit Google oder Microsoft anmelden und unter Verlauf sehen, wer was getan hat. Profil listet die Geräte auf, auf denen ein Konto angemeldet ist, und eine Anmeldung von einem neuen Gerät löst eine E-Mail aus. Nichts davon braucht eine Einstellung, damit alles wie bisher funktioniert.",
+      "MWST und Totale werden nicht mehr auf 5 Rappen gerundet. Bereits versendete Rechnungen und Offerten behalten ihre alten Beträge; Entwürfe und alles Neue werden genau berechnet. Dasselbe gilt für die Vorsteuer der Ausgaben im Steuerexport: Vor dem Upgrade gebuchte Ausgaben behalten ihren alten Wert, ein bereits eingereichtes Jahr wird also unverändert exportiert.",
+      "mit ausgestellten Rechnungen können nicht mehr gelöscht werden.",
+      "lässt Zahlungen in einer Fremdwährung unzugeordnet, statt eine CHF-Rechnung als bezahlt zu markieren.",
+      "zeigen externe Bilder erst, wenn du sie laden lässt.",
+      "(CHOHLE_DEMO=true): Sandboxes sind pro Adresse und in der Grösse begrenzt.",
+    ],
+  },
+  fr: {
+    metaTitle: "Doc chohle: Mise à niveau de 0.0.1 vers 0.1.0",
+    metaDescription: "Ce qu'il faut faire pour passer une installation chohle existante de 0.0.1 à 0.1.0 : sauvegarder, vérifier .env, reprendre les fichiers de déploiement, lancer la nouvelle version.",
+    h1: "Mise à niveau de 0.0.1 vers 0.1.0",
+    intro: "Ce qu'il faut faire pour passer une installation existante de 0.0.1 à 0.1.0. Cette page ne couvre que ce qui demande votre attention.",
+    backupH2: "Sauvegardez d'abord",
+    backupP1: "La base est migrée au premier démarrage d'une nouvelle version, et une version plus ancienne ne peut plus la lire ensuite. À partir de 0.1.0, chohle copie lui-même la base et les fichiers téléversés avant de migrer. Voir",
+    backupLink: "Sauvegardes",
+    backupP2: "Cette copie se trouve sur le même disque que les données. Pour quitter 0.0.1, une étape qui change beaucoup de choses, sauvegardez donc aussi vous-même le volume de données au préalable.",
+    envH2: "1. Vérifiez votre .env",
+    colSetting: "Réglage",
+    colTodo: "Que faire",
+    envRows: [
+      "Renommez-le en NUXT_APP_SECRET. L'image Docker accepte encore l'ancien nom ; un démarrage sans Docker ne l'accepte pas.",
+      "Ne doivent pas contenir les valeurs d'exemple change-me, et NUXT_APP_SECRET doit avoir 32 caractères ou plus. Sinon l'application refuse de démarrer. Pour en générer un : openssl rand -base64 32.",
+      "Ne sont plus lus. Supprimez les deux lignes. Votre compte et son mot de passe restent tels quels dans la base.",
+      "Nouveau et facultatif. true si plusieurs personnes doivent travailler dans l'instance.",
+      "Uniquement si vous utilisez votre propre reverse proxy à la place du Caddy fourni : mettez 1. Sinon tous les visiteurs comptent comme un seul client et partagent une seule limite de requêtes.",
+      "Nouveau et facultatif. Fixe la version de l'image, par exemple CHOHLE_TAG=0.1.0.",
+    ],
+    envSecretP: "Changer CHOHLE_SECRET sur une instance avec des boîtes mail connectées ou une connexion bancaire demande une rotation ; ne remplacez pas simplement la valeur. Mettez la nouvelle valeur dans CHOHLE_SECRET et l'ancienne dans CHOHLE_SECRET_PREVIOUS, puis redémarrez. chohle rechiffre chaque secret enregistré et indique dans le journal quand l'ancienne ligne peut être supprimée.",
+    envSampleP: "Le modèle .env.example a été renommé .env.sample. Votre propre .env n'est pas concerné.",
+    filesH2: "2. Reprenez les nouveaux fichiers de déploiement",
+    filesP: "Si vous avez copié docker-compose.prod.yml et Caddyfile depuis le dépôt, copiez-les de nouveau. Le fichier compose lit CHOHLE_TAG, et Caddy limite désormais la taille des envois et envoie un en-tête qui impose HTTPS. Caddy ne lit son fichier qu'au démarrage, redémarrez-le donc après l'étape 3 :",
+    startH2: "3. Lancez la nouvelle version",
+    startP: "Le premier démarrage migre la base et convertit les identifiants de boîtes mail et de banque enregistrés au format actuel. Ensuite, revenir à 0.0.1 signifie restaurer votre sauvegarde.",
+    failH2: "4. Si l'application refuse de démarrer",
+    failP: "Le journal indique pourquoi. Les deux cas qui viennent de 0.0.1 :",
+    fail1Title: "Un secret laissé à sa valeur d'exemple.",
+    fail1: "Corrigez .env comme à l'étape 1.",
+    fail2Title: "L'admin a encore le mot de passe change-me.",
+    fail2: "Donnez-lui un vrai mot de passe, puis relancez :",
+    diffH2: "5. Ce qui se comporte différemment",
+    diffTitles: [
+      "Le conteneur ne tourne plus en root.",
+      "Connexion :",
+      "Comptes :",
+      "Nouveau et facultatif :",
+      "Les montants sont exacts au centime.",
+      "Les clients",
+      "Le rapprochement bancaire",
+      "Les e-mails que vous recevez",
+      "Mode démo",
+    ],
+    diffs: [
+      "Il transmet lui-même les données existantes à un utilisateur sans privilèges (uid 1000). Un dossier que vous avez monté vous-même, par exemple un dossier de relevés bancaires, doit être lisible et modifiable par l'uid 1000 (les relevés importés y sont déplacés dans un dossier processed/) ; ou définissez CHOHLE_RUN_AS_ROOT=true pour garder l'ancien comportement.",
+      "la mise à niveau déconnecte tout le monde une fois. Les mots de passe erronés répétés sont ralentis, et les requêtes sont limitées par adresse client.",
+      "pour un admin supplémentaire, ou pour revenir après un mot de passe perdu, utilisez la commande chohle admin:create sur le serveur. La connexion à deux facteurs se configure sous Profil.",
+      "une entreprise peut inviter des utilisateurs avec des rôles, se connecter avec Google ou Microsoft, et voir qui a fait quoi sous Historique. Profil liste les appareils sur lesquels un compte est connecté, et une connexion depuis un nouvel appareil envoie un e-mail. Rien de tout cela ne demande un réglage pour continuer à fonctionner comme avant.",
+      "La TVA et les totaux ne sont plus arrondis à 5 centimes. Les factures et offres déjà envoyées gardent leurs anciens montants ; les brouillons et tout ce qui est nouveau sont calculés exactement. Il en va de même pour l'impôt préalable des dépenses dans l'export fiscal : les dépenses saisies avant la mise à niveau gardent leur ancien chiffre, une année déjà déclarée s'exporte donc sans changement.",
+      "ayant des factures émises ne peuvent plus être supprimés.",
+      "laisse les paiements en devise étrangère non attribués au lieu de marquer une facture en CHF comme payée.",
+      "n'affichent les images distantes qu'après que vous avez choisi de les charger.",
+      "(CHOHLE_DEMO=true) : les bacs à sable sont limités par adresse et en taille.",
+    ],
+  },
+  it: {
+    metaTitle: "Documentazione chohle: Aggiornamento da 0.0.1 a 0.1.0",
+    metaDescription: "Cosa fare per portare un'installazione chohle esistente da 0.0.1 a 0.1.0: backup, controllo di .env, nuovi file di deployment, avvio della nuova versione.",
+    h1: "Aggiornamento da 0.0.1 a 0.1.0",
+    intro: "Cosa fare per portare un'installazione esistente da 0.0.1 a 0.1.0. Questa pagina tratta solo ciò che richiede la tua attenzione.",
+    backupH2: "Prima fai un backup",
+    backupP1: "Il database viene migrato al primo avvio di una nuova versione, e dopo una versione più vecchia non può più leggerlo. Da 0.1.0 in poi chohle copia da solo il database e i file caricati prima di migrare. Vedi",
+    backupLink: "Backup",
+    backupP2: "Quella copia sta sullo stesso disco dei dati. Per il passaggio da 0.0.1, che cambia molto, fai quindi prima anche tu un backup del volume dei dati.",
+    envH2: "1. Controlla il tuo .env",
+    colSetting: "Impostazione",
+    colTodo: "Cosa fare",
+    envRows: [
+      "Rinominalo in NUXT_APP_SECRET. L'immagine Docker accetta ancora il vecchio nome; un avvio senza Docker no.",
+      "Non devono essere i segnaposto change-me, e NUXT_APP_SECRET deve avere 32 o più caratteri. Altrimenti l'app non si avvia. Per generarne uno: openssl rand -base64 32.",
+      "Non vengono più letti. Elimina entrambe le righe. Il tuo account e la sua password restano come sono nel database.",
+      "Nuovo e facoltativo. true se più persone devono lavorare nell'istanza.",
+      "Solo se usi un tuo reverse proxy al posto del Caddy incluso: impostalo a 1. Altrimenti tutti i visitatori contano come un solo client e condividono un unico limite di richieste.",
+      "Nuovo e facoltativo. Fissa la versione dell'immagine, per esempio CHOHLE_TAG=0.1.0.",
+    ],
+    envSecretP: "Cambiare CHOHLE_SECRET su un'istanza con caselle di posta collegate o un collegamento bancario richiede una rotazione; non sostituire semplicemente il valore. Metti il nuovo valore in CHOHLE_SECRET e quello vecchio in CHOHLE_SECRET_PREVIOUS, poi riavvia. chohle cifra di nuovo ogni segreto salvato e scrive nel log quando la vecchia riga può essere rimossa.",
+    envSampleP: "Il modello è stato rinominato da .env.example a .env.sample. Il tuo .env non è interessato.",
+    filesH2: "2. Prendi i nuovi file di deployment",
+    filesP: "Se hai copiato docker-compose.prod.yml e Caddyfile dal repository, copiali di nuovo. Il file compose legge CHOHLE_TAG, e Caddy ora limita la dimensione dei caricamenti e invia un header che impone HTTPS. Caddy legge il suo file solo all'avvio, quindi riavvialo dopo il passo 3:",
+    startH2: "3. Avvia la nuova versione",
+    startP: "Il primo avvio migra il database e converte le credenziali di posta e banca salvate nel formato attuale. Dopo, tornare a 0.0.1 significa ripristinare il tuo backup.",
+    failH2: "4. Se l'app non si avvia",
+    failP: "Il log dice perché. I due casi che derivano da 0.0.1:",
+    fail1Title: "Un segreto segnaposto.",
+    fail1: "Correggi .env come nel passo 1.",
+    fail2Title: "L'admin ha ancora la password change-me.",
+    fail2: "Dagliene una vera, poi riavvia:",
+    diffH2: "5. Cosa si comporta diversamente",
+    diffTitles: [
+      "Il container non gira più come root.",
+      "Accesso:",
+      "Account:",
+      "Nuovo e facoltativo:",
+      "Gli importi sono esatti al centesimo.",
+      "I clienti",
+      "L'abbinamento bancario",
+      "Le e-mail che ricevi",
+      "Modalità demo",
+    ],
+    diffs: [
+      "Consegna da solo i dati esistenti a un utente senza privilegi (uid 1000). Una cartella che hai montato tu, per esempio una cartella di estratti conto, deve essere leggibile e scrivibile da uid 1000 (gli estratti importati vengono spostati in una cartella processed/ al suo interno); oppure imposta CHOHLE_RUN_AS_ROOT=true per mantenere il comportamento precedente.",
+      "l'aggiornamento disconnette tutti una volta. Le password errate ripetute vengono rallentate e le richieste sono limitate per indirizzo client.",
+      "per un altro admin, o per rientrare dopo una password persa, c'è il comando chohle admin:create sul server. L'accesso a due fattori si configura in Profilo.",
+      "un'azienda può invitare utenti con ruoli, accedere con Google o Microsoft e vedere chi ha fatto cosa in Cronologia. Profilo elenca i dispositivi su cui un account ha effettuato l'accesso, e un accesso da un nuovo dispositivo invia un'e-mail. Niente di tutto questo richiede un'impostazione per continuare a funzionare come prima.",
+      "IVA e totali non vengono più arrotondati a 5 centesimi. Le fatture e le offerte già inviate mantengono i vecchi importi; le bozze e tutto ciò che è nuovo vengono calcolati esattamente. Lo stesso vale per l'imposta precedente delle spese nell'esportazione fiscale: le spese registrate prima dell'aggiornamento mantengono il vecchio valore, quindi un anno già dichiarato viene esportato senza modifiche.",
+      "con fatture emesse non possono più essere eliminati.",
+      "lascia non abbinati i pagamenti in valuta estera invece di segnare come pagata una fattura in CHF.",
+      "mostrano le immagini remote solo dopo che scegli di caricarle.",
+      "(CHOHLE_DEMO=true): le sandbox sono limitate per indirizzo e in dimensione.",
+    ],
+  },
+} as const;
+const c = content[lang] ?? content.en;
+
+const settings = [
+  "NUXT_SESSION_PASSWORD",
+  "NUXT_APP_SECRET, CHOHLE_SECRET",
+  "NUXT_ADMIN_USERNAME, NUXT_ADMIN_PASSWORD",
+  "CHOHLE_TEAM",
+  "NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS",
+  "CHOHLE_TAG",
+];
+const envRows = settings.map((name, i) => ({ name, todo: c.envRows[i] }));
+const diffs = c.diffTitles.map((title, i) => ({ title, text: c.diffs[i] }));
+---
+
+<DocsLayout title={c.metaTitle} description={c.metaDescription}>
+  <h1>{c.h1}</h1>
+  <p>{c.intro}</p>
+
+  <h2 id="backup">{c.backupH2}</h2>
+  <p>{c.backupP1} <a href={localize("/docs/backups", lang)}>{c.backupLink}</a>.</p>
+  <p>{c.backupP2}</p>
+
+  <h2 id="env">{c.envH2}</h2>
+  <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
+    <table class="w-full border-collapse text-left text-sm/6">
+      <thead>
+        <tr class="border-b border-mauve-950/10 text-mauve-950 dark:border-white/10 dark:text-white">
+          <th class="px-4 py-3 font-medium">{c.colSetting}</th>
+          <th class="px-4 py-3 font-medium">{c.colTodo}</th>
+        </tr>
+      </thead>
+      <tbody class="text-mauve-700 dark:text-mauve-400">
+        {envRows.map((r) => (
+          <tr class="border-b border-mauve-950/5 last:border-0 dark:border-white/5">
+            <td class="px-4 py-3 align-top"><code class="rounded bg-mauve-950/5 px-1.5 py-0.5 font-mono text-[0.85em] text-mauve-950 dark:bg-white/10 dark:text-white">{r.name}</code></td>
+            <td class="px-4 py-3 align-top">{r.todo}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>{c.envSecretP}</p>
+  <p>{c.envSampleP}</p>
+
+  <h2 id="files">{c.filesH2}</h2>
+  <p>{c.filesP}</p>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml restart caddy`} />
+
+  <h2 id="start">{c.startH2}</h2>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d
+docker compose -f docker-compose.prod.yml logs -f app`} />
+  <p>{c.startP}</p>
+
+  <h2 id="refuses-to-start">{c.failH2}</h2>
+  <p>{c.failP}</p>
+  <ul>
+    <li><strong>{c.fail1Title}</strong> {c.fail1}</li>
+    <li><strong>{c.fail2Title}</strong> {c.fail2}</li>
+  </ul>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml run --rm app chohle admin:create <username> --reset`} />
+
+  <h2 id="differences">{c.diffH2}</h2>
+  <ul>
+    {diffs.map((d) => (
+      <li><strong>{d.title}</strong> {d.text}</li>
+    ))}
+  </ul>
+</DocsLayout>

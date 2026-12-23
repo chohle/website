@@ -35,6 +35,13 @@ const SEGMENTS: Record<string, Partial<Record<Lang, string>>> = {
   backups: { de: "backups", fr: "sauvegardes", it: "backup" },
   "demo-mode": { de: "demo-modus", fr: "mode-demo", it: "modalita-demo" },
   assistant: { de: "assistent", fr: "assistant", it: "assistente" },
+  upgrading: { de: "upgrade", fr: "mise-a-jour", it: "aggiornamento" },
+  letters: { de: "briefe", fr: "lettres", it: "lettere" },
+  team: { de: "team", fr: "equipe", it: "team" },
+  "sign-in": { de: "anmeldung", fr: "connexion", it: "accesso" },
+  history: { de: "verlauf", fr: "historique", it: "cronologia" },
+  mcp: { de: "mcp", fr: "mcp", it: "mcp" },
+  changelog: { de: "changelog", fr: "changelog", it: "changelog" },
 };
 
 // Reverse lookup per language: localized segment -> canonical segment.
@@ -93,4 +100,11 @@ export const LOCALIZED_PATHS = [
   "/docs/backups",
   "/docs/demo-mode",
   "/docs/assistant",
+  "/docs/upgrading",
+  "/docs/letters",
+  "/docs/team",
+  "/docs/sign-in",
+  "/docs/history",
+  "/docs/mcp",
+  "/docs/changelog",
 ];

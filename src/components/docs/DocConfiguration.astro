@@ -8,16 +8,16 @@ const lang = getLangFromUrl(Astro.url);
 const content = {
   en: {
     metaTitle: "chohle docs: Configuration",
-    metaDescription: "Configure chohle with environment variables: owner login, session secret, email and data location.",
+    metaDescription: "Configure chohle with environment variables: secrets, admin account, email and data location.",
     h1: "Configuration",
     introA: "chohle is configured with environment variables. Copy",
     introB: "to",
     introC: "and adjust the values, then Docker Compose picks them up on the next start.",
-    accountHeading: "Owner login and secrets",
-    accountP: "On first launch chohle creates your owner account from these. Set a real password, and use long random strings for the two secrets.",
-    a1: "your owner username and password.",
-    a2: "seals the session cookie. 32 or more random characters.",
-    a3: "encrypts the credentials of any mailbox you connect. 32 or more random characters.",
+    accountHeading: "Secrets and admin account",
+    accountP: "Use long random strings for the two secrets. In production the app refuses to start while one of them still holds the change-me placeholder from .env.sample.",
+    accountCmdP: "Your login is not in .env. NUXT_ADMIN_USERNAME and NUXT_ADMIN_PASSWORD are no longer read. Create the admin account with a command once the app is running; it asks for a password of at least 10 characters:",
+    a2: "seals the session cookie. 32 or more random characters. It was called NUXT_SESSION_PASSWORD before.",
+    a3: "encrypts the credentials of any mailbox or bank connection you set up. 32 or more random characters.",
     emailHeading: "Sending email",
     emailA: "Set",
     emailB: "and",
@@ -36,16 +36,16 @@ const content = {
   },
   de: {
     metaTitle: "chohle Doku: Konfiguration",
-    metaDescription: "Konfiguriere chohle mit Umgebungsvariablen: Owner-Login, Session-Secret, E-Mail und Speicherort der Daten.",
+    metaDescription: "Konfiguriere chohle mit Umgebungsvariablen: Secrets, Admin-Konto, E-Mail und Speicherort der Daten.",
     h1: "Konfiguration",
     introA: "chohle wird über Umgebungsvariablen konfiguriert. Kopiere",
     introB: "nach",
     introC: "und passe die Werte an. Docker Compose übernimmt sie beim nächsten Start.",
-    accountHeading: "Owner-Login und Secrets",
-    accountP: "Beim ersten Start legt chohle daraus dein Owner-Konto an. Setze ein echtes Passwort und verwende lange zufällige Zeichenfolgen für die beiden Secrets.",
-    a1: "Benutzername und Passwort des Owners.",
-    a2: "versiegelt das Session-Cookie. 32 oder mehr zufällige Zeichen.",
-    a3: "verschlüsselt die Zugangsdaten jedes verbundenen Postfachs. 32 oder mehr zufällige Zeichen.",
+    accountHeading: "Secrets und Admin-Konto",
+    accountP: "Verwende lange zufällige Zeichenfolgen für die beiden Secrets. In Produktion startet die App nicht, solange eines davon noch den change-me-Platzhalter aus .env.sample enthält.",
+    accountCmdP: "Dein Login steht nicht in .env. NUXT_ADMIN_USERNAME und NUXT_ADMIN_PASSWORD werden nicht mehr gelesen. Lege das Admin-Konto mit einem Befehl an, sobald die App läuft; er fragt nach einem Passwort mit mindestens 10 Zeichen:",
+    a2: "versiegelt das Session-Cookie. 32 oder mehr zufällige Zeichen. Hiess früher NUXT_SESSION_PASSWORD.",
+    a3: "verschlüsselt die Zugangsdaten jedes verbundenen Postfachs und jeder Bankverbindung. 32 oder mehr zufällige Zeichen.",
     emailHeading: "E-Mail versenden",
     emailA: "Setze",
     emailB: "und",
@@ -64,16 +64,16 @@ const content = {
   },
   fr: {
     metaTitle: "Doc chohle: Configuration",
-    metaDescription: "Configurez chohle avec des variables d'environnement : identifiant propriétaire, secret de session, e-mail et emplacement des données.",
+    metaDescription: "Configurez chohle avec des variables d'environnement : secrets, compte admin, e-mail et emplacement des données.",
     h1: "Configuration",
     introA: "chohle se configure avec des variables d'environnement. Copiez",
     introB: "vers",
     introC: "et ajustez les valeurs. Docker Compose les reprend au démarrage suivant.",
-    accountHeading: "Identifiant propriétaire et secrets",
-    accountP: "Au premier lancement, chohle crée votre compte propriétaire à partir de ces valeurs. Définissez un vrai mot de passe et utilisez de longues chaînes aléatoires pour les deux secrets.",
-    a1: "votre nom d'utilisateur et mot de passe propriétaire.",
-    a2: "scelle le cookie de session. 32 caractères aléatoires ou plus.",
-    a3: "chiffre les identifiants de toute boîte que vous connectez. 32 caractères aléatoires ou plus.",
+    accountHeading: "Secrets et compte admin",
+    accountP: "Utilisez de longues chaînes aléatoires pour les deux secrets. En production, l'application refuse de démarrer tant que l'un d'eux contient encore la valeur d'exemple change-me de .env.sample.",
+    accountCmdP: "Votre identifiant n'est pas dans .env. NUXT_ADMIN_USERNAME et NUXT_ADMIN_PASSWORD ne sont plus lus. Créez le compte admin avec une commande une fois l'application lancée ; elle demande un mot de passe d'au moins 10 caractères :",
+    a2: "scelle le cookie de session. 32 caractères aléatoires ou plus. S'appelait NUXT_SESSION_PASSWORD auparavant.",
+    a3: "chiffre les identifiants de toute boîte mail ou connexion bancaire que vous configurez. 32 caractères aléatoires ou plus.",
     emailHeading: "Envoi d'e-mails",
     emailA: "Définissez",
     emailB: "et",
@@ -92,16 +92,16 @@ const content = {
   },
   it: {
     metaTitle: "Doc chohle: Configurazione",
-    metaDescription: "Configura chohle con variabili d'ambiente: login del proprietario, segreto di sessione, e-mail e posizione dei dati.",
+    metaDescription: "Configura chohle con variabili d'ambiente: segreti, account admin, e-mail e posizione dei dati.",
     h1: "Configurazione",
     introA: "chohle si configura con variabili d'ambiente. Copia",
     introB: "in",
     introC: "e regola i valori. Docker Compose li riprende al successivo avvio.",
-    accountHeading: "Login del proprietario e segreti",
-    accountP: "Al primo avvio chohle crea il tuo account proprietario da questi valori. Imposta una password vera e usa stringhe casuali lunghe per i due segreti.",
-    a1: "nome utente e password del proprietario.",
-    a2: "sigilla il cookie di sessione. 32 o più caratteri casuali.",
-    a3: "cifra le credenziali di ogni casella che colleghi. 32 o più caratteri casuali.",
+    accountHeading: "Segreti e account admin",
+    accountP: "Usa stringhe casuali lunghe per i due segreti. In produzione l'app non si avvia finché uno dei due contiene ancora il segnaposto change-me di .env.sample.",
+    accountCmdP: "Il tuo login non è in .env. NUXT_ADMIN_USERNAME e NUXT_ADMIN_PASSWORD non vengono più letti. Crea l'account admin con un comando quando l'app è in esecuzione; chiede una password di almeno 10 caratteri:",
+    a2: "sigilla il cookie di sessione. 32 o più caratteri casuali. Prima si chiamava NUXT_SESSION_PASSWORD.",
+    a3: "cifra le credenziali di ogni casella di posta o collegamento bancario che configuri. 32 o più caratteri casuali.",
     emailHeading: "Invio delle e-mail",
     emailA: "Imposta",
     emailB: "e",
@@ -124,15 +124,16 @@ const c = content[lang] ?? content.en;
 
 <DocsLayout title={c.metaTitle} description={c.metaDescription}>
   <h1>{c.h1}</h1>
-  <p>{c.introA} <code>.env.example</code> {c.introB} <code>.env</code> {c.introC}</p>
+  <p>{c.introA} <code>.env.sample</code> {c.introB} <code>.env</code> {c.introC}</p>
 
   <h2 id="account">{c.accountHeading}</h2>
   <p>{c.accountP}</p>
   <ul>
-    <li><code>NUXT_ADMIN_USERNAME</code> / <code>NUXT_ADMIN_PASSWORD</code>, {c.a1}</li>
-    <li><code>NUXT_SESSION_PASSWORD</code>, {c.a2}</li>
+    <li><code>NUXT_APP_SECRET</code>, {c.a2}</li>
     <li><code>CHOHLE_SECRET</code>, {c.a3}</li>
   </ul>
+  <p>{c.accountCmdP}</p>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml exec app chohle admin:create <username>`} />
 
   <h2 id="email">{c.emailHeading}</h2>
   <p>{c.emailA} <code>NUXT_SMTP_HOST</code> {c.emailB} <code>NUXT_SMTP_PORT</code> {c.emailC} <a href={localize("/docs/email", lang)}>{c.emailLink}</a> {c.emailEnd}</p>

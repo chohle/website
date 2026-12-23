@@ -120,7 +120,7 @@ const c = content[lang] ?? content.en;
     de: "Eingehende E-Mail, die zu keinem Projekt threadet, wird in einer Prüf-Warteschlange aufgefangen, statt verworfen oder falsch abgelegt zu werden. Siehe ",
     fr: "Le courrier entrant qui ne se rattache à aucun projet est récupéré dans une file de vérification plutôt que supprimé ou mal classé. Voir ",
     it: "La posta in entrata che non si aggancia a un progetto viene raccolta in una coda di verifica invece di essere scartata o archiviata male. Vedi ",
-  })[lang]}<a href={localize("/docs/triage", lang)}>Triage</a>.</p>
+  })[lang]}<a href={localize("/docs/triage", lang)}>{({ en: "Unassigned mail", de: "Nicht zugeordnet", fr: "Non attribués", it: "Non assegnate" })[lang]}</a>.</p>
 
   <h2 id="organise">{({ en: "Labels, budgets and ordering", de: "Labels, Budgets und Reihenfolge", fr: "Étiquettes, budgets et ordre", it: "Etichette, budget e ordine" })[lang]}</h2>
   <p>{({

@@ -11,13 +11,15 @@ const content = {
     metaDescription: "Get chohle running locally with Docker Compose in a couple of commands.",
     h1: "Quick start",
     intro: "chohle runs in Docker. Clone the repo, copy the example environment file, and start it:",
-    envNote: "Open .env and set a password and two random secrets before the first start. The owner account is created from those values.",
+    envNote: "Open .env and set NUXT_APP_SECRET to a random string of 32 or more characters before the first start. Your login is not in .env: you create it with a command in the next step.",
+    accountHeading: "Create your account",
+    accountP: "In a second terminal, create the admin account. Pick your own login name in place of owner. The command asks for a password of at least 10 characters:",
     openHeading: "Open it",
     open1: "App:",
-    open1b: "log in with the username and password from your .env.",
+    open1b: "log in with that name and password.",
     open2: "Mailpit (development email):",
     seedHeading: "Add demo data (optional)",
-    seedP: "Once it's running, you can fill it with a realistic example month:",
+    seedP: "You can fill the database with a realistic example: categories, six months of expenses, income, customers, articles and invoices. This deletes the existing business records and keeps only your login, so use it on a development database only. The app must have started once and must not run while the data is written:",
     nextHeading: "What's next",
     next1Start: "Run it on a server in the",
     next1Link: "self-hosting guide",
@@ -31,13 +33,15 @@ const content = {
     metaDescription: "Bring chohle mit Docker Compose in wenigen Befehlen lokal zum Laufen.",
     h1: "Schnellstart",
     intro: "chohle läuft in Docker. Klone das Repo, kopiere die Beispiel-Umgebungsdatei und starte es:",
-    envNote: "Öffne .env und setze vor dem ersten Start ein Passwort und zwei zufällige Secrets. Das Owner-Konto wird aus diesen Werten erstellt.",
+    envNote: "Öffne .env und setze vor dem ersten Start NUXT_APP_SECRET auf eine zufällige Zeichenfolge mit 32 oder mehr Zeichen. Dein Login steht nicht in .env: Du legst es im nächsten Schritt mit einem Befehl an.",
+    accountHeading: "Konto anlegen",
+    accountP: "Lege in einem zweiten Terminal das Admin-Konto an. Wähle statt owner deinen eigenen Login-Namen. Der Befehl fragt nach einem Passwort mit mindestens 10 Zeichen:",
     openHeading: "Öffnen",
     open1: "App:",
-    open1b: "melde dich mit Benutzername und Passwort aus deiner .env an.",
+    open1b: "melde dich mit diesem Namen und Passwort an.",
     open2: "Mailpit (Entwicklungs-E-Mail):",
     seedHeading: "Demo-Daten hinzufügen (optional)",
-    seedP: "Sobald es läuft, kannst du es mit einem realistischen Beispielmonat füllen:",
+    seedP: "Du kannst die Datenbank mit einem realistischen Beispiel füllen: Kategorien, sechs Monate Ausgaben, Einnahmen, Kunden, Artikel und Rechnungen. Das löscht die vorhandenen Geschäftsdaten und behält nur dein Login, verwende es also nur mit einer Entwicklungsdatenbank. Die App muss einmal gestartet worden sein und darf nicht laufen, während die Daten geschrieben werden:",
     nextHeading: "Wie geht's weiter",
     next1Start: "Betreibe es auf einem Server in der",
     next1Link: "Self-Hosting-Anleitung",
@@ -51,13 +55,15 @@ const content = {
     metaDescription: "Lancez chohle en local avec Docker Compose en quelques commandes.",
     h1: "Démarrage rapide",
     intro: "chohle tourne dans Docker. Clonez le dépôt, copiez le fichier d'environnement d'exemple et lancez-le :",
-    envNote: "Ouvrez .env et définissez un mot de passe et deux secrets aléatoires avant le premier démarrage. Le compte propriétaire est créé à partir de ces valeurs.",
+    envNote: "Ouvrez .env et donnez à NUXT_APP_SECRET une chaîne aléatoire de 32 caractères ou plus avant le premier démarrage. Votre identifiant n'est pas dans .env : vous le créez avec une commande à l'étape suivante.",
+    accountHeading: "Créez votre compte",
+    accountP: "Dans un second terminal, créez le compte admin. Choisissez votre propre nom de connexion à la place de owner. La commande demande un mot de passe d'au moins 10 caractères :",
     openHeading: "Ouvrez-le",
     open1: "Application :",
-    open1b: "connectez-vous avec le nom d'utilisateur et le mot de passe de votre .env.",
+    open1b: "connectez-vous avec ce nom et ce mot de passe.",
     open2: "Mailpit (e-mail de développement) :",
     seedHeading: "Ajouter des données de démo (optionnel)",
-    seedP: "Une fois lancé, vous pouvez le remplir avec un mois d'exemple réaliste :",
+    seedP: "Vous pouvez remplir la base avec un exemple réaliste : catégories, six mois de dépenses, revenus, clients, articles et factures. Cela supprime les données métier existantes et ne garde que votre identifiant, à n'utiliser donc que sur une base de développement. L'application doit avoir démarré une fois et ne doit pas tourner pendant l'écriture des données :",
     nextHeading: "Et ensuite",
     next1Start: "Faites-le tourner sur un serveur dans le",
     next1Link: "guide d'auto-hébergement",
@@ -71,13 +77,15 @@ const content = {
     metaDescription: "Avvia chohle in locale con Docker Compose in un paio di comandi.",
     h1: "Avvio rapido",
     intro: "chohle gira in Docker. Clona il repository, copia il file di ambiente di esempio e avvialo:",
-    envNote: "Apri .env e imposta una password e due segreti casuali prima del primo avvio. L'account proprietario viene creato da questi valori.",
+    envNote: "Apri .env e imposta NUXT_APP_SECRET su una stringa casuale di 32 o più caratteri prima del primo avvio. Il tuo login non è in .env: lo crei con un comando nel passo successivo.",
+    accountHeading: "Crea il tuo account",
+    accountP: "In un secondo terminale, crea l'account admin. Scegli il tuo nome di login al posto di owner. Il comando chiede una password di almeno 10 caratteri:",
     openHeading: "Aprilo",
     open1: "App:",
-    open1b: "accedi con nome utente e password della tua .env.",
+    open1b: "accedi con quel nome e quella password.",
     open2: "Mailpit (e-mail di sviluppo):",
     seedHeading: "Aggiungi dati demo (opzionale)",
-    seedP: "Una volta in esecuzione, puoi riempirlo con un mese di esempio realistico:",
+    seedP: "Puoi riempire il database con un esempio realistico: categorie, sei mesi di spese, entrate, clienti, articoli e fatture. Questo elimina i dati aziendali esistenti e conserva solo il tuo login, quindi usalo solo su un database di sviluppo. L'app deve essere stata avviata una volta e non deve essere in esecuzione mentre i dati vengono scritti:",
     nextHeading: "Cosa fare dopo",
     next1Start: "Eseguilo su un server nella",
     next1Link: "guida all'auto-hosting",
@@ -96,10 +104,14 @@ const c = content[lang] ?? content.en;
 
   <CodeBlock prompt={false} label="bash" code={`git clone https://github.com/chohle/chohle.git
 cd chohle
-cp .env.example .env
+cp .env.sample .env
 docker compose up`} />
 
   <p>{c.envNote}</p>
+
+  <h2 id="account">{c.accountHeading}</h2>
+  <p>{c.accountP}</p>
+  <CodeBlock prompt={false} label="bash" code={`docker compose exec app yarn chohle admin:create owner`} />
 
   <h2 id="open">{c.openHeading}</h2>
   <ul>
@@ -109,7 +121,9 @@ docker compose up`} />
 
   <h2 id="seed">{c.seedHeading}</h2>
   <p>{c.seedP}</p>
-  <CodeBlock prompt={false} label="bash" code={`docker compose exec app npm run seed`} />
+  <CodeBlock prompt={false} label="bash" code={`docker compose stop app
+docker compose run --rm --no-deps app yarn seed
+docker compose start app`} />
 
   <h2 id="whats-next">{c.nextHeading}</h2>
   <ul>

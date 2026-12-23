@@ -25,7 +25,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
     lightSection: {
       eyebrow: "Features",
       heading: "One tool for the whole job.",
-      sub: "A few highlights to give you the idea, not the whole list. Quotes, reminders, bank import, tax export, the AI assistant and more are covered in depth in the docs.",
+      sub: "A few highlights to give you the idea, not the whole list. Quotes, reminders, bank import, tax export, letters, team roles, the AI assistant, MCP access and more are covered in depth in the docs.",
     },
     lightCards: [
       {
@@ -33,7 +33,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Invoicing",
         title: "Swiss QR-bills in seconds",
         description:
-          "Build an invoice from reusable line items and chohle gives you a print-ready PDF with a scannable Swiss QR-bill. The 8.1% VAT and 5-rappen rounding are handled for you.",
+          "Build an invoice from reusable line items and chohle gives you a print-ready PDF with a scannable Swiss QR-bill. The 8.1% VAT is calculated for you, exact to the Rappen.",
       },
       {
         shot: "quotes",
@@ -130,7 +130,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
     lightSection: {
       eyebrow: "Funktionen",
       heading: "Ein Tool für die ganze Arbeit.",
-      sub: "Ein paar Highlights, damit du ein Bild bekommst, nicht die ganze Liste. Offerten, Mahnungen, Bankimport, Steuerexport, der KI-Assistent und mehr sind in der Doku ausführlich beschrieben.",
+      sub: "Ein paar Highlights, damit du ein Bild bekommst, nicht die ganze Liste. Offerten, Mahnungen, Bankimport, Steuerexport, Briefe, Team und Rollen, der KI-Assistent, MCP-Zugriff und mehr sind in der Doku ausführlich beschrieben.",
     },
     lightCards: [
       {
@@ -138,7 +138,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Rechnungen",
         title: "Schweizer QR-Rechnungen in Sekunden",
         description:
-          "Stell eine Rechnung aus wiederverwendbaren Positionen zusammen, und chohle erzeugt ein druckfertiges PDF mit scanbarer QR-Rechnung. Die 8.1% MWST und die 5-Rappen-Rundung erledigt chohle für dich.",
+          "Stell eine Rechnung aus wiederverwendbaren Positionen zusammen, und chohle erzeugt ein druckfertiges PDF mit scanbarer QR-Rechnung. Die 8.1% MWST rechnet chohle für dich, auf den Rappen genau.",
       },
       {
         shot: "quotes",
@@ -235,7 +235,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
     lightSection: {
       eyebrow: "Fonctionnalités",
       heading: "Un seul outil pour tout le travail.",
-      sub: "Quelques points forts pour donner une idée, pas la liste complète. Devis, rappels, import bancaire, export fiscal, assistant IA et plus encore sont détaillés dans la documentation.",
+      sub: "Quelques points forts pour donner une idée, pas la liste complète. Devis, rappels, import bancaire, export fiscal, lettres, équipe et rôles, assistant IA, accès MCP et plus encore sont détaillés dans la documentation.",
     },
     lightCards: [
       {
@@ -243,7 +243,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Facturation",
         title: "QR-factures suisses en quelques secondes",
         description:
-          "Composez une facture à partir d'articles réutilisables et chohle produit un PDF prêt à imprimer avec une QR-facture suisse scannable. La TVA à 8,1% et l'arrondi aux 5 centimes sont gérés pour vous.",
+          "Composez une facture à partir d'articles réutilisables et chohle produit un PDF prêt à imprimer avec une QR-facture suisse scannable. La TVA à 8,1% est calculée pour vous, au centime près.",
       },
       {
         shot: "quotes",
@@ -340,7 +340,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
     lightSection: {
       eyebrow: "Funzionalità",
       heading: "Un solo strumento per tutto il lavoro.",
-      sub: "Alcuni punti salienti per farsi un'idea, non l'elenco completo. Offerte, solleciti, import bancario, export fiscale, assistente IA e altro sono descritti in dettaglio nella documentazione.",
+      sub: "Alcuni punti salienti per farsi un'idea, non l'elenco completo. Offerte, solleciti, import bancario, export fiscale, lettere, team e ruoli, assistente IA, accesso MCP e altro sono descritti in dettaglio nella documentazione.",
     },
     lightCards: [
       {
@@ -348,7 +348,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Fatturazione",
         title: "QR-fatture svizzere in pochi secondi",
         description:
-          "Componi una fattura da voci riutilizzabili e chohle genera un PDF pronto per la stampa con una QR-fattura svizzera scansionabile. L'IVA all'8,1% e l'arrotondamento ai 5 centesimi sono gestiti per te.",
+          "Componi una fattura da voci riutilizzabili e chohle genera un PDF pronto per la stampa con una QR-fattura svizzera scansionabile. L'IVA all'8,1% è calcolata per te, al centesimo.",
       },
       {
         shot: "quotes",
