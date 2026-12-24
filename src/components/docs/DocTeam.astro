@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { shot } from "../../lib/screenshots";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { getLangFromUrl } from "../../i18n/utils";
 
@@ -466,6 +467,8 @@ const perms = c.permRows.map(([area, what], i) => ({ area, what, flags: permFlag
 <DocsLayout title={c.metaTitle} description={c.metaDescription}>
   <h1>{c.h1}</h1>
   <p>{c.intro}</p>
+
+  <img src={shot("team", lang)} alt={c.h1} width="2880" height="1800" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
 
   <h2 id="admin">{c.adminH2}</h2>
   <p set:html={c.adminP} />

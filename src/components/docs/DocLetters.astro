@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { shot } from "../../lib/screenshots";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { getLangFromUrl } from "../../i18n/utils";
 
@@ -330,6 +331,8 @@ const glue = (s: string) => (s.startsWith(",") || s.startsWith(".") ? "" : " ");
   <h1>{c.h1}</h1>
   <p>{c.introP1}</p>
   <p>{c.introP2} <a href="#sending-by-post">{c.introLink}</a>).</p>
+
+  <img src={shot("letter-editor", lang)} alt={c.h1} width="2880" height="1800" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
 
   <h2 id="where">{c.whereH2}</h2>
   <ul>

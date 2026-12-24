@@ -30,7 +30,7 @@ const { title, description, lang = defaultLang } = Astro.props;
     <Seo title={title} description={description} lang={lang} />
     <script is:inline>document.documentElement.classList.add("reveal-ready");</script>
   </head>
-  <body class="font-sans">
+  <body class="bg-mauve-100 font-sans">
     <Navbar lang={lang} />
     <main class="isolate overflow-clip">
       <slot />

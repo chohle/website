@@ -1,11 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../Hero.astro";
-import Features from "../Features.astro";
+import Statement from "../Statement.astro";
+import Tour from "../Tour.astro";
+import TeamSection from "../TeamSection.astro";
+import Connections from "../Connections.astro";
 import WhyChohle from "../WhyChohle.astro";
-import PricingTeaser from "../PricingTeaser.astro";
 import Faqs from "../Faqs.astro";
-import CallToAction from "../CallToAction.astro";
+import Closing from "../Closing.astro";
 import { defaultLang, type Lang } from "../../i18n/config";
 import { getHome } from "../../i18n/home";
 
@@ -16,9 +18,43 @@ const meta = getHome(lang).meta;
 
 <Layout title={meta.title} description={meta.description} lang={lang}>
   <Hero lang={lang} />
-  <Features lang={lang} />
+  <div class="over">
+  <Statement lang={lang} />
+  <Tour lang={lang} />
+  <TeamSection lang={lang} />
+  <Connections lang={lang} />
   <WhyChohle lang={lang} />
-  <PricingTeaser lang={lang} />
   <Faqs lang={lang} />
-  <CallToAction lang={lang} />
+  <Closing lang={lang} />
+  </div>
 </Layout>
+
+<script is:inline>
+  // A section after the opening statement that is at least as high as the
+  // window stays where it is once its end has come into view, and the next one
+  // slides up over it; the negative offset lets it be scrolled through first.
+  // A shorter section scrolls normally: held in place it would leave part of
+  // the window showing the section underneath.
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var sections = document.querySelectorAll(".over > section:not(.state)");
+    // Not on phones and tablets: there the window changes height while it
+    // scrolls (the address bar comes and goes), which would make held
+    // sections jump.
+    var wide = window.matchMedia("(min-width: 64rem)");
+    function place() {
+      var vh = window.innerHeight;
+      sections.forEach(function (el) {
+        var h = el.offsetHeight, hold = wide.matches && h >= vh;
+        el.classList.toggle("stacked", hold);
+        el.style.top = hold ? vh - h + "px" : "";
+      });
+    }
+    if ("ResizeObserver" in window) {
+      var watch = new ResizeObserver(place);
+      sections.forEach(function (el) { watch.observe(el); });
+    }
+    window.addEventListener("resize", place);
+    place();
+  })();
+</script>

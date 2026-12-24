@@ -1,0 +1,141 @@
+---
+// What chohle does, one tab per part of it: the tab's text with a link to its
+// docs page, and its screen in a browser window. The tabs play one after the
+// other like a slider; the line in the active tab shows how long it stays.
+import { defaultLang, type Lang } from "../i18n/config";
+import { localize } from "../i18n/utils";
+import { useTranslations } from "../i18n/ui";
+import { getHome2 } from "../i18n/home2";
+import { shot } from "../lib/screenshots";
+
+interface Props { lang?: Lang }
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const c = getHome2(lang).tour;
+const demoUrl = "https://app.chohle.ch";
+const steps = [
+  { shot: "invoice-editor", href: "/docs/invoicing", path: "invoices" },
+  { shot: "pipeline", href: "/docs/projects", path: "sales" },
+  { shot: "conversations", href: "/docs/email", path: "conversations" },
+  { shot: "letter-editor", href: "/docs/letters", path: "letters" },
+  { shot: "expenses", href: "/docs/expenses", path: "expenses" },
+];
+---
+
+<section id="tour" class="tour tour--dark py-24 sm:py-32" data-tour>
+  <div class="wrap">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-16" data-reveal>
+      <div class="flex flex-col gap-6">
+        <h2 class="heading-2">{c.a}<br />{c.b}</h2>
+      </div>
+      <div class="flex flex-col gap-6 lg:pt-12">
+        <p class="tour__intro">{c.intro}</p>
+        <div class="flex flex-wrap gap-2">
+          <a href={localize("/features", lang)} class="btn btn-ink">{c.all}</a>
+          <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-outline">{t("cta.tryDemo")}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour__tabs" role="tablist" aria-label={c.label}>
+      {c.items.map((item, i) => (
+        <button type="button" role="tab" id={`tour-tab-${i}`} aria-controls={`tour-panel-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="tour__tab" data-tour-tab>
+          {item.title}
+          <svg class="tour__time" aria-hidden="true"><rect pathLength="1" rx="5" /></svg>
+        </button>
+      ))}
+    </div>
+
+    <div class="tour__texts">
+      {c.items.map((item, i) => (
+        <div class="tour__text" data-tour-text data-on={i === 0 ? "" : undefined}>
+          <p>{item.body}</p>
+          <a href={localize(steps[i].href, lang)} class="btn btn-outline w-fit" tabindex={i === 0 ? 0 : -1}>{t("cta.readDocs")}</a>
+        </div>
+      ))}
+    </div>
+
+    <div class="tour__stage" data-reveal>
+      <div class="tour__window">
+        <div class="hero__bar">
+          <span class="hero__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="hero__url">app.chohle.ch/<span data-tour-path>{steps[0].path}</span></span>
+        </div>
+        <div class="tour__screens">
+          {c.items.map((item, i) => (
+            <div role="tabpanel" id={`tour-panel-${i}`} aria-labelledby={`tour-tab-${i}`} class="tour__screen" data-tour-screen data-path={steps[i].path} data-on={i === 0 ? "" : undefined}>
+              <img src={shot(steps[i].shot, lang)} alt={item.title} width="2880" height="1800" loading="lazy" data-zoomable class="cursor-zoom-in" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll("[data-tour]").forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-tour-tab]"));
+    var texts = root.querySelectorAll("[data-tour-text]");
+    var screens = root.querySelectorAll("[data-tour-screen]");
+    var path = root.querySelector("[data-tour-path]");
+    var rects = tabs.map(function (tab) { return tab.querySelector("rect"); });
+    var STAY = 6000;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var at = 0, left = STAY, last = 0, seen = false, held = false, frame = 0;
+
+    function show(i) {
+      at = (i + tabs.length) % tabs.length;
+      left = STAY;
+      tabs.forEach(function (tab, n) {
+        var on = n === at;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        rects[n].style.strokeDashoffset = "1";
+        texts[n].toggleAttribute("data-on", on);
+        texts[n].querySelector("a").tabIndex = on ? 0 : -1;
+        screens[n].toggleAttribute("data-on", on);
+      });
+      path.textContent = screens[at].getAttribute("data-path");
+      // On a phone the row of tabs scrolls sideways: keep the active one in it.
+      var bar = tabs[at].parentElement;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[at].offsetLeft - 16, behavior: still ? "auto" : "smooth" });
+    }
+    // The clock runs only while the section is on screen and nobody is
+    // pointing at it or tabbing through it.
+    function tick(now) {
+      frame = 0;
+      if (!seen || held) return;
+      left -= Math.min(100, now - last);
+      last = now;
+      if (left <= 0) show(at + 1);
+      rects[at].style.strokeDashoffset = String(Math.max(0, left / STAY));
+      frame = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (still || frame || !seen || held) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+    function hold(on) { held = on; play(); }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { show(i); });
+      tab.addEventListener("keydown", function (e) {
+        var to = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : null;
+        if (to === null) return;
+        e.preventDefault();
+        show(to);
+        tabs[at].focus();
+      });
+    });
+    root.addEventListener("pointerenter", function () { hold(true); });
+    root.addEventListener("pointerleave", function () { hold(false); });
+    root.addEventListener("focusin", function () { hold(true); });
+    root.addEventListener("focusout", function () { hold(false); });
+    new IntersectionObserver(function (entries) {
+      seen = entries[0].isIntersecting;
+      play();
+    }, { threshold: 0.35 }).observe(root);
+  });
+</script>
