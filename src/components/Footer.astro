@@ -1,4 +1,5 @@
 ---
+// The footer: two links and the wordmark across the whole width.
 import { defaultLang, type Lang } from "../i18n/config";
 import { localize } from "../i18n/utils";
 import { useTranslations } from "../i18n/ui";
@@ -11,24 +12,18 @@ const { lang = defaultLang } = Astro.props;
 const t = useTranslations(lang);
 
 const githubUrl = "https://github.com/chohle/chohle";
-
-const year = new Date().getFullYear();
 ---
 
-<footer id="footer" class="relative bg-mauve-100">
-  <div class="text-mauve-950">
-    <div class="wrap pt-8">
-      <div class="flex items-center justify-between gap-6">
-        <p class="text-sm/6 text-mauve-600 dark:text-mauve-500">© {year} chohle</p>
-        <div class="flex items-center gap-6">
-          <a href={githubUrl} target="_blank" rel="noopener" class="link-line text-sm/6 text-mauve-600 transition-colors hover:text-mauve-950">GitHub</a>
-          <a href={localize("/privacy", lang)} class="link-line text-sm/6 text-mauve-600 transition-colors hover:text-mauve-950">{t("label.privacy")}</a>
-        </div>
-      </div>
-    </div>
+<footer id="footer" class="footer">
+  <div class="wrap">
+    <nav class="footer__links" aria-label="Footer">
+      <span class="footer__by">© {new Date().getFullYear()} zeaiso</span>
+      <a href={githubUrl} target="_blank" rel="noopener">GitHub</a>
+      <a href={localize("/privacy", lang)}>{t("label.privacy")}</a>
+    </nav>
 
-    <div class="wrap mt-8 overflow-hidden" aria-hidden="true">
-      <Logo class="block w-full h-auto -mb-[5%] text-mauve-950" />
-    </div>
+    <a href={localize("/", lang)} class="footer__word" aria-label="chohle">
+      <Logo class="block h-auto w-full" />
+    </a>
   </div>
 </footer>

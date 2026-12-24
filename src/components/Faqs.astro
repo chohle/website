@@ -4,7 +4,6 @@ import { useTranslations } from "../i18n/ui";
 import { localize } from "../i18n/utils";
 import { getHome } from "../i18n/home";
 import Accordion from "./Accordion.astro";
-import Eyebrow from "./Eyebrow.astro";
 
 interface Props { lang?: Lang }
 const { lang = defaultLang } = Astro.props;
@@ -13,11 +12,10 @@ const c = getHome(lang);
 const docsUrl = localize("/docs", lang);
 ---
 
-<section id="faqs" class="py-16 sm:py-24">
+<section id="faqs" class="bg-white py-16 sm:py-24">
   <div class="wrap grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_1.4fr]">
     <div class="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start" data-reveal>
       <div class="flex flex-col gap-5">
-        <Eyebrow>{t("eyebrow.faq")}</Eyebrow>
         <h2 class="heading-2">{c.faqsTitle}</h2>
       </div>
       <p class="max-w-md text-base/7 text-mauve-700">{c.faqsSub}</p>

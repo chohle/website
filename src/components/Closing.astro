@@ -1,0 +1,21 @@
+---
+// The last thing on the page before the footer: one very large line and the
+// two ways to start.
+import { defaultLang, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { getHome2 } from "../i18n/home2";
+
+interface Props { lang?: Lang }
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const h = getHome2(lang);
+---
+
+<section class="closing">
+  <h2 data-reveal>{h.closing.a}<br />{h.closing.b}</h2>
+  <p>{h.hero.note}</p>
+  <div class="hero__actions">
+    <a href="https://app.chohle.ch" target="_blank" rel="noopener" class="hero__btn">{t("cta.tryDemo")}</a>
+    <a href="https://github.com/chohle/chohle" target="_blank" rel="noopener" class="hero__btn jhero__ghost">{t("cta.viewOnGitHub")}</a>
+  </div>
+</section>

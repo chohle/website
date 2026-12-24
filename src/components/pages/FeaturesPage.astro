@@ -1,9 +1,15 @@
 ---
+// The features page: a black opening block, the main features as large cards
+// in a Swiper row (with their names as tabs below it), the whole list as a
+// wheel of words that turns by itself and can be dragged, four points about
+// running chohle yourself, and the closing line of the home page.
+import "swiper/css";
 import Layout from "../../layouts/Layout.astro";
-import Eyebrow from "../Eyebrow.astro";
-import Motion from "../Motion.astro";
+import PageHero from "../PageHero.astro";
+import Closing from "../Closing.astro";
 import { defaultLang, type Lang } from "../../i18n/config";
 import { getFeatures } from "../../i18n/features";
+import { getHome2 } from "../../i18n/home2";
 import { useTranslations } from "../../i18n/ui";
 import { localize } from "../../i18n/utils";
 import { shot } from "../../lib/screenshots";
@@ -11,86 +17,178 @@ import { shot } from "../../lib/screenshots";
 interface Props { lang?: Lang }
 const { lang = defaultLang } = Astro.props;
 const c = getFeatures(lang);
+const list = getHome2(lang).list;
 const t = useTranslations(lang);
 
 const demoUrl = "https://app.chohle.ch";
 const docsUrl = localize("/docs", lang);
 
-// Real app screenshots captured per locale from the running app, stored under
-// /public/screenshots as `<shot>-<lang>.jpg`.
-const shotSrc = (s: string) => shot(s, lang);
-
+// The docs page of each card, by its screenshot.
+const cardDocs: Record<string, string> = {
+  "invoice-pdf": "/docs/invoicing",
+  quotes: "/docs/quotes",
+  pipeline: "/docs/projects",
+  conversations: "/docs/email",
+  banking: "/docs/bank-reconciliation",
+  reminders: "/docs/reminders",
+  customers: "/docs/customers",
+  dashboard: "/docs/dashboard",
+};
+// Same order as list.rows.
+const rowDocs = ["/docs/invoicing", "/docs/quotes", "/docs/expenses", "/docs/bank-reconciliation", "/docs/reminders", "/docs/letters", "/docs/team", "/docs/assistant"];
 ---
 
 <Layout title={c.meta.title} description={c.meta.description} lang={lang}>
-  <section class="pt-28 sm:pt-40">
-    <div class="wrap grid gap-10 pb-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-14">
-      <div class="flex flex-col gap-6 lg:col-span-8">
-        <Eyebrow>{c.lightSection.eyebrow}</Eyebrow>
-        <h1 class="heading-1" data-words>{c.hero.headline}</h1>
+  <PageHero title={c.hero.headline} sub={c.hero.sub}>
+    <a href={demoUrl} target="_blank" rel="noopener" class="hero__btn">{t("cta.tryDemo")}</a>
+    <a href={docsUrl} class="hero__btn jhero__ghost">{t("cta.readDocs")}</a>
+  </PageHero>
+
+  <section id="walkthrough" class="fslide" data-fslide>
+    <div class="wrap grid gap-6 lg:grid-cols-2 lg:gap-16" data-reveal>
+      <h2 class="heading-2">{c.lightSection.heading}</h2>
+      <p class="tour__intro lg:pt-3">{c.lightSection.sub}</p>
+    </div>
+    <div class="swiper fslide__swiper" data-fslide-swiper>
+      <div class="swiper-wrapper">
+        {c.lightCards.map((card, i) => (
+          <article class="swiper-slide fslide__card">
+            <div class="fslide__text">
+              {card.tag && <span class="tag w-fit">{card.tag}</span>}
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+              <a href={localize(cardDocs[card.shot] ?? "/docs", lang)} class="fslide__link">{t("cta.readDocs")}</a>
+            </div>
+            <div class="fslide__shot">
+              <img src={shot(card.shot, lang)} alt={card.title} width="2880" height="1800" loading={i < 2 ? "eager" : "lazy"} data-zoomable class="cursor-zoom-in" />
+            </div>
+          </article>
+        ))}
       </div>
-      <div class="flex flex-col gap-6 lg:col-span-4">
-        <p class="text-base/7 text-mauve-700">{c.hero.sub}</p>
-        <div class="flex flex-wrap items-center gap-1">
-          <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-ink">{t("cta.tryDemo")}</a>
-          <a href={docsUrl} class="btn btn-paper">{t("cta.readDocs")}</a>
-        </div>
+    </div>
+    <div class="wrap">
+      <div class="fslide__tabs" role="tablist" aria-label={c.lightSection.heading}>
+        {c.lightCards.map((card, i) => (
+          <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} class="fslide__tab" data-fslide-tab>{card.eyebrow}</button>
+        ))}
       </div>
     </div>
   </section>
 
-  <section id="walkthrough">
-    {c.lightCards.map((card, i) => (
-      <article class={`border-t border-mauve-950/20 ${i % 2 === 1 ? "bg-white" : ""}`}>
-        <div class="wrap grid gap-8 py-8 lg:grid-cols-12 lg:py-10">
-          <div class="flex flex-col gap-5 lg:col-span-4 lg:justify-between">
-            <div class="flex flex-wrap items-center gap-1">
-              <span class="tag">{card.eyebrow}</span>
-              {card.tag && <span class="tag !bg-mauve-950 !text-white">{card.tag}</span>}
-            </div>
-            <div class="flex flex-col gap-4">
-              <h2 class="text-3xl/9 tracking-tight text-pretty text-mauve-950 sm:text-4xl/10">{card.title}</h2>
-              <p class="max-w-md text-base/7 text-pretty text-mauve-700">{card.description}</p>
-            </div>
-          </div>
-          <div class="lg:col-span-8" data-wipe>
-            <img src={shotSrc(card.shot)} alt={card.title} width="2880" height="1800" loading="lazy" data-zoomable class="shot cursor-zoom-in" />
-          </div>
-        </div>
-      </article>
-    ))}
-    <div class="border-t border-mauve-950/20">
-      <p class="wrap max-w-3xl py-8 text-base/7 text-mauve-700">{c.lightSection.sub}</p>
+  <section class="fwheel">
+    <div class="wrap fwheel__grid">
+      <div class="fwheel__side">
+        <p class="fwheel__label">{list.label}</p>
+        <h2 class="fwheel__title">{list.a}<br />{list.b}</h2>
+        <a href={docsUrl} class="hero__btn w-fit">{t("cta.readDocs")}</a>
+      </div>
+      <div class="fwheel__stage" data-fwheel>
+        <ul aria-label={list.label}>
+          {list.rows.map((row, i) => (
+            <li data-fwheel-item><a href={localize(rowDocs[i], lang)} draggable="false">{row.title}</a></li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="bg-mauve-950">
-    <div class="wrap flex flex-col gap-6 py-20 sm:py-28">
-      <span class="tag w-fit">{c.darkSection.eyebrow}</span>
-      <h2 class="heading-2 !text-white" data-words>{c.darkSection.heading}</h2>
+  <section class="bg-mauve-100">
+    <div class="wrap grid gap-8 py-20 sm:py-28 lg:grid-cols-12">
+      <h2 class="heading-2 lg:col-span-8" data-reveal>{c.darkSection.heading}</h2>
     </div>
-    <div class="grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid border-t border-mauve-950/20 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
       {c.darkCards.map((card) => (
-        <div class="flex flex-col gap-3 border-b border-white/15 p-5 sm:border-r lg:p-8 lg:last:border-r-0">
+        <div class="flex flex-col gap-3 border-b border-mauve-950/20 p-5 sm:border-r lg:p-8 lg:last:border-r-0">
           <span class="tag w-fit">{card.eyebrow}</span>
-          <h3 class="mt-8 text-xl/7 tracking-tight text-white">{card.title}</h3>
-          <p class="text-base/7 text-pretty text-white/70">{card.description}</p>
+          <h3 class="mt-8 text-xl/7 tracking-tight text-mauve-950">{card.title}</h3>
+          <p class="text-base/7 text-pretty text-mauve-700">{card.description}</p>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="bg-mauve-100">
-    <div class="wrap grid gap-10 py-24 sm:py-36 lg:grid-cols-12 lg:items-end">
-      <h2 class="heading-2 lg:col-span-8" data-words>{t("cta.title")}</h2>
-      <div class="flex flex-col gap-6 lg:col-span-4">
-        <p class="text-base/7 text-mauve-700">{t("cta.body")}</p>
-        <div class="flex flex-wrap items-center gap-1">
-          <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-ink">{t("cta.tryDemo")}</a>
-          <a href="https://github.com/chohle/chohle" target="_blank" rel="noopener" class="btn btn-paper">{t("cta.viewOnGitHub")}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <Motion />
+  <Closing lang={lang} />
 </Layout>
+
+<script>
+  import Swiper from "swiper";
+  import { A11y, Keyboard } from "swiper/modules";
+
+  // The row of cards: one large card in the middle, its neighbours showing at
+  // both edges, going round without an end. The tabs below follow it.
+  document.querySelectorAll<HTMLElement>("[data-fslide]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLElement>("[data-fslide-tab]"));
+    const bar = tabs[0].parentElement!;
+    const swiper = new Swiper(root.querySelector<HTMLElement>("[data-fslide-swiper]")!, {
+      modules: [A11y, Keyboard],
+      slidesPerView: "auto",
+      centeredSlides: true,
+      loop: true,
+      spaceBetween: 16,
+      speed: 700,
+      grabCursor: true,
+      keyboard: { enabled: true, onlyInViewport: true },
+      breakpoints: { 1024: { spaceBetween: 32 } },
+    });
+    const mark = () => {
+      tabs.forEach((tab, i) => tab.setAttribute("aria-selected", i === swiper.realIndex ? "true" : "false"));
+      const tab = tabs[swiper.realIndex];
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: bar.scrollLeft + tab.getBoundingClientRect().left - bar.getBoundingClientRect().left, behavior: "smooth" });
+    };
+    swiper.on("realIndexChange", mark);
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => swiper.slideToLoop(i)));
+  });
+
+  // The wheel of words: the words sit on a curve, drift upwards slowly, follow
+  // the page while it scrolls and can be dragged with the mouse. A word that
+  // leaves at one end comes back in at the other.
+  document.querySelectorAll<HTMLElement>("[data-fwheel]").forEach((stage) => {
+    const items = Array.from(stage.querySelectorAll<HTMLElement>("[data-fwheel-item]"));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let offset = 0, speed = 0, seen = false, dragging = false, dragged = 0, last = 0, lastScroll = window.scrollY;
+    const place = () => {
+      const step = items[0].offsetHeight, h = stage.clientHeight, total = step * items.length;
+      const bend = Math.min(stage.clientWidth * 0.28, 280);
+      items.forEach((item, i) => {
+        const y = ((((i * step + offset) % total) + total) % total) - step;
+        const d = (y + step / 2 - h / 2) / (h / 2);
+        item.style.transform = `translate(${(bend * d * d).toFixed(1)}px, ${y.toFixed(1)}px)`;
+        item.style.opacity = String(Math.max(0.12, 1 - 0.85 * d * d).toFixed(2));
+      });
+    };
+    const tick = (now: number) => {
+      const dt = Math.min(50, now - last);
+      last = now;
+      if (!dragging) {
+        offset += speed * dt;
+        speed *= Math.exp(-dt / 320);
+        if (!still) offset -= dt * 0.03;
+      }
+      place();
+      if (seen) requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([entry]) => {
+      const was = seen;
+      seen = entry.isIntersecting;
+      if (seen && !was) { last = performance.now(); lastScroll = window.scrollY; requestAnimationFrame(tick); }
+    }).observe(stage);
+    window.addEventListener("scroll", () => {
+      if (seen && !still) offset -= (window.scrollY - lastScroll) * 0.35;
+      lastScroll = window.scrollY;
+    }, { passive: true });
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true; dragged = 0; speed = 0;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      offset += e.movementY; dragged += Math.abs(e.movementY); speed = e.movementY / 16;
+      if (dragged > 6) stage.setAttribute("data-dragging", "");
+    });
+    window.addEventListener("pointerup", () => { dragging = false; stage.removeAttribute("data-dragging"); });
+    // A drag that ends on a word must not open its page.
+    stage.addEventListener("click", (e) => { if (dragged > 6) { e.preventDefault(); dragged = 0; } }, true);
+    window.addEventListener("resize", place);
+    place();
+  });
+</script>

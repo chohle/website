@@ -1,9 +1,9 @@
 ---
-// Shared FAQ accordion — same look on every page (home, pricing, …).
-// Native <details> with a shared `name` ⇒ only one item open at a time, no JS.
-// Each item is its own card carrying the signature shape, with a mono row
-// number, a plus that rotates into a close mark, and a smooth expand where
-// the platform can animate ::details-content (see global.css).
+// Shared FAQ accordion: same look on every page (home, pricing, …).
+// One question is open at a time; the open answer closes while the new one
+// opens, at the same speed. The list never gets shorter than it has been:
+// near the end of a page a shrinking list makes the browser pull the whole
+// page down to fill the window.
 interface Props {
   items: { q: string; a: string }[];
   idPrefix?: string;
@@ -12,18 +12,38 @@ interface Props {
 const { items, idPrefix = "faq", class: className = "" } = Astro.props;
 ---
 
-<div class={`flex flex-col border-t border-mauve-950/20 ${className}`}>
-  {items.map((faq) => (
-    <details name={idPrefix} class="acc group overflow-hidden border-b border-mauve-950/20">
-      <summary class="flex cursor-pointer list-none items-center gap-4 py-5 text-left select-none [&::-webkit-details-marker]:hidden">
-        <span class="flex-1 text-xl/7 tracking-tight text-mauve-950">{faq.q}</span>
-        <svg class="size-4 shrink-0 text-mauve-500 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-          <path d="M8 1v14M1 8h14" stroke-linecap="round" />
-        </svg>
-      </summary>
-      <div class="max-w-2xl pb-6 text-base/7 text-mauve-700">
-        <p>{faq.a}</p>
+<div class={`flex flex-col border-t border-mauve-950/20 ${className}`} data-acc>
+  {items.map((faq, i) => (
+    <div class="acc border-b border-mauve-950/20">
+      <h3>
+        <button type="button" class="acc__head" aria-expanded="false" aria-controls={`${idPrefix}-${i}`}>
+          <span class="flex-1 text-xl/7 tracking-tight text-mauve-950">{faq.q}</span>
+          <svg class="acc__plus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <path d="M8 1v14M1 8h14" stroke-linecap="round" />
+          </svg>
+        </button>
+      </h3>
+      <div class="acc__body" id={`${idPrefix}-${i}`}>
+        <div>
+          <p class="max-w-2xl pb-6 text-base/7 text-mauve-700">{faq.a}</p>
+        </div>
       </div>
-    </details>
+    </div>
   ))}
 </div>
+
+<script is:inline>
+  document.querySelectorAll("[data-acc]").forEach(function (group) {
+    if (group.dataset.ready) return;
+    group.dataset.ready = "1";
+    var heads = group.querySelectorAll(".acc__head");
+    heads.forEach(function (head) {
+      head.addEventListener("click", function () {
+        var open = head.getAttribute("aria-expanded") === "true";
+        group.style.minHeight = group.offsetHeight + "px";
+        heads.forEach(function (other) { other.setAttribute("aria-expanded", "false"); });
+        head.setAttribute("aria-expanded", open ? "false" : "true");
+      });
+    });
+  });
+</script>

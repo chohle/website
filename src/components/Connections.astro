@@ -1,0 +1,121 @@
+---
+// What chohle connects to: a diagram with chohle in the middle, and below it
+// one entry per connection with a link to its docs page. The entry that is
+// pointed at lights up its icon and line, and a signal runs along the line.
+// Until somebody points at the section, the entries light up in turn.
+import Logo from "./Logo.astro";
+import { defaultLang, type Lang } from "../i18n/config";
+import { localize } from "../i18n/utils";
+import { useTranslations } from "../i18n/ui";
+import { getHome2 } from "../i18n/home2";
+import { BRAND_ICONS as ICONS } from "../lib/brand-icons";
+
+interface Props { lang?: Lang }
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const c = getHome2(lang).connect;
+const demoUrl = "https://app.chohle.ch";
+
+// Same order as connect.items, and the order of the icons in the diagram.
+const items = [
+  { icon: "google", side: "l", href: "/docs/sign-in" },
+  { icon: "gmail", side: "l", href: "/docs/email" },
+  { icon: "microsoft", side: "l", href: "/docs/sign-in" },
+  { icon: "outlook", side: "l", href: "/docs/email" },
+  { icon: "imap", side: "l", href: "/docs/email" },
+  { icon: "mcp", side: "r", href: "/docs/mcp" },
+  { icon: "ollama", side: "r", href: "/docs/assistant" },
+  { icon: "bank", side: "r", href: "/docs/bank-reconciliation" },
+  { icon: "post", side: "r", href: "/docs/letters" },
+];
+
+// The diagram is drawn in a 1000 × 420 box; the icons are placed in the same units.
+const W = 1000, H = 420, MID = H / 2;
+const left = items.filter((i) => i.side === "l");
+const right = items.filter((i) => i.side === "r");
+const spread = (n: number, i: number, step: number) => MID + (i - (n - 1) / 2) * step;
+const nodes = [
+  ...left.map((it, i) => ({ ...it, x: 200, y: spread(left.length, i, 80), to: spread(left.length, i, 9) })),
+  ...right.map((it, i) => ({ ...it, x: W - 200, y: spread(right.length, i, 80), to: spread(right.length, i, 9) })),
+];
+// Every line runs from its icon to chohle, so a signal on it travels inwards.
+const line = (n: (typeof nodes)[number]) =>
+  n.side === "l"
+    ? `M${n.x} ${n.y}C${n.x + 150} ${n.y},${n.x + 130} ${n.to},440 ${n.to}`
+    : `M${n.x} ${n.y}C${n.x - 150} ${n.y},${n.x - 130} ${n.to},${W - 440} ${n.to}`;
+---
+
+<section id="connections" class="bg-white py-24 sm:py-32" data-connect>
+  <div class="wrap">
+    <div class="flex flex-col gap-6" data-reveal>
+      <h2 class="heading-2">{c.a}<br />{c.b}</h2>
+      <p class="connect__sub">{c.sub}</p>
+      <div class="flex flex-wrap gap-2">
+        <a href={localize("/docs", lang)} class="btn btn-ink">{t("cta.readDocs")}</a>
+        <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-outline">{t("cta.tryDemo")}</a>
+      </div>
+    </div>
+
+    <div class="connect__panel" data-reveal>
+      <div class="connect__map" style={`aspect-ratio:${W}/${H}`} aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`} fill="none">
+          {nodes.map((n) => <path class="connect__line" d={line(n)} data-connect-node={n.icon} />)}
+          {nodes.map((n) => <path class="connect__signal" d={line(n)} pathLength="1" data-connect-node={n.icon} />)}
+        </svg>
+        <span class="connect__hub"><Logo class="h-auto w-full" /></span>
+        {nodes.map((n) => (
+          <span class="connect__icon" data-connect-node={n.icon} style={`left:${(n.x / W) * 100}%;top:${(n.y / H) * 100}%`}>
+            <Fragment set:html={ICONS[n.icon]} />
+          </span>
+        ))}
+      </div>
+
+      <ul class="connect__list">
+        {c.items.map((item, i) => (
+          <li>
+            <a href={localize(items[i].href, lang)} class="connect__item" data-connect-row={items[i].icon}>
+              <span class="connect__mark" aria-hidden="true"><Fragment set:html={ICONS[items[i].icon]} /></span>
+              <span>
+                <strong>{item.title}</strong>
+                <span>{item.body}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll("[data-connect]").forEach(function (root) {
+    var rows = Array.prototype.slice.call(root.querySelectorAll("[data-connect-row]"));
+    var nodes = root.querySelectorAll("[data-connect-node]");
+    var STAY = 2600;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var at = 0, seen = false, held = false, timer = 0;
+
+    function show(i) {
+      at = (i + rows.length) % rows.length;
+      var id = rows[at].getAttribute("data-connect-row");
+      rows.forEach(function (row, n) { row.toggleAttribute("data-on", n === at); });
+      nodes.forEach(function (node) { node.toggleAttribute("data-on", node.getAttribute("data-connect-node") === id); });
+    }
+    // Entries light up in turn while the section is on screen and nobody points at it.
+    function plan() {
+      clearTimeout(timer);
+      if (still || !seen || held) return;
+      timer = setTimeout(function () { show(at + 1); plan(); }, STAY);
+    }
+    rows.forEach(function (row, i) {
+      row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(i); });
+      row.addEventListener("focus", function () { show(i); });
+    });
+    root.addEventListener("pointerenter", function () { held = true; plan(); });
+    root.addEventListener("pointerleave", function () { held = false; plan(); });
+    root.addEventListener("focusin", function () { held = true; plan(); });
+    root.addEventListener("focusout", function () { held = false; plan(); });
+    new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; plan(); }, { threshold: 0.3 }).observe(root);
+    show(0);
+  });
+</script>

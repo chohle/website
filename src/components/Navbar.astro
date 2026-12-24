@@ -43,7 +43,6 @@ const here = Astro.url.pathname;
             >
               <span class="navgoo__l">
                 {link.label}
-                {link.blank && <span class="navgoo__ext"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}
               </span>
             </a>
           ))}
@@ -58,7 +57,6 @@ const here = Astro.url.pathname;
       {links.map((link, i) => (
         <a href={localize(link.href, lang)} target={link.blank ? "_blank" : undefined} rel={link.blank ? "noopener" : undefined} style={`--i:${i}`}>
           {link.label}
-          {link.blank && <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>}
         </a>
       ))}
       <a href={demoUrl} target="_blank" rel="noopener" style={`--i:${links.length}`}>{t("cta.tryDemo")}<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
@@ -69,26 +67,36 @@ const here = Astro.url.pathname;
 <script is:inline>
   (function () {
     // The shape behind the desktop links: a rounded box per link and a bridge
-    // between each pair of neighbours, redrawn while the links move.
+    // between each pair of neighbours. The links themselves never move. Next
+    // to the hovered link and the current page the two boxes draw back from
+    // each other, and the bridge between them becomes a neck.
     document.querySelectorAll("[data-navgoo]").forEach(function (nav) {
-      var links = nav.querySelectorAll("a");
+      var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
       var boxes = nav.querySelector("[data-boxes]");
       var bridges = nav.querySelector("[data-bridges]");
-      var R = 8;
+      var R = 8, GAP = 16;
+      // One gap per pair of neighbours: how open it is now, from 0 to GAP.
+      var gaps = links.slice(1).map(function () { return 0; });
+      var active = -1;
+      function open(i) { return i === active || links[i].getAttribute("aria-current") === "page"; }
+      function target(i) { return open(i) || open(i + 1) ? GAP : 0; }
       function n(v) { return v.toFixed(2); }
       function draw() {
         var h = nav.offsetHeight, k = h / 36.8, b = "", g = "";
         if (!h) return;
+        var left = nav.getBoundingClientRect().left;
         links.forEach(function (a, i) {
-          var x = a.offsetLeft, w = a.offsetWidth, r = Math.min(R, h / 2, w / 2);
-          b += "M" + n(x) + " " + r + "A" + r + " " + r + " 0 0 1 " + n(x + r) + " 0L" + n(x + w - r) + " 0A" + r + " " + r + " 0 0 1 " + n(x + w) + " " + r +
-            "L" + n(x + w) + " " + n(h - r) + "A" + r + " " + r + " 0 0 1 " + n(x + w - r) + " " + n(h) + "L" + n(x + r) + " " + n(h) + "A" + r + " " + r + " 0 0 1 " + n(x) + " " + n(h - r) + "Z";
-          var next = links[i + 1];
-          if (!next) return;
+          var rect = a.getBoundingClientRect();
+          var x = rect.left - left + (i ? gaps[i - 1] / 2 : 0);
+          var end = rect.right - left - (i < gaps.length ? gaps[i] / 2 : 0);
+          var r = Math.min(R, h / 2);
+          b += "M" + n(x) + " " + r + "A" + r + " " + r + " 0 0 1 " + n(x + r) + " 0L" + n(end - r) + " 0A" + r + " " + r + " 0 0 1 " + n(end) + " " + r +
+            "L" + n(end) + " " + n(h - r) + "A" + r + " " + r + " 0 0 1 " + n(end - r) + " " + n(h) + "L" + n(x + r) + " " + n(h) + "A" + r + " " + r + " 0 0 1 " + n(x) + " " + n(h - r) + "Z";
+          if (i >= gaps.length) return;
           // Measured on floema.com: with no gap the bridge is a sliver inside
           // the two boxes; at a 20px gap its edges start a fifth of the height
           // in and curve to just over a third.
-          var x1 = x + w, x2 = next.offsetLeft, t = Math.max(0, Math.min(1, (x2 - x1) / 20));
+          var x1 = end, x2 = end + gaps[i], t = gaps[i] / 20;
           var over = 0.55 + 0.6 * t, edge = (8.3 - 0.9 * t) * k, mid = (8.7 + 4.7 * t) * k, dx = 0.3 + 4.2 * t;
           x1 -= over; x2 += over;
           g += "M" + n(x1) + " " + n(h - edge) + "C" + n(x1 + dx) + " " + n(h - mid) + "," + n(x2 - dx) + " " + n(h - mid) + "," + n(x2) + " " + n(h - edge) +
@@ -97,24 +105,46 @@ const here = Astro.url.pathname;
         boxes.setAttribute("d", b);
         bridges.setAttribute("d", g);
       }
-      var until = 0, running = false;
-      function loop(now) {
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var running = false, last = 0;
+      function step(now) {
+        // Each gap closes most of the remaining distance in about a tenth of a second.
+        var f = still ? 1 : 1 - Math.exp(-Math.min(50, now - last) / 70), busy = false;
+        last = now;
+        gaps.forEach(function (v, i) {
+          var to = target(i);
+          if (Math.abs(to - v) < 0.05) { gaps[i] = to; return; }
+          gaps[i] = v + (to - v) * f;
+          busy = true;
+        });
         draw();
-        if (now < until) requestAnimationFrame(loop); else running = false;
+        if (busy) requestAnimationFrame(step); else running = false;
       }
       function run() {
-        until = performance.now() + 900;
-        if (!running) { running = true; requestAnimationFrame(loop); }
+        if (running) return;
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(step);
       }
-      ["pointerover", "pointerout", "focusin", "focusout"].forEach(function (type) { nav.addEventListener(type, run); });
-      window.addEventListener("resize", run);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+      function set(i) { if (i !== active) { active = i; run(); } }
+      links.forEach(function (a, i) {
+        a.addEventListener("pointerenter", function () { set(i); });
+        a.addEventListener("pointerleave", function () { if (active === i) set(-1); });
+        a.addEventListener("focus", function () { set(i); });
+        a.addEventListener("blur", function () { if (active === i) set(-1); });
+      });
+      window.addEventListener("resize", draw);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+      // The current page's gaps are open from the start, without an animation.
+      gaps = gaps.map(function (_, i) { return target(i); });
       nav.classList.add("is-live");
       draw();
-      run();
     });
 
     var header = document.getElementById("site-header");
+    function scrolled() { header.toggleAttribute("data-scrolled", window.scrollY > 8); }
+    window.addEventListener("scroll", scrolled, { passive: true });
+    scrolled();
     var toggle = header.querySelector("[data-nav-toggle]");
     function set(open) {
       header.toggleAttribute("data-nav-open", open);

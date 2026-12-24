@@ -1,9 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import CallToAction from "../CallToAction.astro";
 import Accordion from "../Accordion.astro";
-import Eyebrow from "../Eyebrow.astro";
-import Motion from "../Motion.astro";
+import PageHero from "../PageHero.astro";
+import Closing from "../Closing.astro";
 import { defaultLang, type Lang } from "../../i18n/config";
 import { getPricing } from "../../i18n/pricing";
 import { useTranslations } from "../../i18n/ui";
@@ -21,64 +20,53 @@ const contactUrl = `mailto:${c.cloud.email}?subject=${encodeURIComponent("chohle
 ---
 
 <Layout title={c.meta.title} description={c.meta.description} lang={lang}>
-  <section class="pt-28 sm:pt-40">
-    <div class="wrap grid gap-10 pb-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-14">
-      <div class="flex flex-col gap-6 lg:col-span-8">
-        <Eyebrow>{t("nav.pricing")}</Eyebrow>
-        <h1 class="heading-1" data-words>{c.hero.headline}</h1>
-      </div>
-      <p class="text-base/7 text-mauve-700 lg:col-span-4">{c.hero.sub}</p>
+  <PageHero title={c.hero.headline} sub={c.hero.sub}>
+    <a href={githubUrl} target="_blank" rel="noopener" class="hero__btn">{t("cta.viewOnGitHub")}</a>
+    <a href={docsUrl} class="hero__btn jhero__ghost">{t("cta.readDocs")}</a>
+  </PageHero>
+
+  <section id="plans" class="plans">
+    <div class="wrap plans__grid">
+      <article class="plan" data-reveal>
+        <header>
+          <h2>{c.selector.selfHosted.name}</h2>
+          <span>{c.selector.selfHosted.tagline}</span>
+        </header>
+        <p class="plan__price">{c.selfHostedPlan.price}<small>{c.selfHostedPlan.period}</small></p>
+        <p class="plan__sub">{c.selfHostedPlan.sub}</p>
+        <ul class="plan__list">
+          {c.selfHostedPlan.features.map((feature) => (
+            <li>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 6.5L5.5 11.5L11.5 1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <div class="jhero__actions">
+          <a href={githubUrl} target="_blank" rel="noopener" class="hero__btn hero__btn--ink">{t("cta.viewOnGitHub")}</a>
+          <a href={docsUrl} class="hero__btn">{t("cta.readDocs")}</a>
+        </div>
+      </article>
+
+      <article class="plan plan--quiet" data-reveal>
+        <header>
+          <h2>{c.selector.cloud.name}</h2>
+          <span>{c.cloud.badge}</span>
+        </header>
+        <p class="plan__head">{c.cloud.headline}</p>
+        <p class="plan__sub">{c.cloud.body}</p>
+        <div class="plan__end">
+          <a href={contactUrl} class="hero__btn hero__btn--ink w-fit">{c.cloud.cta}</a>
+          <p>{c.cloud.note}</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="plans" class="grid border-y border-mauve-950/20 lg:grid-cols-2">
-    <div class="flex flex-col gap-8 bg-white p-5 lg:border-r lg:border-mauve-950/20 lg:p-8">
-      <div class="flex flex-wrap items-center gap-1">
-        <span class="tag !bg-mauve-950 !text-white">{c.selector.selfHosted.name}</span>
-        <span class="tag !bg-mauve-100">{c.selector.selfHosted.tagline}</span>
-      </div>
-      <div class="flex flex-col gap-3 pt-10">
-        <p class="inline-flex items-baseline gap-3">
-          <span class="heading-1">{c.selfHostedPlan.price}</span>
-          <span class="text-base/6 text-mauve-500">{c.selfHostedPlan.period}</span>
-        </p>
-        <p class="max-w-md text-base/7 text-mauve-700">{c.selfHostedPlan.sub}</p>
-      </div>
-      <ul class="grid grid-cols-1 gap-3 border-t border-mauve-950/20 pt-8 text-base/6 text-mauve-700 sm:grid-cols-2">
-        {c.selfHostedPlan.features.map((feature) => (
-          <li class="flex gap-3">
-            <svg class="h-lh shrink-0 stroke-mauve-950" width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1.5 6.5L5.5 11.5L11.5 1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
-      <div class="mt-auto flex flex-wrap gap-1 pt-2">
-        <a href={githubUrl} target="_blank" rel="noopener" class="btn btn-ink">{t("cta.viewOnGitHub")}</a>
-        <a href={docsUrl} class="btn !bg-mauve-100 text-mauve-950 hover:!bg-mauve-950 hover:text-white">{t("cta.readDocs")}</a>
-      </div>
-    </div>
-
-    <div class="flex flex-col gap-8 p-5 max-lg:border-t max-lg:border-mauve-950/20 lg:p-8">
-      <div class="flex flex-wrap items-center gap-1">
-        <span class="tag">{c.selector.cloud.name}</span>
-        <span class="tag">{c.cloud.badge}</span>
-      </div>
-      <div class="flex flex-col gap-3 pt-10">
-        <h2 class="text-3xl/9 tracking-tight text-pretty text-mauve-950 sm:text-4xl/10">{c.cloud.headline}</h2>
-        <p class="max-w-xl text-base/7 text-pretty text-mauve-700">{c.cloud.body}</p>
-      </div>
-      <div class="mt-auto flex flex-col gap-3 pt-2">
-        <a href={contactUrl} class="btn btn-ink w-fit">{c.cloud.cta}</a>
-        <p class="text-sm/6 text-mauve-500">{c.cloud.note}</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="faqs" class="py-16 sm:py-24">
+  <section id="faqs" class="bg-white py-16 sm:py-24">
     <div class="wrap grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_1.4fr]">
       <div class="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start" data-reveal>
         <div class="flex flex-col gap-5">
-          <Eyebrow>{t("eyebrow.faq")}</Eyebrow>
           <h2 class="heading-2">{c.faqsTitle}</h2>
         </div>
         <p class="max-w-md text-base/7 text-mauve-700">{c.faqsIntro}</p>
@@ -89,6 +77,5 @@ const contactUrl = `mailto:${c.cloud.email}?subject=${encodeURIComponent("chohle
     </div>
   </section>
 
-  <CallToAction lang={lang} />
-  <Motion />
+  <Closing lang={lang} />
 </Layout>

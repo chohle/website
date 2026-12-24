@@ -1,9 +1,12 @@
 ---
-import Eyebrow from "./Eyebrow.astro";
+// The hero: one black block that fills the first screen. A short walk through
+// the app plays across the whole of it (scripts/record-hero.mjs records it,
+// one per language); under the video, the headline with a Swiss flag and a
+// pile of paper between its words on the left, the text and buttons on the
+// right.
 import { defaultLang, type Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 import { getHome2 } from "../i18n/home2";
-import { shot } from "../lib/screenshots";
 
 interface Props { lang?: Lang }
 const { lang = defaultLang } = Astro.props;
@@ -14,24 +17,55 @@ const demoUrl = "https://app.chohle.ch";
 const githubUrl = "https://github.com/chohle/chohle";
 ---
 
-<section id="hero" class="pt-28 sm:pt-40">
-  <div class="wrap">
-    <div class="grid gap-10 pb-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-14">
-      <div class="flex flex-col gap-6 lg:col-span-8">
-        <Eyebrow>{c.label}</Eyebrow>
-        <h1 class="heading-1" data-words>{c.a} {c.b}</h1>
-      </div>
-      <div class="flex flex-col gap-6 lg:col-span-4">
-        <p class="text-base/7 text-mauve-700">{c.sub}</p>
-        <div class="flex flex-wrap items-center gap-1">
-          <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-ink">{t("cta.tryDemo")}</a>
-          <a href={githubUrl} target="_blank" rel="noopener" class="btn btn-paper">{t("cta.viewOnGitHub")}</a>
+<section id="hero" class="jhero">
+  <div class="jhero__stage">
+    <div class="jhero__screen">
+      <video autoplay muted loop playsinline preload="metadata" width="2560" height="1600" poster={`/video/hero-${lang}.jpg`} aria-hidden="true" data-hero-video>
+        <source src={`/video/hero-${lang}.mp4`} type="video/mp4" />
+      </video>
+    </div>
+    <div class="jhero__foot">
+    <h1 class="jhero__title" aria-label={c.lines.map((l) => l.filter((p) => !p.startsWith("@")).join(" ")).join(" ")}>
+      {c.lines.map((line) => (
+        <span class="hero__line" aria-hidden="true">
+          {line.map((part) =>
+            part === "@swiss" ? (
+              <span class="hero__tile hero__tile--swiss">
+                <svg viewBox="0 0 32 32"><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" /></svg>
+              </span>
+            ) : part === "@paper" ? (
+              <span class="hero__tile hero__tile--paper">
+                <svg viewBox="0 0 40 40" fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="9" y="6" width="21" height="28" rx="2" fill="#dcdcd9" transform="rotate(-15 20 20)" />
+                  <rect x="9" y="6" width="21" height="28" rx="2" fill="#f2f2f0" transform="rotate(-4 20 20)" />
+                  <g transform="rotate(8 20 20)">
+                    <path fill="#fff" d="M11 6h12l7 7v19a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+                    <path fill="#ededea" d="M23 6v5a2 2 0 0 0 2 2h5z" />
+                    <path d="M13.5 19h12M13.5 23.5h12M13.5 28h6.5" />
+                  </g>
+                </svg>
+              </span>
+            ) : (
+              <span class="hero__word">{part}</span>
+            )
+          )}
+        </span>
+      ))}
+    </h1>
+    <div class="jhero__side">
+        <p>{c.sub}</p>
+        <div class="jhero__actions">
+          <a href={demoUrl} target="_blank" rel="noopener" class="hero__btn">{t("cta.tryDemo")}</a>
+          <a href={githubUrl} target="_blank" rel="noopener" class="hero__btn jhero__ghost">{t("cta.viewOnGitHub")}</a>
         </div>
       </div>
     </div>
-    <span class="rule" data-rule></span>
-    <div class="pt-5 lg:pt-8" data-wipe>
-      <img src={shot("dashboard", lang)} alt="chohle dashboard" width="2880" height="1800" loading="eager" data-zoomable class="shot cursor-zoom-in" />
-    </div>
   </div>
 </section>
+
+<script is:inline>
+  // Someone who asked for less motion gets the still first frame.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("[data-hero-video]").forEach(function (video) { video.removeAttribute("autoplay"); video.pause(); });
+  }
+</script>

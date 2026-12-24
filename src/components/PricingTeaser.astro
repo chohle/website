@@ -3,7 +3,6 @@ import { defaultLang, type Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 import { localize } from "../i18n/utils";
 import { getHome } from "../i18n/home";
-import Eyebrow from "./Eyebrow.astro";
 
 interface Props { lang?: Lang }
 const { lang = defaultLang } = Astro.props;
@@ -15,7 +14,6 @@ const c = getHome(lang).pricing;
   <div class="wrap">
     <div class="panel flex flex-col gap-8 p-8 sm:p-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12" data-reveal>
       <div class="flex max-w-2xl flex-col gap-5">
-        <Eyebrow>{t("nav.pricing")}</Eyebrow>
         <h2 class="heading-2">{c.headline}</h2>
         <p class="text-lg/8 text-mauve-700">{c.body}</p>
       </div>
