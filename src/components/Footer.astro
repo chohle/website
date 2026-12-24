@@ -15,9 +15,9 @@ const githubUrl = "https://github.com/chohle/chohle";
 const year = new Date().getFullYear();
 ---
 
-<footer id="footer" class="pt-16">
-  <div class="border-t border-mauve-950/10 bg-white text-mauve-950">
-    <div class="mx-auto w-full max-w-2xl px-6 pt-8 md:max-w-3xl lg:max-w-7xl lg:px-10">
+<footer id="footer" class="relative bg-mauve-100">
+  <div class="text-mauve-950">
+    <div class="wrap pt-8">
       <div class="flex items-center justify-between gap-6">
         <p class="text-sm/6 text-mauve-600 dark:text-mauve-500">© {year} chohle</p>
         <div class="flex items-center gap-6">
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-8 overflow-hidden px-6 lg:px-10" aria-hidden="true">
+    <div class="wrap mt-8 overflow-hidden" aria-hidden="true">
       <Logo class="block w-full h-auto -mb-[5%] text-mauve-950" />
     </div>
   </div>

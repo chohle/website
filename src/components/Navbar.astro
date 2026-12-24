@@ -1,6 +1,6 @@
 ---
-import { langs, languages, defaultLang, type Lang } from "../i18n/config";
-import { localize, switchLocalePath } from "../i18n/utils";
+import { defaultLang, type Lang } from "../i18n/config";
+import { localize } from "../i18n/utils";
 import { useTranslations } from "../i18n/ui";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import Logo from "./Logo.astro";
@@ -18,117 +18,111 @@ const links = [
 ];
 
 const demoUrl = "https://app.chohle.ch";
-
-const linkClass =
-  "group inline-flex items-center justify-between gap-2 text-3xl/10 font-medium link-line text-mauve-950 lg:text-sm/7 dark:text-white";
-const demoBtn =
-  "inline-flex shrink-0 items-center justify-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-[0.72rem]/6 font-medium uppercase tracking-wider btn-ink bg-mauve-950 text-white dark:bg-mauve-300 dark:text-mauve-950 dark:hover:bg-mauve-200";
+const here = Astro.url.pathname;
 ---
 
-<header id="site-header" class="sticky top-0 z-20 transition-colors duration-300">
+<header id="site-header" class="fixed inset-x-0 top-0 z-20">
   <style>
-    :root { --scroll-padding-top: 5.25rem }
-    /* Transparent over the hero; paper + blurred once scrolled past it. */
-    #site-header.is-scrolled {
-      background-color: color-mix(in oklab, white 85%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid color-mix(in oklab, var(--color-mauve-950) 8%, transparent);
-    }
+    :root { --scroll-padding-top: 5rem }
   </style>
-  <script is:inline>
-    (function () {
-      var h = document.getElementById("site-header");
-      if (!h) return;
-      var onScroll = function () {
-        h.classList.toggle("is-scrolled", window.scrollY > 40);
-      };
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-    })();
-  </script>
   <nav>
-    <div class="mx-auto flex h-21 max-w-7xl items-center gap-4 px-6 lg:px-10">
-      <div class="flex flex-1 gap-8 max-lg:hidden">
-        {links.map((link) => (
-          <a href={localize(link.href, lang)} target={link.blank ? "_blank" : undefined} rel={link.blank ? "noopener" : undefined} class={linkClass}>
-            {link.label}
-            <span class="inline-flex p-1.5 opacity-0 group-hover:opacity-100 lg:hidden" aria-hidden="true">
-              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
-            </span>
-          </a>
-        ))}
-      </div>
+    <div class="wrap flex h-20 items-center justify-between gap-4">
+      <a href={localize("/", lang)} class="inline-flex items-center text-mauve-950" aria-label="chohle home">
+        <Logo class="h-6 w-auto" />
+      </a>
 
-      <div class="flex items-center">
-        <a href={localize("/", lang)} class="inline-flex items-center text-mauve-950 dark:text-white" aria-label="chohle home">
-          <Logo class="h-5 w-auto" />
-        </a>
-      </div>
-
-      <div class="flex flex-1 items-center justify-end gap-4">
-        <a href={demoUrl} target="_blank" rel="noopener" class={`${demoBtn} max-lg:hidden`}>{t("cta.tryDemo")}</a>
-
-        <div class="max-lg:hidden">
-          <LanguageSwitcher lang={lang} />
+      <div class="flex items-center gap-2">
+        <div class="navgoo max-lg:!hidden" data-navgoo>
+          <svg class="navgoo__shape" aria-hidden="true"><path data-bridges /><path data-boxes /></svg>
+          {links.map((link) => (
+            <a
+              href={localize(link.href, lang)}
+              target={link.blank ? "_blank" : undefined}
+              rel={link.blank ? "noopener" : undefined}
+              aria-current={!link.blank && here.startsWith(localize(link.href, lang).replace(/\/$/, "")) ? "page" : undefined}
+            >
+              <span class="navgoo__l">
+                {link.label}
+                {link.blank && <span class="navgoo__ext"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}
+              </span>
+            </a>
+          ))}
+          <a href={demoUrl} target="_blank" rel="noopener"><span class="navgoo__l">{t("cta.tryDemo")}<span class="navgoo__ext"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></span></a>
         </div>
-
-        <button
-          command="show-modal"
-          commandfor="mobile-menu"
-          aria-label="Toggle menu"
-          class="inline-flex rounded-full p-1.5 text-mauve-950 hover:bg-mauve-950/10 lg:hidden dark:text-white dark:hover:bg-white/10"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" class="size-6">
-            <path fill-rule="evenodd" d="M3.748 8.248a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75ZM3.748 15.75a.75.75 0 0 1 .75-.751h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-          </svg>
-        </button>
+        <LanguageSwitcher lang={lang} />
+        <button type="button" class="navburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle></button>
       </div>
     </div>
 
-    <el-dialog class="lg:hidden">
-      <dialog id="mobile-menu" class="backdrop:bg-transparent">
-        <el-dialog-panel class="fixed inset-0 bg-mauve-100 px-6 py-6 lg:px-10 dark:bg-mauve-950">
-          <div class="flex items-center justify-between">
-            <a href={localize("/", lang)} class="inline-flex items-center text-mauve-950 focus:outline-none focus-visible:outline-none dark:text-white" aria-label="chohle home">
-              <Logo class="h-5 w-auto" />
-            </a>
-            <button
-              command="close"
-              commandfor="mobile-menu"
-              aria-label="Toggle menu"
-              class="inline-flex p-1.5 text-mauve-950 hover:bg-mauve-950/10 focus:outline-none focus-visible:outline-none dark:text-white dark:hover:bg-white/10"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <div class="mt-6 flex flex-col gap-6">
-            {links.map((link) => (
-              <a href={link.blank ? link.href : localize(link.href, lang)} target={link.blank ? "_blank" : undefined} rel={link.blank ? "noopener" : undefined} class={linkClass}>
-                {link.label}
-                <span class="inline-flex p-1.5 opacity-0 group-hover:opacity-100 lg:hidden" aria-hidden="true">
-                  <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
-                </span>
-              </a>
-            ))}
-            <a href={demoUrl} target="_blank" rel="noopener" class={`${demoBtn} mt-2 self-start`}>{t("cta.tryDemo")}</a>
-            <div class="mt-2 flex items-center gap-4 text-sm font-medium" aria-label={t("lang.label")}>
-              {langs.map((l) => (
-                <a
-                  href={switchLocalePath(Astro.url, l)}
-                  hreflang={l}
-                  aria-current={l === lang ? "true" : undefined}
-                  class={l === lang ? "text-mauve-950 dark:text-white" : "text-mauve-500 hover:text-mauve-950 dark:text-mauve-400 dark:hover:text-white"}
-                >
-                  {languages[l]}
-                </a>
-              ))}
-            </div>
-          </div>
-        </el-dialog-panel>
-      </dialog>
-    </el-dialog>
+    <div id="nav-sheet" class="navsheet">
+      {links.map((link, i) => (
+        <a href={localize(link.href, lang)} target={link.blank ? "_blank" : undefined} rel={link.blank ? "noopener" : undefined} style={`--i:${i}`}>
+          {link.label}
+          {link.blank && <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>}
+        </a>
+      ))}
+      <a href={demoUrl} target="_blank" rel="noopener" style={`--i:${links.length}`}>{t("cta.tryDemo")}<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+    </div>
   </nav>
 </header>
+
+<script is:inline>
+  (function () {
+    // The shape behind the desktop links: a rounded box per link and a bridge
+    // between each pair of neighbours, redrawn while the links move.
+    document.querySelectorAll("[data-navgoo]").forEach(function (nav) {
+      var links = nav.querySelectorAll("a");
+      var boxes = nav.querySelector("[data-boxes]");
+      var bridges = nav.querySelector("[data-bridges]");
+      var R = 8;
+      function n(v) { return v.toFixed(2); }
+      function draw() {
+        var h = nav.offsetHeight, k = h / 36.8, b = "", g = "";
+        if (!h) return;
+        links.forEach(function (a, i) {
+          var x = a.offsetLeft, w = a.offsetWidth, r = Math.min(R, h / 2, w / 2);
+          b += "M" + n(x) + " " + r + "A" + r + " " + r + " 0 0 1 " + n(x + r) + " 0L" + n(x + w - r) + " 0A" + r + " " + r + " 0 0 1 " + n(x + w) + " " + r +
+            "L" + n(x + w) + " " + n(h - r) + "A" + r + " " + r + " 0 0 1 " + n(x + w - r) + " " + n(h) + "L" + n(x + r) + " " + n(h) + "A" + r + " " + r + " 0 0 1 " + n(x) + " " + n(h - r) + "Z";
+          var next = links[i + 1];
+          if (!next) return;
+          // Measured on floema.com: with no gap the bridge is a sliver inside
+          // the two boxes; at a 20px gap its edges start a fifth of the height
+          // in and curve to just over a third.
+          var x1 = x + w, x2 = next.offsetLeft, t = Math.max(0, Math.min(1, (x2 - x1) / 20));
+          var over = 0.55 + 0.6 * t, edge = (8.3 - 0.9 * t) * k, mid = (8.7 + 4.7 * t) * k, dx = 0.3 + 4.2 * t;
+          x1 -= over; x2 += over;
+          g += "M" + n(x1) + " " + n(h - edge) + "C" + n(x1 + dx) + " " + n(h - mid) + "," + n(x2 - dx) + " " + n(h - mid) + "," + n(x2) + " " + n(h - edge) +
+            "L" + n(x2) + " " + n(edge) + "C" + n(x2 - dx) + " " + n(mid) + "," + n(x1 + dx) + " " + n(mid) + "," + n(x1) + " " + n(edge) + "Z";
+        });
+        boxes.setAttribute("d", b);
+        bridges.setAttribute("d", g);
+      }
+      var until = 0, running = false;
+      function loop(now) {
+        draw();
+        if (now < until) requestAnimationFrame(loop); else running = false;
+      }
+      function run() {
+        until = performance.now() + 900;
+        if (!running) { running = true; requestAnimationFrame(loop); }
+      }
+      ["pointerover", "pointerout", "focusin", "focusout"].forEach(function (type) { nav.addEventListener(type, run); });
+      window.addEventListener("resize", run);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+      nav.classList.add("is-live");
+      draw();
+      run();
+    });
+
+    var header = document.getElementById("site-header");
+    var toggle = header.querySelector("[data-nav-toggle]");
+    function set(open) {
+      header.toggleAttribute("data-nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    toggle.addEventListener("click", function () { set(!header.hasAttribute("data-nav-open")); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    header.querySelectorAll(".navsheet a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", function () { set(false); });
+  })();
+</script>

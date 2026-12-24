@@ -1,0 +1,45 @@
+---
+// The product in five steps, one screen each. On a laptop each step pins to
+// the top of the window and the next slides over it.
+import { defaultLang, type Lang } from "../i18n/config";
+import { localize } from "../i18n/utils";
+import { useTranslations } from "../i18n/ui";
+import { getHome2 } from "../i18n/home2";
+import { shot } from "../lib/screenshots";
+
+interface Props { lang?: Lang }
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const c = getHome2(lang).tour;
+const steps = [
+  { shot: "invoice-editor", href: "/docs/invoicing" },
+  { shot: "pipeline", href: "/docs/projects" },
+  { shot: "conversations", href: "/docs/email" },
+  { shot: "letter-editor", href: "/docs/letters" },
+  { shot: "expenses", href: "/docs/expenses" },
+];
+---
+
+<section id="tour" class="mt-24 sm:mt-32">
+  <div class="wrap pb-10 lg:pb-14">
+    <h2 class="heading-2 max-w-4xl" data-words>{c.a} {c.b}</h2>
+  </div>
+  <div class="stack">
+    {c.items.map((item, i) => (
+      <article class="stack__step">
+        <div class="wrap grid h-full gap-8 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
+          <div class="flex flex-col gap-5 lg:col-span-4 lg:justify-between">
+            <h3 class="heading-2">{item.title}</h3>
+            <div class="flex flex-col gap-5">
+              <p class="max-w-md text-base/7 text-mauve-700">{item.body}</p>
+              <a href={localize(steps[i].href, lang)} class="btn btn-ink w-fit">{t("cta.readDocs")}</a>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <img src={shot(steps[i].shot, lang)} alt={item.title} width="2880" height="1800" loading="lazy" data-zoomable class="shot stack__shot cursor-zoom-in" />
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
