@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { shot } from "../../lib/screenshots";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { getLangFromUrl } from "../../i18n/utils";
 
@@ -251,6 +252,8 @@ const cell = (on: boolean) => (on ? "✓" : "");
   <h1>{c.h1}</h1>
   <p>{c.intro1} <a href="https://modelcontextprotocol.io">Model Context Protocol</a>{/^[.-]/.test(c.intro2) ? "" : " "}{c.intro2}</p>
   <p><strong>{c.offNote}</strong></p>
+
+  <img src={shot("mcp", lang)} alt={c.h1} width="2880" height="1800" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
 
   <h2 id="turn-it-on">{c.enableH2}</h2>
   <ol>

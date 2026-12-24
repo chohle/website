@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { shot } from "../../lib/screenshots";
 import { getLangFromUrl, localize } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -84,6 +85,8 @@ const c = content[lang] ?? content.en;
 <DocsLayout title={c.metaTitle} description={c.metaDescription}>
   <h1>{c.h1}</h1>
   <p>{c.intro}</p>
+
+  <img src={shot("payments", lang)} alt={c.h1} width="2880" height="1800" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
 
   <h2 id="totals">{c.totalsHeading}</h2>
   <p>{c.totalsText}</p>
