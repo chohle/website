@@ -64,7 +64,7 @@ const steps = [
         <div class="tour__screens">
           {c.items.map((item, i) => (
             <div role="tabpanel" id={`tour-panel-${i}`} aria-labelledby={`tour-tab-${i}`} class="tour__screen" data-tour-screen data-path={steps[i].path} data-on={i === 0 ? "" : undefined}>
-              <img src={shot(steps[i].shot, lang)} alt={item.title} width="2880" height="1800" loading="lazy" data-zoomable class="cursor-zoom-in" />
+              <img src={shot(steps[i].shot, lang)} alt={item.title} width="3024" height="1890" loading="lazy" data-zoomable class="cursor-zoom-in" />
             </div>
           ))}
         </div>

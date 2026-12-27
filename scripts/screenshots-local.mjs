@@ -2,8 +2,8 @@
 //
 // Runs against a throwaway chohle instance with demo data (never against a
 // database someone works in: it invites users and writes letters). Captures at
-// a MacBook-sized window on a retina screen: 1440 x 900 at 2x, so every file is
-// 2880 x 1800.
+// the width of a MacBook Pro's retina screen: 1512 x 945 at 2x, so every file is
+// 3024 x 1890.
 //
 // 1. In the chohle repository: yarn build, then start a throwaway instance:
 //      node .claude/skills/live-check/scripts/instance.mjs up
@@ -14,7 +14,7 @@
 //
 // Env vars:
 //   BASE_URL     the instance                    (required)
-//   DB_FILE      its SQLite file, for the curated assistant conversation
+//   DB_FILE      its SQLite file, filled with demo-data.mjs   (required)
 //   CHOHLE_REPO  chohle checkout, for playwright and better-sqlite3 (default ../chohle)
 //   APP_USER / APP_PASS   login; the dashboard greets this name (default owner / live-check-pass-1)
 //   LANGS        languages to capture            (default en,de,fr,it)
@@ -25,10 +25,13 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { SIGNATURE_SVG, seedHistory, seedLanguage, seedOnce, statement } from './demo-data.mjs';
 
 const REPO = path.resolve(process.env.CHOHLE_REPO || '../chohle');
 const require = createRequire(path.join(REPO, 'package.json'));
 const { chromium } = require('playwright');
+const Database = require('better-sqlite3');
+const { buildReference } = await import(path.join(REPO, 'server/utils/qrReference.ts'));
 
 const BASE = (process.env.BASE_URL || '').replace(/\/$/, '');
 if (!BASE) throw new Error('BASE_URL is required');
@@ -38,8 +41,9 @@ const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',').map((s) => s
 const APP_USER = process.env.APP_USER || 'owner';
 const APP_PASS = process.env.APP_PASS || 'live-check-pass-1';
 const DB_FILE = process.env.DB_FILE || '';
-const W = 1440;
-const H = 900;
+if (!DB_FILE) throw new Error('DB_FILE is required');
+const W = 1512;
+const H = 945;
 
 // Settings tabs by position: appearance, general, mail, reminders, email,
 // letters, signatures, mcp, team.
@@ -47,7 +51,7 @@ const SHOTS = [
   { name: 'dashboard', path: '/' },
   { name: 'search', path: '/', click: 'button.search', type: 'Studio' },
   { name: 'customers', path: '/customers' },
-  { name: 'customer-detail', path: '/customers', open: '/customers/' },
+  { name: 'customer-detail', path: '/customers/4' },
   { name: 'quotes', path: '/quotes' },
   { name: 'quote-editor', path: '/quotes', open: '/quotes/' },
   { name: 'invoices', path: '/invoices' },
@@ -67,6 +71,7 @@ const SHOTS = [
   { name: 'conversations', path: '/conversations', click: '.conv-list__row', wait: 1200 },
   { name: 'letters', path: '/letters' },
   { name: 'letter-editor', letter: true },
+  { name: 'reminder-letter', reminder: true },
   { name: 'activity', path: '/activity' },
   { name: 'history', path: '/audit' },
   { name: 'assistant', path: '/assistant', assistant: true },
@@ -114,16 +119,13 @@ const ASSISTANT = {
 
 // The letter shown in the editor, written in the language being captured.
 const LETTER = {
-  en: { subject: 'Your maintenance contract for 2027', body: 'Dear Ms Keller\n\nThank you for another year of working together. Your maintenance contract ends on 31 December. We would be glad to continue it on the same terms.\n\nPlease find the new contract enclosed. If we receive the signed copy by 15 January, the service continues without a gap.', closing: 'Kind regards' },
-  de: { subject: 'Ihr Wartungsvertrag für 2027', body: 'Sehr geehrte Frau Keller\n\nVielen Dank für ein weiteres Jahr der Zusammenarbeit. Ihr Wartungsvertrag läuft am 31. Dezember aus. Gerne führen wir ihn zu den gleichen Bedingungen weiter.\n\nIn der Beilage finden Sie den neuen Vertrag. Erhalten wir das unterschriebene Exemplar bis zum 15. Januar, läuft der Service ohne Unterbruch weiter.', closing: 'Freundliche Grüsse' },
-  fr: { subject: 'Votre contrat de maintenance pour 2027', body: "Madame Keller,\n\nMerci pour cette nouvelle année de collaboration. Votre contrat de maintenance prend fin le 31 décembre. Nous le poursuivrions volontiers aux mêmes conditions.\n\nVous trouverez le nouveau contrat en annexe. Si nous recevons l'exemplaire signé d'ici le 15 janvier, le service continue sans interruption.", closing: 'Meilleures salutations' },
-  it: { subject: 'Il suo contratto di manutenzione per il 2027', body: 'Gentile signora Keller,\n\nGrazie per un altro anno di collaborazione. Il suo contratto di manutenzione scade il 31 dicembre. Saremmo lieti di proseguirlo alle stesse condizioni.\n\nIn allegato trova il nuovo contratto. Se riceviamo la copia firmata entro il 15 gennaio, il servizio continua senza interruzioni.', closing: 'Cordiali saluti' },
+  en: { subject: 'Your maintenance contract for 2027', body: 'Dear Ms Bucher\n\nThank you for another year of working together. Your maintenance contract ends on 31 December. We would be glad to continue it on the same terms.\n\nPlease find the new contract enclosed. If we receive the signed copy by 15 January, the service continues without a gap.', closing: 'Kind regards' },
+  de: { subject: 'Ihr Wartungsvertrag für 2027', body: 'Sehr geehrte Frau Bucher\n\nVielen Dank für ein weiteres Jahr der Zusammenarbeit. Ihr Wartungsvertrag läuft am 31. Dezember aus. Gerne führen wir ihn zu den gleichen Bedingungen weiter.\n\nIn der Beilage finden Sie den neuen Vertrag. Erhalten wir das unterschriebene Exemplar bis zum 15. Januar, läuft der Service ohne Unterbruch weiter.', closing: 'Freundliche Grüsse' },
+  fr: { subject: 'Votre contrat de maintenance pour 2027', body: "Madame Bucher,\n\nMerci pour cette nouvelle année de collaboration. Votre contrat de maintenance prend fin le 31 décembre. Nous le poursuivrions volontiers aux mêmes conditions.\n\nVous trouverez le nouveau contrat en annexe. Si nous recevons l'exemplaire signé d'ici le 15 janvier, le service continue sans interruption.", closing: 'Meilleures salutations' },
+  it: { subject: 'Il suo contratto di manutenzione per il 2027', body: 'Gentile signora Bucher,\n\nGrazie per un altro anno di collaborazione. Il suo contratto di manutenzione scade il 31 dicembre. Saremmo lieti di proseguirlo alle stesse condizioni.\n\nIn allegato trova il nuovo contratto. Se riceviamo la copia firmata entro il 15 gennaio, il servizio continua senza interruzioni.', closing: 'Cordiali saluti' },
 };
 
-function db(js, arg) {
-  if (!DB_FILE) throw new Error('DB_FILE is not set');
-  return execFileSync(process.execPath, ['-e', js, '--', DB_FILE, Buffer.from(JSON.stringify(arg ?? null)).toString('base64')], { cwd: REPO, encoding: 'utf8' }).trim();
-}
+const db = new Database(DB_FILE);
 function seedAssistant(lang) {
   const c = ASSISTANT[lang] ?? ASSISTANT.en;
   const turns = [
@@ -133,11 +135,10 @@ function seedAssistant(lang) {
       { kind: 'invoice', mode: 'create', summary: c.invoice, action: { type: 'propose_invoice' } },
     ] },
   ];
-  return db(`const d=require('better-sqlite3')(process.argv[1]);const p=JSON.parse(Buffer.from(process.argv[2],'base64').toString());
-    const r=d.prepare("INSERT INTO assistant_conversations (title,turns,created_at,updated_at) VALUES (?,?,'2099-01-01 00:00:00','2099-01-01 00:00:00')").run(p.title,JSON.stringify(p.turns));process.stdout.write(String(r.lastInsertRowid))`, { title: c.title, turns });
+  return db.prepare("INSERT INTO assistant_conversations (title, turns, created_at, updated_at, user_id) VALUES (?, ?, '2099-01-01 00:00:00', '2099-01-01 00:00:00', 1)").run(c.title, JSON.stringify(turns)).lastInsertRowid;
 }
 function unseedAssistant(id) {
-  db(`const d=require('better-sqlite3')(process.argv[1]);d.prepare('DELETE FROM assistant_conversations WHERE id=?').run(Number(JSON.parse(Buffer.from(process.argv[2],'base64').toString())))`, id);
+  db.prepare('DELETE FROM assistant_conversations WHERE id = ?').run(id);
 }
 
 async function settle(page) {
@@ -176,6 +177,24 @@ await page.locator('.app-shell').waitFor();
     { name: 'Treuhand Meier AG', email: 'buchhaltung@treuhand-meier.example', role: 'accountant' },
   ]) await api(page, 'POST', '/api/team/users', u);
 }
+async function upload(url, name, mimeType, buffer) {
+  const res = await page.request.post(BASE + url, { headers: { origin: BASE }, multipart: { file: { name, mimeType, buffer } } });
+  if (!res.ok()) throw new Error(`${url}: HTTP ${res.status()} ${await res.text()}`);
+}
+const ids = seedOnce(db);
+if (ids) {
+  const { iban } = db.prepare('SELECT iban FROM sender WHERE id = 1').get();
+  const refs = { mueller: buildReference(ids.mueller, iban), techHub: buildReference(ids.techHub, iban) };
+  await upload('/api/bank/import', 'camt053-december.xml', 'application/xml', Buffer.from(statement(refs, iban)));
+
+  const draw = await ctx.newPage();
+  await draw.setContent(`<body style="margin:0;background:transparent">${SIGNATURE_SVG}`);
+  await upload('/api/sender/signature', 'signature.png', 'image/png', await draw.locator('svg').screenshot({ omitBackground: true }));
+  await draw.close();
+  await api(page, 'POST', '/api/mcp/tokens', { name: 'Claude on my laptop', scope: 'read' });
+  await api(page, 'POST', '/api/mcp/tokens', { name: 'Editor', scope: 'write' });
+}
+const overdue = db.prepare("SELECT id FROM invoices WHERE number = '2026-006'").get().id;
 const customers = (await api(page, 'GET', '/api/customers')).body;
 const customer = customers.find((c) => c.type === 'company') ?? customers[0];
 
@@ -184,11 +203,14 @@ for (const lang of LANGS) {
   const set = await api(page, 'PUT', '/api/locale', { locale: lang });
   if (set.status >= 400) console.error(`  ! couldn't switch to ${lang}: HTTP ${set.status}`);
 
+  seedLanguage(db, lang);
+
   // One letter per language: the draft that the editor shot shows.
   const l = LETTER[lang] ?? LETTER.en;
   const made = (await api(page, 'POST', '/api/letters', { customerId: customer.id })).body;
   const cur = (await api(page, 'GET', `/api/letters/${made.id}`)).body;
-  await api(page, 'PUT', `/api/letters/${made.id}`, { recipient: cur.recipient, language: lang, format: 'c5', windowSide: 'right', date: cur.letter_date, subject: l.subject, body: l.body, closing: l.closing });
+  await api(page, 'PUT', `/api/letters/${made.id}`, { recipient: cur.recipient, language: lang, format: 'c5', windowSide: 'right', date: cur.letter_date, subject: l.subject, body: l.body, closing: l.closing, signature: true });
+  const reminder = (await api(page, 'POST', `/api/invoices/${overdue}/remind/letter`)).body;
 
   const ids = {};
   for (const s of SHOTS) {
@@ -196,7 +218,8 @@ for (const lang of LANGS) {
     let seeded = null;
     try {
       if (s.assistant) seeded = seedAssistant(lang);
-      const url = s.letter ? `${BASE}/letters/${made.id}` : s.fromId ? `${BASE}/invoices/${ids[s.fromId] || '1'}${s.suffix || ''}` : `${BASE}${s.path}`;
+      if (s.name === 'history') seedHistory(db);
+      const url = s.letter ? `${BASE}/letters/${made.id}` : s.reminder ? `${BASE}/letters/${reminder.id}` : s.fromId ? `${BASE}/invoices/${ids[s.fromId] || '1'}${s.suffix || ''}` : `${BASE}${s.path}`;
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
       await settle(page);
       if (s.open) {
@@ -209,9 +232,15 @@ for (const lang of LANGS) {
         await page.locator('.inner-nav .nav-item').nth(s.tab).click();
         await settle(page);
       }
-      if (s.letter) await page.waitForTimeout(4000); // the PDF preview renders
+      if (s.letter || s.reminder) await page.waitForTimeout(4000); // the PDF preview renders
       if (s.click) { await page.locator(s.click).first().click(); await page.waitForTimeout(s.wait ?? 600); }
       if (s.type) { await page.keyboard.type(s.type); await page.waitForTimeout(900); }
+      // The address of an instance people can picture, not the one of this script.
+      if (s.name === 'mcp') await page.locator('main').evaluate((main, own) => {
+        const nodes = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+        while (nodes.nextNode()) nodes.currentNode.data = nodes.currentNode.data.replaceAll(own, 'https://chohle.example.ch');
+        for (const f of main.querySelectorAll('input')) f.value = f.value.replaceAll(own, 'https://chohle.example.ch');
+      }, BASE);
       await page.screenshot({ path: path.join(OUT, `${s.name}-${lang}.jpg`), type: 'jpeg', quality: 90 });
       console.log(`  ✓ ${s.name}`);
     } catch (e) {
@@ -222,6 +251,7 @@ for (const lang of LANGS) {
   }
 }
 
+db.close();
 await ctx.close();
 await browser.close();
 execFileSync(process.execPath, ['scripts/gen-manifest.mjs'], { stdio: 'inherit' });

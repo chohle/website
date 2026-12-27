@@ -7,10 +7,29 @@ const lang = getLangFromUrl(Astro.url);
 
 const content = {
   en: {
-    metaTitle: "chohle docs: Upgrading from 0.0.1 to 0.1.0",
-    metaDescription: "What to do when moving an existing chohle installation from 0.0.1 to 0.1.0: back up, check .env, take the new deployment files, start the new version.",
-    h1: "Upgrading from 0.0.1 to 0.1.0",
-    intro: "What to do when moving an existing installation from 0.0.1 to 0.1.0. This page only covers what needs your attention.",
+    metaTitle: "chohle docs: Upgrading",
+    metaDescription: "What to do when moving an existing chohle installation to a newer version: back up, check .env, start the new version, and what behaves differently.",
+    h1: "Upgrading",
+    intro: "What to do when moving an existing installation to a newer version. This page only covers what needs your attention. Coming from 0.0.1, follow that section and read the one for 0.2.0 as well; you can go straight to the newest version.",
+    v020: {
+      h2: "From 0.1.0 to 0.2.0",
+      p: "Nothing in .env or the deployment files has to change, with two exceptions:",
+      exceptions: [
+        "If you pinned a version, with CHOHLE_TAG in .env or in the image: line, set it to 0.2.0. Otherwise the same version is pulled again.",
+        "If you switched backups off with CHOHLE_BACKUP_KEEP=0, copy your data volume first, because no backup is made before the upgrade either.",
+      ],
+      then: "Then pull the new image and start it. The database is backed up, then migrated:",
+      diffH3: "Things that behave differently",
+      diffs: [
+        ["Paid invoices are the admin’s.", "In company mode a member no longer marks an invoice paid or unpaid, and does not change or delete a paid one. Letter templates are changed by admins only."],
+        ["Unassigned mail is cleared away:", "what was filed or dismissed after 90 days, what nobody handled after a year. This starts with the first start of the new version. If old mail is still waiting there, file it before you upgrade."],
+        ["Replies", "are filed into a project by themselves only when the sender already belongs to its correspondence. Others wait under Unassigned mail with the project suggested."],
+        ["MCP tokens and password links", "work only while the admin who issued them is an active admin. With one admin, existing tokens are theirs. With several, a token from before keeps working for whoever holds it: create new ones and revoke the old. A password link sent before the upgrade works until it expires, at most seven days; sending that person a new link ends the old one."],
+        ["Mailboxes", "are no longer read once the admin who connected them is not an active admin any more. For one connected before the upgrade chohle does not know who that was and goes on reading it: remove it when that person leaves."],
+        ["CHOHLE_BANK_DIR", "is new and optional: the only folder a bank connection may read statements from. Set it when the admins in the app do not run the server."],
+      ],
+    },
+    v010H2: "From 0.0.1 to 0.1.0",
     backupH2: "Back up first",
     backupP1: "The database is migrated on the first start of a new version, and an older version cannot read it afterwards. From 0.1.0 on, chohle copies the database and the uploads by itself before it migrates. See",
     backupLink: "Backups",
@@ -63,10 +82,29 @@ const content = {
     ],
   },
   de: {
-    metaTitle: "chohle Doku: Upgrade von 0.0.1 auf 0.1.0",
-    metaDescription: "Was zu tun ist, wenn du eine bestehende chohle-Installation von 0.0.1 auf 0.1.0 bringst: sichern, .env prüfen, neue Deployment-Dateien holen, neue Version starten.",
-    h1: "Upgrade von 0.0.1 auf 0.1.0",
-    intro: "Was zu tun ist, wenn du eine bestehende Installation von 0.0.1 auf 0.1.0 bringst. Diese Seite behandelt nur, worauf du achten musst.",
+    metaTitle: "chohle Doku: Upgrade",
+    metaDescription: "Was zu tun ist, wenn du eine bestehende chohle-Installation auf eine neuere Version bringst: sichern, .env prüfen, neue Version starten und was sich anders verhält.",
+    h1: "Upgrade",
+    intro: "Was zu tun ist, wenn du eine bestehende Installation auf eine neuere Version bringst. Diese Seite behandelt nur, worauf du achten musst. Kommst du von 0.0.1, folge diesem Abschnitt und lies auch den zu 0.2.0; du kannst direkt auf die neuste Version gehen.",
+    v020: {
+      h2: "Von 0.1.0 auf 0.2.0",
+      p: "In der .env und den Deployment-Dateien musst du nichts ändern, mit zwei Ausnahmen:",
+      exceptions: [
+        "Hast du eine Version festgelegt, mit CHOHLE_TAG in der .env oder in der Zeile image:, setze sie auf 0.2.0. Sonst wird wieder dieselbe Version geholt.",
+        "Hast du die Backups mit CHOHLE_BACKUP_KEEP=0 ausgeschaltet, kopiere zuerst dein Daten-Volume, denn dann gibt es auch vor dem Upgrade kein Backup.",
+      ],
+      then: "Hol dann das neue Image und starte es. Die Datenbank wird gesichert und danach migriert:",
+      diffH3: "Was sich anders verhält",
+      diffs: [
+        ["Bezahlte Rechnungen gehören den Admins.", "Im Firmenmodus markieren Mitglieder keine Rechnung mehr als bezahlt oder unbezahlt und ändern oder löschen keine bezahlte. Briefvorlagen ändern nur Admins."],
+        ["Nicht zugeordnete Mails werden aufgeräumt:", "zugeordnete oder verworfene nach 90 Tagen, nie bearbeitete nach einem Jahr. Das beginnt mit dem ersten Start der neuen Version. Warten dort noch alte Mails, ordne sie vor dem Upgrade zu."],
+        ["Antworten", "werden nur dann von selbst einem Projekt zugeordnet, wenn der Absender schon zu dessen Korrespondenz gehört. Andere warten unter Nicht zugeordnet, mit dem Projekt als Vorschlag."],
+        ["MCP-Token und Passwort-Links", "funktionieren nur, solange der Admin, der sie ausgestellt hat, ein aktiver Admin ist. Bei einem einzigen Admin gehören bestehende Token ihm. Bei mehreren funktioniert ein altes Token weiter, egal wer es hat: Erstelle neue und widerrufe die alten. Ein vor dem Upgrade gesendeter Passwort-Link gilt, bis er abläuft, höchstens sieben Tage; ein neuer Link an dieselbe Person beendet den alten."],
+        ["Postfächer", "werden nicht mehr gelesen, sobald der Admin, der sie verbunden hat, kein aktiver Admin mehr ist. Bei einem vor dem Upgrade verbundenen Postfach weiss chohle nicht, wer das war, und liest es weiter: Entferne es, wenn diese Person geht."],
+        ["CHOHLE_BANK_DIR", "ist neu und optional: der einzige Ordner, aus dem eine Bankverbindung Auszüge lesen darf. Setze es, wenn die Admins in der App nicht auch den Server betreiben."],
+      ],
+    },
+    v010H2: "Von 0.0.1 auf 0.1.0",
     backupH2: "Zuerst sichern",
     backupP1: "Die Datenbank wird beim ersten Start einer neuen Version migriert, und eine ältere Version kann sie danach nicht mehr lesen. Ab 0.1.0 kopiert chohle die Datenbank und die Uploads selbst, bevor es migriert. Siehe",
     backupLink: "Backups",
@@ -119,10 +157,29 @@ const content = {
     ],
   },
   fr: {
-    metaTitle: "Doc chohle: Mise à niveau de 0.0.1 vers 0.1.0",
-    metaDescription: "Ce qu'il faut faire pour passer une installation chohle existante de 0.0.1 à 0.1.0 : sauvegarder, vérifier .env, reprendre les fichiers de déploiement, lancer la nouvelle version.",
-    h1: "Mise à niveau de 0.0.1 vers 0.1.0",
-    intro: "Ce qu'il faut faire pour passer une installation existante de 0.0.1 à 0.1.0. Cette page ne couvre que ce qui demande votre attention.",
+    metaTitle: "chohle docs: Mise à niveau",
+    metaDescription: "Que faire pour passer une installation chohle existante à une version plus récente : sauvegarder, vérifier le .env, démarrer la nouvelle version, et ce qui se comporte autrement.",
+    h1: "Mise à niveau",
+    intro: "Que faire pour passer une installation existante à une version plus récente. Cette page ne traite que de ce qui demande votre attention. Si vous venez de 0.0.1, suivez cette section et lisez aussi celle de 0.2.0 ; vous pouvez passer directement à la dernière version.",
+    v020: {
+      h2: "De 0.1.0 à 0.2.0",
+      p: "Rien ne change dans le .env ni dans les fichiers de déploiement, à deux exceptions près :",
+      exceptions: [
+        "Si vous avez fixé une version, avec CHOHLE_TAG dans le .env ou dans la ligne image:, mettez-la à 0.2.0. Sinon, la même version est récupérée à nouveau.",
+        "Si vous avez désactivé les sauvegardes avec CHOHLE_BACKUP_KEEP=0, copiez d’abord votre volume de données, car aucune sauvegarde n’est faite avant la mise à niveau non plus.",
+      ],
+      then: "Récupérez ensuite la nouvelle image et démarrez-la. La base de données est sauvegardée, puis migrée :",
+      diffH3: "Ce qui se comporte autrement",
+      diffs: [
+        ["Les factures payées relèvent des admins.", "En mode entreprise, un membre ne marque plus une facture comme payée ou impayée, et ne modifie ni ne supprime une facture payée. Seuls les admins modifient les modèles de lettre."],
+        ["Les e-mails non attribués sont nettoyés :", "ceux qui ont été classés ou écartés après 90 jours, ceux que personne n’a traités après un an. Cela commence au premier démarrage de la nouvelle version. Si d’anciens e-mails attendent encore, classez-les avant la mise à niveau."],
+        ["Les réponses", "ne sont classées d’elles-mêmes dans un projet que si l’expéditeur fait déjà partie de sa correspondance. Les autres attendent sous Non attribués, avec le projet suggéré."],
+        ["Les jetons MCP et les liens de mot de passe", "ne fonctionnent que tant que l’admin qui les a émis est un admin actif. Avec un seul admin, les jetons existants lui appartiennent. Avec plusieurs, un ancien jeton continue de fonctionner pour qui le détient : créez-en de nouveaux et révoquez les anciens. Un lien de mot de passe envoyé avant la mise à niveau reste valable jusqu’à son expiration, sept jours au plus ; envoyer un nouveau lien à cette personne met fin à l’ancien."],
+        ["Les boîtes mail", "ne sont plus lues dès que l’admin qui les a connectées n’est plus un admin actif. Pour une boîte connectée avant la mise à niveau, chohle ne sait pas de qui il s’agissait et continue de la lire : supprimez-la quand cette personne part."],
+        ["CHOHLE_BANK_DIR", "est nouveau et facultatif : le seul dossier où une connexion bancaire peut lire des relevés. Définissez-le si les admins de l’application ne gèrent pas le serveur."],
+      ],
+    },
+    v010H2: "De 0.0.1 à 0.1.0",
     backupH2: "Sauvegardez d'abord",
     backupP1: "La base est migrée au premier démarrage d'une nouvelle version, et une version plus ancienne ne peut plus la lire ensuite. À partir de 0.1.0, chohle copie lui-même la base et les fichiers téléversés avant de migrer. Voir",
     backupLink: "Sauvegardes",
@@ -175,10 +232,29 @@ const content = {
     ],
   },
   it: {
-    metaTitle: "Documentazione chohle: Aggiornamento da 0.0.1 a 0.1.0",
-    metaDescription: "Cosa fare per portare un'installazione chohle esistente da 0.0.1 a 0.1.0: backup, controllo di .env, nuovi file di deployment, avvio della nuova versione.",
-    h1: "Aggiornamento da 0.0.1 a 0.1.0",
-    intro: "Cosa fare per portare un'installazione esistente da 0.0.1 a 0.1.0. Questa pagina tratta solo ciò che richiede la tua attenzione.",
+    metaTitle: "Documentazione chohle: Aggiornamento",
+    metaDescription: "Cosa fare per portare un’installazione chohle esistente a una versione più recente: backup, controllo del .env, avvio della nuova versione e cosa si comporta diversamente.",
+    h1: "Aggiornamento",
+    intro: "Cosa fare per portare un’installazione esistente a una versione più recente. Questa pagina tratta solo ciò che richiede la tua attenzione. Se vieni da 0.0.1, segui quella sezione e leggi anche quella sulla 0.2.0; puoi passare direttamente alla versione più recente.",
+    v020: {
+      h2: "Da 0.1.0 a 0.2.0",
+      p: "Nel .env e nei file di deployment non cambia nulla, con due eccezioni:",
+      exceptions: [
+        "Se hai fissato una versione, con CHOHLE_TAG nel .env o nella riga image:, impostala su 0.2.0. Altrimenti viene scaricata di nuovo la stessa versione.",
+        "Se hai disattivato i backup con CHOHLE_BACKUP_KEEP=0, copia prima il volume dei dati, perché non viene fatto alcun backup nemmeno prima dell’aggiornamento.",
+      ],
+      then: "Poi scarica la nuova immagine e avviala. Il database viene salvato in un backup e poi migrato:",
+      diffH3: "Cosa si comporta diversamente",
+      diffs: [
+        ["Le fatture pagate spettano agli admin.", "In modalità azienda un membro non segna più una fattura come pagata o non pagata, e non modifica né elimina una fattura pagata. Solo gli admin modificano i modelli di lettera."],
+        ["Le e-mail non assegnate vengono ripulite:", "quelle assegnate o scartate dopo 90 giorni, quelle mai gestite dopo un anno. Si comincia dal primo avvio della nuova versione. Se ci sono ancora vecchie e-mail in attesa, assegnale prima di aggiornare."],
+        ["Le risposte", "vengono archiviate da sole in un progetto solo se il mittente fa già parte della sua corrispondenza. Le altre attendono sotto Non assegnate, con il progetto suggerito."],
+        ["I token MCP e i link per la password", "funzionano solo finché l’admin che li ha emessi è un admin attivo. Con un solo admin, i token esistenti sono suoi. Con più admin, un vecchio token continua a funzionare per chi lo possiede: creane di nuovi e revoca i vecchi. Un link per la password inviato prima dell’aggiornamento vale fino alla scadenza, al massimo sette giorni; inviare un nuovo link a quella persona annulla il vecchio."],
+        ["Le caselle di posta", "non vengono più lette quando l’admin che le ha collegate non è più un admin attivo. Per una casella collegata prima dell’aggiornamento chohle non sa chi fosse e continua a leggerla: rimuovila quando quella persona se ne va."],
+        ["CHOHLE_BANK_DIR", "è nuovo e facoltativo: l’unica cartella da cui un collegamento bancario può leggere gli estratti. Impostalo se gli admin dell’app non gestiscono anche il server."],
+      ],
+    },
+    v010H2: "Da 0.0.1 a 0.1.0",
     backupH2: "Prima fai un backup",
     backupP1: "Il database viene migrato al primo avvio di una nuova versione, e dopo una versione più vecchia non può più leggerlo. Da 0.1.0 in poi chohle copia da solo il database e i file caricati prima di migrare. Vedi",
     backupLink: "Backup",
@@ -253,7 +329,23 @@ const diffs = c.diffTitles.map((title, i) => ({ title, text: c.diffs[i] }));
   <p>{c.backupP1} <a href={localize("/docs/backups", lang)}>{c.backupLink}</a>.</p>
   <p>{c.backupP2}</p>
 
-  <h2 id="env">{c.envH2}</h2>
+  <h2 id="from-0-1-0">{c.v020.h2}</h2>
+  <p>{c.v020.p}</p>
+  <ul>
+    {c.v020.exceptions.map((item) => <li>{item}</li>)}
+  </ul>
+  <p>{c.v020.then}</p>
+  <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d`} />
+  <h3>{c.v020.diffH3}</h3>
+  <ul>
+    {c.v020.diffs.map(([title, text]) => (
+      <li><strong>{title}</strong> {text}</li>
+    ))}
+  </ul>
+
+  <h2 id="from-0-0-1">{c.v010H2}</h2>
+  <h3 id="env">{c.envH2}</h3>
   <div class="not-prose mt-6 overflow-x-auto rounded-2xl ring-1 ring-mauve-950/10 dark:ring-white/10">
     <table class="w-full border-collapse text-left text-sm/6">
       <thead>
@@ -275,17 +367,17 @@ const diffs = c.diffTitles.map((title, i) => ({ title, text: c.diffs[i] }));
   <p>{c.envSecretP}</p>
   <p>{c.envSampleP}</p>
 
-  <h2 id="files">{c.filesH2}</h2>
+  <h3 id="files">{c.filesH2}</h3>
   <p>{c.filesP}</p>
   <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml restart caddy`} />
 
-  <h2 id="start">{c.startH2}</h2>
+  <h3 id="start">{c.startH2}</h3>
   <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 docker compose -f docker-compose.prod.yml logs -f app`} />
   <p>{c.startP}</p>
 
-  <h2 id="refuses-to-start">{c.failH2}</h2>
+  <h3 id="refuses-to-start">{c.failH2}</h3>
   <p>{c.failP}</p>
   <ul>
     <li><strong>{c.fail1Title}</strong> {c.fail1}</li>
@@ -293,7 +385,7 @@ docker compose -f docker-compose.prod.yml logs -f app`} />
   </ul>
   <CodeBlock prompt={false} label="bash" code={`docker compose -f docker-compose.prod.yml run --rm app chohle admin:create <username> --reset`} />
 
-  <h2 id="differences">{c.diffH2}</h2>
+  <h3 id="differences">{c.diffH2}</h3>
   <ul>
     {diffs.map((d) => (
       <li><strong>{d.title}</strong> {d.text}</li>

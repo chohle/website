@@ -19,7 +19,7 @@ const content = {
     p2: "Outlook / Microsoft 365, OAuth for a Microsoft 365 or personal Outlook account.",
     p3: "IMAP, host, username and password for Proton Bridge, Fastmail, iCloud or any IMAP server.",
     syncText:
-      "Once connected, chohle syncs incoming mail and, when you send from a project, replies land back in that project's conversation automatically. You can sync on demand or disconnect a mailbox at any time.",
+      "Once connected, chohle syncs incoming mail and, when you send from a project, replies land back in that project's conversation automatically. You can sync on demand or disconnect a mailbox at any time. A mailbox belongs to the admin who connected it: once that person is no longer an active admin it is not read any more, until another admin keeps it with Sync now.",
     linkedHeading: "Linked to projects",
     linked: "Messages are matched to the right client and project, so the conversation always sits next to the work it's about, no separate inbox to dig through.",
     templatesHeading: "Sending & templates",
@@ -41,7 +41,7 @@ const content = {
     p2: "Outlook / Microsoft 365, OAuth für ein Microsoft-365- oder privates Outlook-Konto.",
     p3: "IMAP, Host, Benutzername und Passwort für Proton Bridge, Fastmail, iCloud oder einen beliebigen IMAP-Server.",
     syncText:
-      "Nach dem Verbinden synchronisiert chohle eingehende Mails, und wenn Sie aus einem Projekt senden, kommen Antworten automatisch in dessen Konversation zurück. Sie können bei Bedarf synchronisieren oder ein Postfach jederzeit trennen.",
+      "Nach dem Verbinden synchronisiert chohle eingehende Mails, und wenn Sie aus einem Projekt senden, kommen Antworten automatisch in dessen Konversation zurück. Sie können bei Bedarf synchronisieren oder ein Postfach jederzeit trennen. Ein Postfach gehört dem Admin, der es verbunden hat: Ist diese Person kein aktiver Admin mehr, wird es nicht mehr gelesen, bis ein anderer Admin es mit „Jetzt synchronisieren“ übernimmt.",
     linkedHeading: "Mit Projekten verknüpft",
     linked: "Nachrichten werden dem richtigen Kunden und Projekt zugeordnet, sodass das Gespräch immer neben der zugehörigen Arbeit steht, kein separater Posteingang zum Durchwühlen.",
     templatesHeading: "Versand & Vorlagen",
@@ -63,7 +63,7 @@ const content = {
     p2: "Outlook / Microsoft 365, OAuth pour un compte Microsoft 365 ou Outlook personnel.",
     p3: "IMAP, hôte, identifiant et mot de passe pour Proton Bridge, Fastmail, iCloud ou n'importe quel serveur IMAP.",
     syncText:
-      "Une fois connectée, chohle synchronise le courrier entrant et, quand vous envoyez depuis un projet, les réponses reviennent automatiquement dans la conversation de ce projet. Vous pouvez synchroniser à la demande ou déconnecter une boîte à tout moment.",
+      "Une fois connectée, chohle synchronise le courrier entrant et, quand vous envoyez depuis un projet, les réponses reviennent automatiquement dans la conversation de ce projet. Vous pouvez synchroniser à la demande ou déconnecter une boîte à tout moment. Une boîte appartient à l’admin qui l’a connectée : dès que cette personne n’est plus un admin actif, elle n’est plus lue, jusqu’à ce qu’un autre admin la reprenne avec « Synchroniser ».",
     linkedHeading: "Lié aux projets",
     linked: "Les messages sont associés au bon client et au bon projet, de sorte que la conversation reste toujours à côté du travail concerné, pas de boîte de réception séparée à fouiller.",
     templatesHeading: "Envoi & modèles",
@@ -85,7 +85,7 @@ const content = {
     p2: "Outlook / Microsoft 365, OAuth per un account Microsoft 365 o Outlook personale.",
     p3: "IMAP, host, nome utente e password per Proton Bridge, Fastmail, iCloud o qualsiasi server IMAP.",
     syncText:
-      "Una volta collegata, chohle sincronizza la posta in entrata e, quando invii da un progetto, le risposte tornano automaticamente nella conversazione di quel progetto. Puoi sincronizzare su richiesta o scollegare una casella in qualsiasi momento.",
+      "Una volta collegata, chohle sincronizza la posta in entrata e, quando invii da un progetto, le risposte tornano automaticamente nella conversazione di quel progetto. Puoi sincronizzare su richiesta o scollegare una casella in qualsiasi momento. Una casella appartiene all’admin che l’ha collegata: quando quella persona non è più un admin attivo, non viene più letta, finché un altro admin non la riprende con «Sincronizza ora».",
     linkedHeading: "Collegate ai progetti",
     linked: "I messaggi vengono abbinati al cliente e al progetto giusti, così la conversazione resta sempre accanto al lavoro di cui tratta, niente casella separata da setacciare.",
     templatesHeading: "Invio & modelli",
@@ -106,8 +106,8 @@ const c = content[lang] ?? content.en;
   <img
     src={shot("conversations", lang)}
     alt="chohle client email conversations"
-    width="2880"
-    height="1800"
+    width="3024"
+    height="1890"
     loading="lazy"
     class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10"
   />
@@ -123,8 +123,8 @@ const c = content[lang] ?? content.en;
   <img
     src={shot("email-setup", lang)}
     alt="Connect a Gmail, Outlook or IMAP mailbox in chohle"
-    width="2880"
-    height="1800"
+    width="3024"
+    height="1890"
     loading="lazy"
     class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10"
   />

@@ -701,7 +701,7 @@ a.tag:hover { background-color: var(--color-mauve-950); color: #fff; }
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-mauve-950) 10%, transparent);
   overflow: hidden;
 }
-.tour__screens { position: relative; aspect-ratio: 2880 / 1800; overflow: hidden; }
+.tour__screens { position: relative; aspect-ratio: 3024 / 1890; overflow: hidden; }
 /* A new screen slides in from the right while the old one fades. */
 .tour__screen {
   position: absolute;

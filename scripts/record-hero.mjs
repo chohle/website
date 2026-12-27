@@ -7,7 +7,7 @@
 // not filmed until it is there.
 //
 //   BASE_URL=http://127.0.0.1:61771 LANG_CODE=en OUT_DIR=/tmp/hero-en node scripts/record-hero.mjs
-//   ffmpeg -framerate 30 -i /tmp/hero-en/f%05d.jpg -vf "scale=1920:-2:flags=lanczos" \
+//   ffmpeg -framerate 30 -i /tmp/hero-en/f%05d.jpg -vf "scale=2560:-2:flags=lanczos" \
 //     -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart -an public/video/hero-en.mp4
 //
 // Environment:
@@ -37,7 +37,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'en-US' });
+const context = await browser.newContext({ viewport: { width: 1512, height: 945 }, deviceScaleFactor: 2, locale: 'en-US' });
 
 // The pointer: the browser's own one is not part of a screenshot.
 await context.addInitScript(() => {

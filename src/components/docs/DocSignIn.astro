@@ -16,7 +16,7 @@ const content = {
     tfaP: "With two-factor sign-in, the password alone is not enough: signing in also needs a six-digit code from an authenticator app on your phone. It works for a single owner and for every user in company mode. It is off by default and each account switches it on for itself.",
     tfaSetupH3: "Setting it up",
     tfaSetup: [
-      "Open <strong>Profile > Two-factor sign-in</strong> and choose <strong>Set up</strong>.",
+      "Open <strong>Profile > Two-factor sign-in</strong>, enter your password and choose <strong>Set up</strong>.",
       "Scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Aegis and others), or type the key in by hand.",
       "Enter the code the app shows. Only then is it switched on.",
       "Save the eight recovery codes. They are shown once.",
@@ -96,7 +96,7 @@ const content = {
     tfaP: "Mit der Zwei-Faktor-Anmeldung reicht das Passwort allein nicht: Für die Anmeldung braucht es zusätzlich einen sechsstelligen Code aus einer Authenticator-App auf deinem Handy. Sie funktioniert für eine einzelne Person und für jeden Benutzer im Firmenmodus. Standardmässig ist sie aus, und jedes Konto schaltet sie für sich selbst ein.",
     tfaSetupH3: "Einrichten",
     tfaSetup: [
-      "Öffne <strong>Profil > Zwei-Faktor-Anmeldung</strong> und wähle <strong>Einrichten</strong>.",
+      "Öffne <strong>Profil > Zwei-Faktor-Anmeldung</strong>, gib dein Passwort ein und wähle <strong>Einrichten</strong>.",
       "Scanne den QR-Code mit einer Authenticator-App (Google Authenticator, Microsoft Authenticator, 1Password, Aegis und andere) oder tippe den Schlüssel von Hand ein.",
       "Gib den Code ein, den die App anzeigt. Erst dann ist sie eingeschaltet.",
       "Speichere die acht Wiederherstellungscodes. Sie werden einmal angezeigt.",
@@ -176,7 +176,7 @@ const content = {
     tfaP: "Avec la double authentification, le mot de passe seul ne suffit pas : la connexion demande aussi un code à six chiffres d'une application d'authentification sur votre téléphone. Elle fonctionne pour une personne seule et pour chaque utilisateur en mode entreprise. Elle est désactivée par défaut et chaque compte l'active pour lui-même.",
     tfaSetupH3: "La configurer",
     tfaSetup: [
-      "Ouvrez <strong>Profil > Double authentification</strong> et choisissez <strong>Configurer</strong>.",
+      "Ouvrez <strong>Profil > Double authentification</strong>, saisissez votre mot de passe et choisissez <strong>Configurer</strong>.",
       "Scannez le code QR avec une application d'authentification (Google Authenticator, Microsoft Authenticator, 1Password, Aegis et autres), ou saisissez la clé à la main.",
       "Saisissez le code affiché par l'application. C'est seulement alors qu'elle est activée.",
       "Enregistrez les huit codes de récupération. Ils sont affichés une seule fois.",
@@ -256,7 +256,7 @@ const content = {
     tfaP: "Con l'accesso a due fattori la password da sola non basta: per accedere serve anche un codice a sei cifre di un'app di autenticazione sul telefono. Funziona per una persona sola e per ogni utente in modalità azienda. È disattivato per impostazione predefinita e ogni account lo attiva per sé.",
     tfaSetupH3: "Configurarlo",
     tfaSetup: [
-      "Apri <strong>Profilo > Accesso a due fattori</strong> e scegli <strong>Configura</strong>.",
+      "Apri <strong>Profilo > Accesso a due fattori</strong>, inserisci la password e scegli <strong>Configura</strong>.",
       "Scansiona il codice QR con un'app di autenticazione (Google Authenticator, Microsoft Authenticator, 1Password, Aegis e altre), oppure inserisci la chiave a mano.",
       "Inserisci il codice mostrato dall'app. Solo allora viene attivato.",
       "Salva gli otto codici di recupero. Vengono mostrati una sola volta.",
@@ -335,7 +335,7 @@ const c = content[lang] ?? content.en;
   <h1>{c.h1}</h1>
   <p>{c.intro}</p>
 
-  <img src={shot("profile", lang)} alt={c.h1} width="2880" height="1800" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
+  <img src={shot("profile", lang)} alt={c.h1} width="3024" height="1890" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
 
   <h2 id="two-factor">{c.tfaH2}</h2>
   <p>{c.tfaP}</p>
