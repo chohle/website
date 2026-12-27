@@ -38,6 +38,7 @@ const content = {
       "Password for NUXT_SMTP_USER.",
       "Override only. TLS is normally derived from the port.",
       "Set to 1 to allow connecting an IMAP server on a private or LAN address. Off by default as a safety guard.",
+      "The only folder a bank connection of the kind \"folder\" may read statements from, or one below it. Set it when the people who are admins in the app do not run the server. Unset, any folder is accepted.",
       "Set to true for demo mode: every visitor gets a private sandbox with demo data and no login.",
       "Work in progress, not yet tried against ePost itself. With an ePost API key, a finished letter can be handed to ePost (Swiss Post), which prints and posts it and bills it to your ePost account.",
       "Address of the ePost API. To try it without printing anything, use ePost's test system: https://api-test.klara-epost.tech.",
@@ -48,7 +49,7 @@ const content = {
       "Nightly backups kept. 0 switches all backups off.",
       "Folder for the backups. Must be writable by the app. The default sits next to the database and shares its disk.",
       "Production: the domain Caddy gets an HTTPS certificate for and proxies to the app. It must already resolve to the server, with ports 80 and 443 open.",
-      "Image tag that docker-compose.prod.yml deploys. Pin a release, for example 0.1.0.",
+      "Image tag that docker-compose.prod.yml deploys. Pin a release, for example 0.2.0.",
       "Set to true to run the container as root, as before 0.1.0. By default the server runs as an unprivileged user (uid 1000).",
       "Path to the SQLite database file. The Docker setups set it for you.",
     ],
@@ -86,6 +87,7 @@ const content = {
       "Passwort zu NUXT_SMTP_USER.",
       "Nur zum Überschreiben. TLS wird normalerweise aus dem Port abgeleitet.",
       "Auf 1 setzen, um einen IMAP-Server unter einer privaten oder LAN-Adresse zu verbinden. Standardmässig aus, als Schutzmassnahme.",
+      "Der einzige Ordner, aus dem eine Bankverbindung vom Typ „Ordner“ Auszüge lesen darf, samt Unterordnern. Setze es, wenn die Admins in der App nicht auch den Server betreiben. Ohne diese Angabe ist jeder Ordner erlaubt.",
       "Auf true setzen für den Demo-Modus: Jeder Besucher erhält eine private Sandbox mit Demo-Daten, ohne Login.",
       "In Arbeit, noch nicht gegen ePost selbst getestet. Mit einem ePost-API-Schlüssel kann ein fertiger Brief an ePost (Schweizerische Post) übergeben werden. ePost druckt und verschickt ihn und verrechnet ihn deinem ePost-Konto.",
       "Adresse der ePost-API. Zum Ausprobieren ohne Druck das Testsystem von ePost verwenden: https://api-test.klara-epost.tech.",
@@ -96,7 +98,7 @@ const content = {
       "Anzahl aufbewahrter nächtlicher Backups. 0 schaltet alle Backups aus.",
       "Ordner für die Backups. Die App muss darin schreiben können. Der Standard liegt neben der Datenbank auf derselben Festplatte.",
       "Produktion: die Domain, für die Caddy ein HTTPS-Zertifikat holt und die es an die App weiterleitet. Sie muss bereits auf den Server zeigen, Ports 80 und 443 müssen offen sein.",
-      "Image-Tag, den docker-compose.prod.yml startet. Lege eine Version fest, zum Beispiel 0.1.0.",
+      "Image-Tag, den docker-compose.prod.yml startet. Lege eine Version fest, zum Beispiel 0.2.0.",
       "Auf true setzen, damit der Container wie vor 0.1.0 als root läuft. Standardmässig läuft der Server als unprivilegierter Benutzer (uid 1000).",
       "Pfad zur SQLite-Datenbankdatei. Die Docker-Setups setzen ihn für dich.",
     ],
@@ -134,6 +136,7 @@ const content = {
       "Mot de passe de NUXT_SMTP_USER.",
       "Pour forcer la valeur uniquement. TLS est normalement déduit du port.",
       "Mettez à 1 pour connecter un serveur IMAP sur une adresse privée ou LAN. Désactivé par défaut, par sécurité.",
+      "Le seul dossier, sous-dossiers compris, où une connexion bancaire de type « dossier » peut lire des relevés. Définissez-le si les admins de l’application ne gèrent pas le serveur. Sans cette valeur, tout dossier est accepté.",
       "Mettez true pour le mode démo : chaque visiteur reçoit un bac à sable privé avec des données de démo, sans connexion.",
       "En cours de développement, pas encore essayé avec ePost lui-même. Avec une clé API ePost, une lettre terminée peut être remise à ePost (La Poste Suisse), qui l'imprime, l'envoie et la facture à votre compte ePost.",
       "Adresse de l'API ePost. Pour essayer sans rien imprimer, utilisez le système de test d'ePost : https://api-test.klara-epost.tech.",
@@ -144,7 +147,7 @@ const content = {
       "Nombre de sauvegardes nocturnes conservées. 0 désactive toutes les sauvegardes.",
       "Dossier des sauvegardes. L'application doit pouvoir y écrire. Le dossier par défaut se trouve à côté de la base, sur le même disque.",
       "Production : le domaine pour lequel Caddy obtient un certificat HTTPS et qu'il relaie vers l'application. Il doit déjà pointer vers le serveur, avec les ports 80 et 443 ouverts.",
-      "Tag de l'image que docker-compose.prod.yml déploie. Fixez une version, par exemple 0.1.0.",
+      "Tag de l'image que docker-compose.prod.yml déploie. Fixez une version, par exemple 0.2.0.",
       "Mettez true pour faire tourner le conteneur en root, comme avant 0.1.0. Par défaut, le serveur tourne avec un utilisateur sans privilèges (uid 1000).",
       "Chemin du fichier de base de données SQLite. Les configurations Docker le définissent pour vous.",
     ],
@@ -182,6 +185,7 @@ const content = {
       "Password di NUXT_SMTP_USER.",
       "Solo per forzare il valore. TLS viene normalmente ricavato dalla porta.",
       "Imposta a 1 per collegare un server IMAP su un indirizzo privato o LAN. Disattivato per impostazione predefinita, per sicurezza.",
+      "L’unica cartella, sottocartelle comprese, da cui un collegamento bancario di tipo «cartella» può leggere gli estratti. Impostala se gli admin dell’app non gestiscono anche il server. Senza questo valore è ammessa qualsiasi cartella.",
       "Imposta true per la modalità demo: ogni visitatore riceve una sandbox privata con dati demo, senza login.",
       "In lavorazione, non ancora provato con ePost stesso. Con una chiave API ePost, una lettera finita può essere consegnata a ePost (La Posta Svizzera), che la stampa, la spedisce e la addebita al tuo account ePost.",
       "Indirizzo dell'API ePost. Per provare senza stampare nulla, usa il sistema di test di ePost: https://api-test.klara-epost.tech.",
@@ -192,7 +196,7 @@ const content = {
       "Numero di backup notturni conservati. 0 disattiva tutti i backup.",
       "Cartella dei backup. L'app deve poterci scrivere. Quella predefinita si trova accanto al database, sullo stesso disco.",
       "Produzione: il dominio per cui Caddy ottiene un certificato HTTPS e che inoltra all'app. Deve già puntare al server, con le porte 80 e 443 aperte.",
-      "Tag dell'immagine che docker-compose.prod.yml avvia. Fissa una versione, per esempio 0.1.0.",
+      "Tag dell'immagine che docker-compose.prod.yml avvia. Fissa una versione, per esempio 0.2.0.",
       "Imposta true per eseguire il container come root, come prima di 0.1.0. Per impostazione predefinita il server gira con un utente senza privilegi (uid 1000).",
       "Percorso del file di database SQLite. Le configurazioni Docker lo impostano per te.",
     ],
@@ -221,6 +225,7 @@ const names = [
   "NUXT_SMTP_PASS",
   "NUXT_SMTP_SECURE",
   "IMAP_ALLOW_PRIVATE_HOSTS",
+  "CHOHLE_BANK_DIR",
   "CHOHLE_DEMO",
   "NUXT_EPOST_API_KEY",
   "NUXT_EPOST_BASE_URL",
@@ -254,6 +259,7 @@ const defaults = [
   "(unset)",
   "(unset)",
   "(from port)",
+  "(unset)",
   "(unset)",
   "(unset)",
   "(unset)",
@@ -302,7 +308,7 @@ const vars = names.map((name, i) => ({ name, default: defaults[i], desc: c.descs
   <CodeBlock prompt={false} label=".env" code={`NUXT_APP_SECRET=change-me-to-a-long-random-string
 CHOHLE_SECRET=change-me-to-a-long-random-string
 DOMAIN=app.example.com
-CHOHLE_TAG=0.1.0
+CHOHLE_TAG=0.2.0
 # CHOHLE_TEAM=true
 # CHOHLE_BACKUP_KEEP=7`} />
 

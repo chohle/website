@@ -69,7 +69,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Reminders",
         title: "Chase overdue, politely",
         description:
-          "Three reminder levels in the Swiss style: first reminder, second reminder, final notice. Each one carries a fresh invoice PDF and goes out only once the wait window is up.",
+          "Three reminder levels in the Swiss style: first reminder, second reminder, final notice. Each one carries a fresh invoice PDF and goes out by email or as a letter once the wait window is up.",
       },
       {
         shot: "customers",
@@ -174,7 +174,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Mahnungen",
         title: "Überfälliges freundlich nachfassen",
         description:
-          "Drei Mahnstufen nach Schweizer Art: 1. Mahnung, 2. Mahnung, letzte Mahnung. Jede bringt ein frisches Rechnungs-PDF mit und geht erst raus, wenn das Wartefenster abgelaufen ist.",
+          "Drei Mahnstufen nach Schweizer Art: 1. Mahnung, 2. Mahnung, letzte Mahnung. Jede bringt ein frisches Rechnungs-PDF mit und geht per E-Mail oder als Brief raus, sobald das Wartefenster abgelaufen ist.",
       },
       {
         shot: "customers",
@@ -279,7 +279,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Rappels",
         title: "Relancez les retards, poliment",
         description:
-          "Trois niveaux de relance à la suisse : 1er rappel, 2e rappel, dernier rappel. Chacun porte un nouveau PDF de facture et part seulement une fois le délai d'attente écoulé.",
+          "Trois niveaux de relance à la suisse : 1er rappel, 2e rappel, dernier rappel. Chacun porte un nouveau PDF de facture et part par e-mail ou par lettre une fois le délai d'attente écoulé.",
       },
       {
         shot: "customers",
@@ -384,7 +384,7 @@ const features: Partial<Record<Lang, FeaturesContent>> = {
         eyebrow: "Solleciti",
         title: "Sollecita gli scaduti, con garbo",
         description:
-          "Tre livelli di sollecito all'uso svizzero: 1° sollecito, 2° sollecito, ultimo sollecito. Ciascuno porta un nuovo PDF della fattura e parte solo una volta scaduta la finestra di attesa.",
+          "Tre livelli di sollecito all'uso svizzero: 1° sollecito, 2° sollecito, ultimo sollecito. Ciascuno porta un nuovo PDF della fattura e parte per e-mail o per lettera una volta scaduta la finestra di attesa.",
       },
       {
         shot: "customers",

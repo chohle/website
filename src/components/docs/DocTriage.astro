@@ -14,11 +14,12 @@ const content = {
       "A reply that threads to a project lands in that project automatically. Everything else, a cold lead or a reply whose headers were stripped, would otherwise be lost. Unassigned mail is the safety net that catches it.",
     whyHeading: "Nothing lost, nothing misfiled",
     whyText:
-      "Inbound mail that does not thread is parked in a review queue instead of being dropped or guessed into the wrong project. Nothing attaches to a project automatically except a real header-threaded reply, so the queue preserves the zero-misfile guarantee.",
+      "Inbound mail that does not thread is parked in a review queue instead of being dropped or guessed into the wrong project. Nothing attaches to a project automatically except a reply to a known message from someone who already belongs to that correspondence, so the queue preserves the zero-misfile guarantee.",
     reviewHeading: "Reviewing the queue",
     reviewBefore: "Each item shows the sender, subject and a snippet, with a suggested project where chohle recognises the sender. In one click you assign it to a ",
     reviewLink: "project",
-    reviewAfter: " (which moves the whole thread into that conversation) or dismiss it. The Unassigned mail entry under Mail in the sidebar carries a live count of what is waiting. In company mode only admins see it.",
+    reviewAfter: " (which files that one message into the conversation) or dismiss it. The Unassigned mail entry under Mail in the sidebar carries a live count of what is waiting. In company mode only admins see it.",
+    keepText: "Handled mail is deleted after 90 days, mail that nobody handled after a year.",
     relatedBefore: "Unassigned mail is the inbound counterpart to ",
     relatedLink: "Client email",
     relatedAfter: ", which threads recognised replies straight onto their project.",
@@ -31,11 +32,12 @@ const content = {
       "Eine Antwort, die zu einem Projekt threadet, landet automatisch in diesem Projekt. Alles andere, ein kalter Lead oder eine Antwort ohne Header, ginge sonst verloren. Nicht zugeordnet ist das Sicherheitsnetz, das es auffängt.",
     whyHeading: "Nichts verloren, nichts falsch abgelegt",
     whyText:
-      "Eingehende Mail, die nicht threadet, wird in einer Prüf-Warteschlange geparkt, statt verworfen oder ins falsche Projekt geraten zu werden. Nichts wird automatisch einem Projekt zugeordnet ausser einer echten header-gethreadeten Antwort, sodass die Warteschlange die Null-Fehlablage-Garantie wahrt.",
+      "Eingehende Mail, die nicht threadet, wird in einer Prüf-Warteschlange geparkt, statt verworfen oder ins falsche Projekt geraten zu werden. Nichts wird automatisch einem Projekt zugeordnet ausser einer Antwort auf eine bekannte Nachricht von jemandem, der schon zu dieser Korrespondenz gehört, sodass die Warteschlange die Null-Fehlablage-Garantie wahrt.",
     reviewHeading: "Die Warteschlange prüfen",
     reviewBefore: "Jeder Eintrag zeigt Absender, Betreff und einen Ausschnitt, mit einem Projektvorschlag, wo chohle den Absender erkennt. Mit einem Klick weist du ihn einem ",
     reviewLink: "Projekt",
-    reviewAfter: " zu (was den ganzen Thread in diese Konversation verschiebt) oder verwirfst ihn. Der Eintrag Nicht zugeordnet unter E-Mail in der Seitenleiste trägt eine Live-Zählung der wartenden Einträge. Im Firmenmodus sehen ihn nur Admins.",
+    reviewAfter: " zu (was diese eine Nachricht in die Konversation legt) oder verwirfst ihn. Der Eintrag Nicht zugeordnet unter E-Mail in der Seitenleiste trägt eine Live-Zählung der wartenden Einträge. Im Firmenmodus sehen ihn nur Admins.",
+    keepText: "Bearbeitete Mails werden nach 90 Tagen gelöscht, nie bearbeitete nach einem Jahr.",
     relatedBefore: "Nicht zugeordnet ist das Eingangs-Gegenstück zur ",
     relatedLink: "Kunden-E-Mail",
     relatedAfter: ", die erkannte Antworten direkt ihrem Projekt zuordnet.",
@@ -48,11 +50,12 @@ const content = {
       "Une réponse qui se rattache à un projet y arrive automatiquement. Tout le reste, un prospect froid ou une réponse dont les en-têtes ont été retirés, serait sinon perdu. Non attribués est le filet de sécurité qui l'attrape.",
     whyHeading: "Rien de perdu, rien de mal classé",
     whyText:
-      "Le courrier entrant qui ne se rattache pas est mis de côté dans une file de vérification plutôt que supprimé ou rangé par devinette dans le mauvais projet. Rien ne s'attache automatiquement à un projet sauf une vraie réponse rattachée par en-têtes, la file préserve donc la garantie zéro mauvais classement.",
+      "Le courrier entrant qui ne se rattache pas est mis de côté dans une file de vérification plutôt que supprimé ou rangé par devinette dans le mauvais projet. Rien ne s'attache automatiquement à un projet sauf une réponse à un message connu, envoyée par quelqu’un qui fait déjà partie de cette correspondance ; la file préserve donc la garantie zéro mauvais classement.",
     reviewHeading: "Vérifier la file",
     reviewBefore: "Chaque élément montre l'expéditeur, l'objet et un extrait, avec un projet suggéré là où chohle reconnaît l'expéditeur. En un clic vous l'affectez à un ",
     reviewLink: "projet",
-    reviewAfter: " (ce qui déplace tout le fil dans cette conversation) ou l'écartez. L'entrée Non attribués, sous E-mail dans la barre latérale, porte un compteur en direct de ce qui attend. En mode entreprise, seuls les admins la voient.",
+    reviewAfter: " (ce qui classe ce seul message dans la conversation) ou l'écartez. L'entrée Non attribués, sous E-mail dans la barre latérale, porte un compteur en direct de ce qui attend. En mode entreprise, seuls les admins la voient.",
+    keepText: "Les e-mails traités sont supprimés après 90 jours, ceux que personne n’a traités après un an.",
     relatedBefore: "Non attribués est le pendant entrant des ",
     relatedLink: "e-mails clients",
     relatedAfter: ", qui rattachent les réponses reconnues directement à leur projet.",
@@ -65,11 +68,12 @@ const content = {
       "Una risposta che si aggancia a un progetto vi arriva automaticamente. Tutto il resto, un lead freddo o una risposta a cui sono state tolte le intestazioni, andrebbe altrimenti perso. Non assegnate è la rete di sicurezza che lo cattura.",
     whyHeading: "Niente perso, niente archiviato male",
     whyText:
-      "La posta in entrata che non si aggancia viene messa da parte in una coda di verifica invece di essere scartata o indovinata nel progetto sbagliato. Nulla si aggancia automaticamente a un progetto tranne una vera risposta agganciata dalle intestazioni, così la coda preserva la garanzia di zero archiviazioni errate.",
+      "La posta in entrata che non si aggancia viene messa da parte in una coda di verifica invece di essere scartata o indovinata nel progetto sbagliato. Nulla si aggancia automaticamente a un progetto tranne una risposta a un messaggio noto da parte di chi fa già parte di quella corrispondenza, così la coda preserva la garanzia di zero archiviazioni errate.",
     reviewHeading: "Verificare la coda",
     reviewBefore: "Ogni elemento mostra mittente, oggetto e un estratto, con un progetto suggerito dove chohle riconosce il mittente. Con un clic lo assegni a un ",
     reviewLink: "progetto",
-    reviewAfter: " (spostando l'intero filo in quella conversazione) o lo scarti. La voce Non assegnate, sotto E-mail nella barra laterale, porta un conteggio in tempo reale di ciò che attende. In modalità azienda la vedono solo gli admin.",
+    reviewAfter: " (archiviando quel solo messaggio nella conversazione) o lo scarti. La voce Non assegnate, sotto E-mail nella barra laterale, porta un conteggio in tempo reale di ciò che attende. In modalità azienda la vedono solo gli admin.",
+    keepText: "Le e-mail gestite vengono eliminate dopo 90 giorni, quelle mai gestite dopo un anno.",
     relatedBefore: "Non assegnate è la controparte in entrata delle ",
     relatedLink: "e-mail dei clienti",
     relatedAfter: ", che agganciano le risposte riconosciute direttamente al loro progetto.",
@@ -82,13 +86,14 @@ const c = content[lang] ?? content.en;
   <h1>{c.h1}</h1>
   <p>{c.intro}</p>
 
-  <img src={shot("triage", lang)} alt={c.h1} width="1456" height="1080" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
+  <img src={shot("triage", lang)} alt={c.h1} width="3024" height="1890" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
 
   <h2 id="why">{c.whyHeading}</h2>
   <p>{c.whyText}</p>
 
   <h2 id="review">{c.reviewHeading}</h2>
   <p>{c.reviewBefore}<a href={localize("/docs/projects", lang)}>{c.reviewLink}</a>{c.reviewAfter}</p>
+  <p>{c.keepText}</p>
 
   <p>{c.relatedBefore}<a href={localize("/docs/email", lang)}>{c.relatedLink}</a>{c.relatedAfter}</p>
 </DocsLayout>

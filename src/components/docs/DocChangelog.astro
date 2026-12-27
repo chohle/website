@@ -17,6 +17,59 @@ const content = {
     upgradeH: "Before you upgrade from 0.0.1",
     upgradeP:
       "This release changes how the admin account is created and renames settings in .env. Back up your data folder and follow the upgrade guide step by step.",
+    v020: {
+      date: "27 December 2026",
+      p: "Payment reminders as letters, the letters feature completed, and the findings of a security audit closed. We recommend that everyone on 0.1.0 upgrades.",
+      thanks: "A big thank you to",
+      thanks2: ", who proposed the letters feature, built reminders by letter, and fixed the reminder amounts, the Activity page and the wording in all four languages.",
+      up: "Before you upgrade from 0.1.0",
+      upP: "Nothing in .env has to change, unless you pinned a version or switched backups off. Unassigned mail that nobody handled for a year is deleted from the first start on, so file old mail first.",
+      groups: [
+        {
+          title: "Letters and reminders",
+          items: [
+            "Payment reminders by letter, also for customers without an email address: the letter and the invoice with its QR-bill come as one PDF, and the reminder is logged.",
+            "Upload a picture of your signature once and print it on the letters where you want it.",
+            "A note while you write when the address looks incomplete, or when the same letter already went to this customer.",
+            "Admins can delete a finished letter, for example a test. Deleting a reminder letter takes the reminder back.",
+          ],
+        },
+        {
+          title: "Interface",
+          items: [
+            "The buttons of an invoice, quote or letter stay in reach at the bottom of the window, with a note about unsaved changes.",
+            "Activity is shown in your language, with the amount of unpaid invoices instead of CHF 0.",
+            "The same words for the same things in English, German, French and Italian.",
+          ],
+        },
+        {
+          title: "Changed",
+          items: [
+            "In company mode only admins mark invoices paid or unpaid, change or delete paid ones, and edit letter templates.",
+            "A reply is filed into a project by itself only when its sender already belongs to that correspondence. Others wait under Unassigned mail with the project suggested.",
+            "Unassigned mail is cleared away: handled mail after 90 days, mail nobody handled after a year.",
+            "Each user sees only their own conversations with the assistant.",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Payment reminders show the right amount and Swiss dates, and the text on the QR-bill is black as the standard asks.",
+            "One broken email no longer stops mail sync, and an inbox with more than 200 new mails is read completely.",
+          ],
+        },
+        {
+          title: "Security",
+          items: [
+            "A doctored link to the print page of an invoice could run script as the admin, and crafted emails or images could stall the server. Both are closed.",
+            "Two-factor codes are limited per account. Password links and MCP tokens end with the admin who issued them.",
+            "Members no longer reach procurement data through invoices, quotes or customers.",
+            "Restoring a backup ends old sign-ins.",
+            "A mailbox connected from now on is no longer read once the admin who connected it has left.",
+          ],
+        },
+      ],
+    },
     v010: [
       {
         title: "For companies",
@@ -89,6 +142,59 @@ const content = {
     upgradeH: "Bevor du von 0.0.1 aktualisierst",
     upgradeP:
       "Diese Version ändert, wie das Admin-Konto erstellt wird, und benennt Einstellungen in der .env um. Sichere deinen Datenordner und folge der Upgrade-Anleitung Schritt für Schritt.",
+    v020: {
+      date: "27. Dezember 2026",
+      p: "Mahnungen als Brief, die Briefe fertig ausgebaut und die Befunde einer Sicherheitsprüfung behoben. Wir empfehlen allen mit 0.1.0 das Upgrade.",
+      thanks: "Ein grosses Dankeschön an",
+      thanks2: " für die Idee der Briefe, die Mahnungen per Brief und die Korrekturen an den Mahnbeträgen, der Aktivität und den Texten in allen vier Sprachen.",
+      up: "Bevor du von 0.1.0 aktualisierst",
+      upP: "In der .env musst du nichts ändern, ausser du hast eine Version festgelegt oder die Backups ausgeschaltet. Nicht zugeordnete Mails, die seit einem Jahr niemand bearbeitet hat, werden ab dem ersten Start gelöscht. Ordne alte Mails also vorher zu.",
+      groups: [
+        {
+          title: "Briefe und Mahnungen",
+          items: [
+            "Mahnungen per Brief, auch für Kunden ohne E-Mail-Adresse: Der Brief und die Rechnung mit QR-Rechnung kommen als ein PDF, und die Mahnung wird protokolliert.",
+            "Lade einmal ein Bild deiner Unterschrift hoch und drucke es auf die Briefe, auf denen du es haben willst.",
+            "Ein Hinweis beim Schreiben, wenn die Adresse unvollständig aussieht oder derselbe Brief schon an diesen Kunden ging.",
+            "Admins können einen abgeschlossenen Brief löschen, zum Beispiel einen Test. Wird ein Mahnbrief gelöscht, gilt auch die Mahnung als nicht gesendet.",
+          ],
+        },
+        {
+          title: "Oberfläche",
+          items: [
+            "Die Knöpfe einer Rechnung, einer Offerte oder eines Briefs bleiben unten im Fenster erreichbar, mit einem Hinweis auf ungespeicherte Änderungen.",
+            "Die Aktivität erscheint in deiner Sprache und zeigt den Betrag offener Rechnungen statt CHF 0.",
+            "Gleiche Wörter für gleiche Dinge auf Deutsch, Französisch, Italienisch und Englisch.",
+          ],
+        },
+        {
+          title: "Geändert",
+          items: [
+            "Im Firmenmodus markieren nur Admins Rechnungen als bezahlt oder unbezahlt, ändern oder löschen bezahlte Rechnungen und bearbeiten Briefvorlagen.",
+            "Eine Antwort wird nur dann von selbst einem Projekt zugeordnet, wenn der Absender schon zu dieser Korrespondenz gehört. Andere warten unter Nicht zugeordnet, mit dem Projekt als Vorschlag.",
+            "Nicht zugeordnete Mails werden aufgeräumt: bearbeitete nach 90 Tagen, nie bearbeitete nach einem Jahr.",
+            "Alle sehen nur ihre eigenen Unterhaltungen mit dem Assistenten.",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Mahnungen zeigen den richtigen Betrag und Schweizer Datumsformate, und der Text auf der QR-Rechnung ist schwarz, wie es der Standard verlangt.",
+            "Eine kaputte E-Mail hält die Synchronisation nicht mehr auf, und ein Postfach mit mehr als 200 neuen Mails wird vollständig gelesen.",
+          ],
+        },
+        {
+          title: "Sicherheit",
+          items: [
+            "Ein manipulierter Link zur Druckseite einer Rechnung konnte Skripte als Admin ausführen, und präparierte E-Mails oder Bilder konnten den Server blockieren. Beides ist behoben.",
+            "Zwei-Faktor-Codes sind pro Konto begrenzt. Passwort-Links und MCP-Token enden mit dem Admin, der sie ausgestellt hat.",
+            "Mitglieder gelangen nicht mehr über Rechnungen, Offerten oder Kunden an Beschaffungsdaten.",
+            "Das Wiederherstellen eines Backups beendet alte Anmeldungen.",
+            "Ein ab jetzt verbundenes Postfach wird nicht mehr gelesen, sobald der Admin weg ist, der es verbunden hat.",
+          ],
+        },
+      ],
+    },
     v010: [
       {
         title: "Für Firmen",
@@ -161,6 +267,59 @@ const content = {
     upgradeH: "Avant de mettre à jour depuis la 0.0.1",
     upgradeP:
       "Cette version change la façon de créer le compte admin et renomme des réglages du fichier .env. Sauvegardez votre dossier de données et suivez le guide de mise à jour étape par étape.",
+    v020: {
+      date: "27 décembre 2026",
+      p: "Des relances de paiement par lettre, la fonction Lettres complétée et les constats d’un audit de sécurité corrigés. Nous recommandons la mise à niveau à toutes les installations en 0.1.0.",
+      thanks: "Un grand merci à",
+      thanks2: " pour l’idée des lettres, les relances par lettre et les corrections des montants de relance, de la page Activité et des textes dans les quatre langues.",
+      up: "Avant la mise à niveau depuis 0.1.0",
+      upP: "Rien ne change dans le .env, sauf si vous avez fixé une version ou désactivé les sauvegardes. Les e-mails non attribués que personne n’a traités depuis un an sont supprimés dès le premier démarrage : classez d’abord les anciens.",
+      groups: [
+        {
+          title: "Lettres et relances",
+          items: [
+            "Relances de paiement par lettre, aussi pour les clients sans adresse e-mail : la lettre et la facture avec sa QR-facture forment un seul PDF, et la relance est journalisée.",
+            "Déposez une fois une image de votre signature et imprimez-la sur les lettres de votre choix.",
+            "Une remarque pendant la rédaction si l’adresse semble incomplète ou si la même lettre a déjà été envoyée à ce client.",
+            "Les admins peuvent supprimer une lettre terminée, par exemple un essai. Supprimer une lettre de relance annule la relance.",
+          ],
+        },
+        {
+          title: "Interface",
+          items: [
+            "Les boutons d’une facture, d’un devis ou d’une lettre restent accessibles en bas de la fenêtre, avec une remarque sur les modifications non enregistrées.",
+            "L’activité s’affiche dans votre langue, avec le montant des factures impayées au lieu de CHF 0.",
+            "Les mêmes mots pour les mêmes choses en français, allemand, italien et anglais.",
+          ],
+        },
+        {
+          title: "Modifié",
+          items: [
+            "En mode entreprise, seuls les admins marquent les factures comme payées ou impayées, modifient ou suppriment les factures payées et changent les modèles de lettre.",
+            "Une réponse n’est classée d’elle-même dans un projet que si son expéditeur fait déjà partie de cette correspondance. Les autres attendent sous Non attribués, avec le projet suggéré.",
+            "Les e-mails non attribués sont nettoyés : ceux qui ont été traités après 90 jours, les autres après un an.",
+            "Chaque personne ne voit que ses propres conversations avec l’assistant.",
+          ],
+        },
+        {
+          title: "Corrigé",
+          items: [
+            "Les relances affichent le bon montant et des dates suisses, et le texte de la QR-facture est noir comme la norme le demande.",
+            "Un e-mail défectueux n’arrête plus la synchronisation, et une boîte avec plus de 200 nouveaux e-mails est lue entièrement.",
+          ],
+        },
+        {
+          title: "Sécurité",
+          items: [
+            "Un lien trafiqué vers la page d’impression d’une facture pouvait exécuter un script en tant qu’admin, et des e-mails ou images piégés pouvaient bloquer le serveur. Les deux sont corrigés.",
+            "Les codes à deux facteurs sont limités par compte. Les liens de mot de passe et les jetons MCP prennent fin avec l’admin qui les a émis.",
+            "Les membres n’accèdent plus aux données d’achat par les factures, les devis ou les clients.",
+            "Restaurer une sauvegarde met fin aux anciennes connexions.",
+            "Une boîte connectée à partir de maintenant n’est plus lue dès que l’admin qui l’a connectée est parti.",
+          ],
+        },
+      ],
+    },
     v010: [
       {
         title: "Pour les entreprises",
@@ -233,6 +392,59 @@ const content = {
     upgradeH: "Prima di aggiornare dalla 0.0.1",
     upgradeP:
       "Questa versione cambia il modo in cui si crea l'account admin e rinomina alcune impostazioni nel file .env. Fai il backup della cartella dei dati e segui la guida all'aggiornamento passo per passo.",
+    v020: {
+      date: "27 dicembre 2026",
+      p: "Solleciti di pagamento per lettera, la funzione Lettere completata e i risultati di una verifica di sicurezza risolti. Consigliamo l’aggiornamento a chi usa la 0.1.0.",
+      thanks: "Un grande grazie a",
+      thanks2: " per l’idea delle lettere, i solleciti per lettera e le correzioni agli importi dei solleciti, alla pagina Attività e ai testi in tutte e quattro le lingue.",
+      up: "Prima di aggiornare da 0.1.0",
+      upP: "Nel .env non cambia nulla, a meno che tu non abbia fissato una versione o disattivato i backup. Le e-mail non assegnate che nessuno ha gestito da un anno vengono eliminate dal primo avvio: assegna prima quelle vecchie.",
+      groups: [
+        {
+          title: "Lettere e solleciti",
+          items: [
+            "Solleciti di pagamento per lettera, anche per clienti senza indirizzo e-mail: la lettera e la fattura con la QR-fattura formano un unico PDF, e il sollecito viene registrato.",
+            "Carica una volta un’immagine della tua firma e stampala sulle lettere che vuoi.",
+            "Un avviso mentre scrivi se l’indirizzo sembra incompleto o se la stessa lettera è già andata a questo cliente.",
+            "Gli admin possono eliminare una lettera conclusa, per esempio una prova. Eliminare una lettera di sollecito annulla il sollecito.",
+          ],
+        },
+        {
+          title: "Interfaccia",
+          items: [
+            "I pulsanti di una fattura, un’offerta o una lettera restano a portata di mano in fondo alla finestra, con un avviso sulle modifiche non salvate.",
+            "L’attività appare nella tua lingua e mostra l’importo delle fatture non pagate invece di CHF 0.",
+            "Le stesse parole per le stesse cose in italiano, tedesco, francese e inglese.",
+          ],
+        },
+        {
+          title: "Modificato",
+          items: [
+            "In modalità azienda solo gli admin segnano le fatture come pagate o non pagate, modificano o eliminano quelle pagate e cambiano i modelli di lettera.",
+            "Una risposta viene archiviata da sola in un progetto solo se il mittente fa già parte di quella corrispondenza. Le altre attendono sotto Non assegnate, con il progetto suggerito.",
+            "Le e-mail non assegnate vengono ripulite: quelle gestite dopo 90 giorni, quelle mai gestite dopo un anno.",
+            "Ognuno vede solo le proprie conversazioni con l’assistente.",
+          ],
+        },
+        {
+          title: "Corretto",
+          items: [
+            "I solleciti mostrano l’importo giusto e le date svizzere, e il testo della QR-fattura è nero come richiede lo standard.",
+            "Un’e-mail difettosa non ferma più la sincronizzazione, e una casella con più di 200 nuove e-mail viene letta per intero.",
+          ],
+        },
+        {
+          title: "Sicurezza",
+          items: [
+            "Un link manipolato alla pagina di stampa di una fattura poteva eseguire script come admin, ed e-mail o immagini preparate ad arte potevano bloccare il server. Entrambi i problemi sono risolti.",
+            "I codici a due fattori sono limitati per account. I link per la password e i token MCP terminano con l’admin che li ha emessi.",
+            "I membri non raggiungono più i dati degli acquisti tramite fatture, offerte o clienti.",
+            "Ripristinare un backup termina i vecchi accessi.",
+            "Una casella collegata da ora in poi non viene più letta quando l’admin che l’ha collegata se n’è andato.",
+          ],
+        },
+      ],
+    },
     v010: [
       {
         title: "Per le aziende",
@@ -307,6 +519,25 @@ const upgrading = getDocsFlat(lang).find((l) => l.slug === "/docs/upgrading")!;
     {c.intro}
     <a href="https://github.com/chohle/chohle/releases">{c.githubLabel}</a>
   </p>
+
+  <h2 id="v0-2-0">0.2.0</h2>
+  <p>{c.v020.date}</p>
+  <p>{c.v020.p}</p>
+  <p>{c.v020.thanks} <a href="https://github.com/Tringin">Tringin</a>{c.v020.thanks2}</p>
+  <h3>{c.v020.up}</h3>
+  <p>{c.v020.upP} <a href={`${upgrading.href}#from-0-1-0`}>{upgrading.title}</a></p>
+  {
+    c.v020.groups.map((group) => (
+      <>
+        <h3>{group.title}</h3>
+        <ul>
+          {group.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
 
   <h2 id="v0-1-0">0.1.0</h2>
   <p>{c.v010Date}</p>

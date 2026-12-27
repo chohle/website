@@ -71,7 +71,7 @@ const linkTitles: Record<string, Record<Lang, string>> = {
   "/docs/environment-variables": { en: "Environment variables", de: "Umgebungsvariablen", fr: "Variables d'environnement", it: "Variabili d'ambiente" },
   "/docs/backups": { en: "Backups", de: "Backups", fr: "Sauvegardes", it: "Backup" },
   "/docs/demo-mode": { en: "Demo mode", de: "Demo-Modus", fr: "Mode démo", it: "Modalità demo" },
-  "/docs/upgrading": { en: "Upgrading", de: "Upgrade", fr: "Mise à jour", it: "Aggiornamento" },
+  "/docs/upgrading": { en: "Upgrading", de: "Upgrade", fr: "Mise à niveau", it: "Aggiornamento" },
   "/docs/letters": { en: "Letters", de: "Briefe", fr: "Lettres", it: "Lettere" },
   "/docs/team": { en: "Team & roles", de: "Team & Rollen", fr: "Équipe & rôles", it: "Team e ruoli" },
   "/docs/sign-in": { en: "Signing in", de: "Anmeldung", fr: "Connexion", it: "Accesso" },

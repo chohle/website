@@ -1,0 +1,97 @@
+---
+// The opening statement, one screen that stays put while the page scrolls: a
+// very large line shrinks with five pieces of the app flying past it, then
+// three large words come up one after the other. The section after it slides
+// up over this screen.
+import { defaultLang, type Lang } from "../i18n/config";
+import { getHome2 } from "../i18n/home2";
+import { shot } from "../lib/screenshots";
+
+interface Props { lang?: Lang }
+const { lang = defaultLang } = Astro.props;
+const h = getHome2(lang);
+
+// Where each piece rests (x, y in percent of the screen), the direction it
+// travels in (dx, dy) and the part of its screenshot it shows: the point
+// (cx, cy) of the picture that sits in the middle, and how far it is zoomed.
+const snips = [
+  { shot: "invoice-pdf", x: 9, y: 3, dx: -0.17, dy: -0.15, zoom: 2.3, cx: 0.5, cy: 0.8 },
+  { shot: "dashboard", x: 69, y: 5, dx: 0.18, dy: -0.17, zoom: 2.2, cx: 0.36, cy: 0.36 },
+  { shot: "pipeline", x: 75, y: 62, dx: 0.29, dy: 0.16, zoom: 2.1, cx: 0.42, cy: 0.42 },
+  { shot: "conversations", x: 29, y: 72, dx: -0.14, dy: 0.19, zoom: 1.7, cx: 0.7, cy: 0.66 },
+  { shot: "expenses", x: -3, y: 40, dx: -0.21, dy: 0, zoom: 2, cx: 0.34, cy: 0.52 },
+];
+const icons = [
+  "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4",
+  "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z",
+  "m5 12.5 4.5 4.5L19 7.5",
+];
+---
+
+<section class="state" data-state>
+  <div class="state__pin">
+    <div class="state__sticky">
+      <h2 class="state__title" data-state-title>{h.list.a}<br />{h.list.b}</h2>
+      <ul class="state__snips" aria-hidden="true">
+        {snips.map((s) => (
+          <li data-state-snip data-dx={s.dx} data-dy={s.dy} style={`left:${s.x}%;top:${s.y}%`}>
+            <img src={shot(s.shot, lang)} alt="" loading="lazy" style={`width:${s.zoom * 100}%;left:${-(s.cx * s.zoom - 0.5) * 100}%;top:${-(s.cy * s.zoom * 0.625 * (4 / 3) - 0.5) * 100}%`} />
+          </li>
+        ))}
+      </ul>
+      <ul class="state__flow">
+        {h.flow.map((word, i) => (
+          <li data-state-word>
+            <span class="state__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg></span>
+            {word}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll("[data-state]").forEach(function (root) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var pin = root.querySelector(".state__pin");
+    var title = root.querySelector("[data-state-title]");
+    var snips = root.querySelectorAll("[data-state-snip]");
+    var frame = 0;
+    root.setAttribute("data-moving", "");
+    var words = root.querySelectorAll("[data-state-word]");
+    // Only on a wide screen does the next section slide up over this one.
+    var wide = window.matchMedia("(min-width: 64rem)");
+    function part(x) { return Math.max(0, Math.min(1, x)); }
+    function draw() {
+      frame = 0;
+      var r = pin.getBoundingClientRect(), vh = window.innerHeight;
+      // 0 when the block reaches the top of the window, 1 when the animation
+      // is over. After that the block stays where it is for one more screen,
+      // while the next section comes up over it.
+      var p = part(-r.top / (r.height - (wide.matches ? 2 : 1) * vh));
+      // First the line shrinks and the pieces fly past it...
+      var a = part(p / 0.55);
+      title.style.transform = "scale(" + (1.15 - 0.85 * a).toFixed(4) + ")";
+      title.style.opacity = part((0.92 - a) / 0.3).toFixed(3);
+      // ...then the pieces go and the three words come up one after the other.
+      var b = part((p - 0.5) / 0.5);
+      var w = window.innerWidth, k = 1 - 2 * a;
+      // The pieces only show once this screen is most of the way in, so that
+      // none of them peeks in under the hero.
+      var near = part((0.45 * vh - r.top) / (0.3 * vh));
+      snips.forEach(function (snip) {
+        snip.style.transform = "translate(" + (snip.dataset.dx * w * k).toFixed(1) + "px," + (snip.dataset.dy * w * k).toFixed(1) + "px) scale(" + (1 - 0.4 * part(b * 3)).toFixed(3) + ")";
+        snip.style.opacity = (near * (1 - part(b * 3))).toFixed(3);
+      });
+      words.forEach(function (word, i) {
+        var t = part((b - 0.14 - i * 0.24) / 0.3), e = 1 - Math.pow(1 - t, 3);
+        word.style.transform = "translateY(" + ((1 - e) * 0.45 * vh).toFixed(1) + "px)";
+        word.style.opacity = t.toFixed(3);
+      });
+    }
+    window.addEventListener("scroll", function () { if (!frame) frame = requestAnimationFrame(draw); }, { passive: true });
+    window.addEventListener("resize", draw);
+    draw();
+  });
+</script>

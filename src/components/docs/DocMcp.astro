@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { shot } from "../../lib/screenshots";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { getLangFromUrl } from "../../i18n/utils";
 
@@ -25,7 +26,7 @@ const content = {
     step4b: "and the token goes in the header",
     claudeCodeP: "For Claude Code, this command adds the server:",
     otherClientsP: "Other clients take the same two things, an HTTP server address and a header, in their own configuration format.",
-    revokeP: "Revoking a token in Settings locks its client out at once. Revoke all tokens and MCP access is off again.",
+    revokeP: "Revoking a token in Settings locks its client out at once. Revoke all tokens and MCP access is off again. A token works only while the admin who created it is an active admin.",
     canH2: "What a client can do",
     canP: "The tools are the ones the built-in assistant has.",
     matrixCols: { entity: "Entity", read: "Read", create: "Create", edit: "Change" },
@@ -81,7 +82,7 @@ const content = {
     step4b: "und das Token gehört in den Header",
     claudeCodeP: "Für Claude Code fügt dieser Befehl den Server hinzu:",
     otherClientsP: "Andere Clients brauchen dieselben zwei Angaben, die Adresse eines HTTP-Servers und einen Header, in ihrem eigenen Konfigurationsformat.",
-    revokeP: "Widerrufst du ein Token in den Einstellungen, ist sein Client sofort ausgesperrt. Widerrufe alle Token und der MCP-Zugriff ist wieder aus.",
+    revokeP: "Widerrufst du ein Token in den Einstellungen, ist sein Client sofort ausgesperrt. Widerrufe alle Token und der MCP-Zugriff ist wieder aus. Ein Token funktioniert nur, solange der Admin, der es erstellt hat, ein aktiver Admin ist.",
     canH2: "Was ein Client tun kann",
     canP: "Die Werkzeuge sind dieselben, die der eingebaute Assistent hat.",
     matrixCols: { entity: "Bereich", read: "Lesen", create: "Erstellen", edit: "Ändern" },
@@ -137,7 +138,7 @@ const content = {
     step4b: "et le jeton va dans l'en-tête",
     claudeCodeP: "Pour Claude Code, cette commande ajoute le serveur :",
     otherClientsP: "Les autres clients demandent les deux mêmes éléments, une adresse de serveur HTTP et un en-tête, dans leur propre format de configuration.",
-    revokeP: "Révoquer un jeton dans les paramètres bloque aussitôt son client. Révoquez tous les jetons et l'accès MCP est de nouveau désactivé.",
+    revokeP: "Révoquer un jeton dans les paramètres bloque aussitôt son client. Révoquez tous les jetons et l'accès MCP est de nouveau désactivé. Un jeton ne fonctionne que tant que l’admin qui l’a créé est un admin actif.",
     canH2: "Ce qu'un client peut faire",
     canP: "Les outils sont ceux de l'assistant intégré.",
     matrixCols: { entity: "Entité", read: "Lire", create: "Créer", edit: "Modifier" },
@@ -193,7 +194,7 @@ const content = {
     step4b: "e il token va nell'intestazione",
     claudeCodeP: "Per Claude Code, questo comando aggiunge il server:",
     otherClientsP: "Gli altri client richiedono le stesse due cose, un indirizzo di server HTTP e un'intestazione, nel proprio formato di configurazione.",
-    revokeP: "Revocare un token nelle impostazioni blocca subito il suo client. Revoca tutti i token e l'accesso MCP è di nuovo disattivato.",
+    revokeP: "Revocare un token nelle impostazioni blocca subito il suo client. Revoca tutti i token e l'accesso MCP è di nuovo disattivato. Un token funziona solo finché l’admin che lo ha creato è un admin attivo.",
     canH2: "Cosa può fare un client",
     canP: "Gli strumenti sono quelli dell'assistente integrato.",
     matrixCols: { entity: "Entità", read: "Leggere", create: "Creare", edit: "Modificare" },
@@ -251,6 +252,8 @@ const cell = (on: boolean) => (on ? "✓" : "");
   <h1>{c.h1}</h1>
   <p>{c.intro1} <a href="https://modelcontextprotocol.io">Model Context Protocol</a>{/^[.-]/.test(c.intro2) ? "" : " "}{c.intro2}</p>
   <p><strong>{c.offNote}</strong></p>
+
+  <img src={shot("mcp", lang)} alt={c.h1} width="3024" height="1890" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
 
   <h2 id="turn-it-on">{c.enableH2}</h2>
   <ol>

@@ -1,0 +1,17 @@
+---
+// The opening of the features and pricing pages: a black block like the home
+// page's hero, with the page's headline at the bottom left and its text and
+// buttons at the bottom right.
+interface Props { title: string; sub: string }
+const { title, sub } = Astro.props;
+---
+
+<section class="phero">
+  <div class="phero__stage">
+    <h1 class="phero__title">{title}</h1>
+    <div class="phero__side">
+      <p>{sub}</p>
+      <div class="jhero__actions"><slot /></div>
+    </div>
+  </div>
+</section>

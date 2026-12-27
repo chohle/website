@@ -1,11 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../Hero.astro";
-import Features from "../Features.astro";
+import Statement from "../Statement.astro";
+import Tour from "../Tour.astro";
+import TeamSection from "../TeamSection.astro";
+import Connections from "../Connections.astro";
 import WhyChohle from "../WhyChohle.astro";
-import PricingTeaser from "../PricingTeaser.astro";
 import Faqs from "../Faqs.astro";
-import CallToAction from "../CallToAction.astro";
+import Closing from "../Closing.astro";
 import { defaultLang, type Lang } from "../../i18n/config";
 import { getHome } from "../../i18n/home";
 
@@ -16,9 +18,13 @@ const meta = getHome(lang).meta;
 
 <Layout title={meta.title} description={meta.description} lang={lang}>
   <Hero lang={lang} />
-  <Features lang={lang} />
+  <div class="over">
+  <Statement lang={lang} />
+  <Tour lang={lang} />
+  <TeamSection lang={lang} />
+  <Connections lang={lang} />
   <WhyChohle lang={lang} />
-  <PricingTeaser lang={lang} />
   <Faqs lang={lang} />
-  <CallToAction lang={lang} />
+  <Closing lang={lang} />
+  </div>
 </Layout>

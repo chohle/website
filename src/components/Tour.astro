@@ -1,0 +1,40 @@
+---
+// What chohle does, part by part, as a slider.
+import TourSlides from "./TourSlides.astro";
+import { defaultLang, type Lang } from "../i18n/config";
+import { localize } from "../i18n/utils";
+import { useTranslations } from "../i18n/ui";
+import { getHome2 } from "../i18n/home2";
+
+interface Props { lang?: Lang }
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const c = getHome2(lang).tour;
+const demoUrl = "https://app.chohle.ch";
+const steps = [
+  { shot: "invoice-editor", href: "/docs/invoicing", path: "invoices" },
+  { shot: "pipeline", href: "/docs/projects", path: "sales" },
+  { shot: "conversations", href: "/docs/email", path: "conversations" },
+  { shot: "letter-editor", href: "/docs/letters", path: "letters" },
+  { shot: "expenses", href: "/docs/expenses", path: "expenses" },
+];
+---
+
+<section id="tour" class="tour tour--dark py-24 sm:py-32" data-tour>
+  <div class="wrap">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-16" data-reveal>
+      <div class="flex flex-col gap-6">
+        <h2 class="heading-2">{c.a}<br />{c.b}</h2>
+      </div>
+      <div class="flex flex-col gap-6 lg:pt-12">
+        <p class="tour__intro">{c.intro}</p>
+        <div class="flex flex-wrap gap-2">
+          <a href={localize("/features", lang)} class="btn btn-ink">{c.all}</a>
+          <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-outline">{t("cta.tryDemo")}</a>
+        </div>
+      </div>
+    </div>
+
+    <TourSlides lang={lang} label={c.label} items={c.items.map((item, i) => ({ ...item, ...steps[i] }))} />
+  </div>
+</section>

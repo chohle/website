@@ -22,10 +22,11 @@ const content = {
     rootP: "The server runs as an unprivileged user (uid 1000), not as root. A folder you mount into the container, for example a bank statement folder, must be readable and writable by uid 1000. CHOHLE_RUN_AS_ROOT=true in .env restores the old behaviour.",
     httpsHeading: "HTTPS and a domain",
     httpsP: "docker-compose.prod.yml starts Caddy in front of the app. Caddy gets a Let's Encrypt certificate for DOMAIN by itself, so the domain must already resolve to the server and ports 80 and 443 must be open. If you run your own reverse proxy instead of the bundled Caddy, set NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1; otherwise all visitors count as one client and share one rate limit.",
+    networkP: "The safest place for chohle is a server that only your own network can reach, with a VPN for access from outside. Let's Encrypt cannot check such a server, so put your own reverse proxy with your own certificate in front of it.",
     updateHeading: "Updating",
-    updateP: "Pull the new image and recreate the app. Your data is left untouched, and database migrations run on startup. To pin a version, set CHOHLE_TAG in .env first, for example CHOHLE_TAG=0.1.0.",
+    updateP: "Pull the new image and recreate the app. Your data is left untouched, and database migrations run on startup. To pin a version, set CHOHLE_TAG in .env first, for example CHOHLE_TAG=0.2.0.",
     upgradeA: "Coming from 0.0.1? Follow",
-    upgradeLink: "Upgrading from 0.0.1 to 0.1.0",
+    upgradeLink: "Upgrading",
     upgradeEnd: " before you pull.",
   },
   de: {
@@ -44,10 +45,11 @@ const content = {
     rootP: "Der Server läuft als unprivilegierter Benutzer (uid 1000), nicht als root. Ein Ordner, den du in den Container einbindest, zum Beispiel ein Ordner für Kontoauszüge, muss für uid 1000 lesbar und schreibbar sein. CHOHLE_RUN_AS_ROOT=true in .env stellt das alte Verhalten wieder her.",
     httpsHeading: "HTTPS und eine Domain",
     httpsP: "docker-compose.prod.yml startet Caddy vor der App. Caddy holt selbst ein Let's-Encrypt-Zertifikat für DOMAIN. Die Domain muss deshalb bereits auf den Server zeigen, und die Ports 80 und 443 müssen offen sein. Wenn du statt des mitgelieferten Caddy einen eigenen Reverse-Proxy betreibst, setze NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1; sonst zählen alle Besucher als ein Client und teilen sich ein Rate-Limit.",
+    networkP: "Am sichersten läuft chohle auf einem Server, der nur aus deinem eigenen Netzwerk erreichbar ist, mit einem VPN für den Zugriff von aussen. Let's Encrypt kann einen solchen Server nicht prüfen. Stell deshalb deinen eigenen Reverse Proxy mit eigenem Zertifikat davor.",
     updateHeading: "Aktualisieren",
-    updateP: "Hol das neue Image und erstelle die App neu. Deine Daten bleiben unangetastet, und die Datenbank-Migrationen laufen beim Start. Um eine Version festzulegen, setze zuerst CHOHLE_TAG in .env, zum Beispiel CHOHLE_TAG=0.1.0.",
+    updateP: "Hol das neue Image und erstelle die App neu. Deine Daten bleiben unangetastet, und die Datenbank-Migrationen laufen beim Start. Um eine Version festzulegen, setze zuerst CHOHLE_TAG in .env, zum Beispiel CHOHLE_TAG=0.2.0.",
     upgradeA: "Du kommst von 0.0.1? Folge",
-    upgradeLink: "Upgrade von 0.0.1 auf 0.1.0",
+    upgradeLink: "Upgrade",
     upgradeEnd: ", bevor du das Image holst.",
   },
   fr: {
@@ -66,10 +68,11 @@ const content = {
     rootP: "Le serveur tourne avec un utilisateur sans privilèges (uid 1000), pas en root. Un dossier que vous montez dans le conteneur, par exemple un dossier de relevés bancaires, doit être lisible et modifiable par l'uid 1000. CHOHLE_RUN_AS_ROOT=true dans .env rétablit l'ancien comportement.",
     httpsHeading: "HTTPS et un domaine",
     httpsP: "docker-compose.prod.yml lance Caddy devant l'application. Caddy obtient lui-même un certificat Let's Encrypt pour DOMAIN. Le domaine doit donc déjà pointer vers le serveur, et les ports 80 et 443 doivent être ouverts. Si vous utilisez votre propre reverse proxy à la place du Caddy fourni, définissez NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1 ; sinon tous les visiteurs comptent comme un seul client et partagent une seule limite de requêtes.",
+    networkP: "L'endroit le plus sûr pour chohle est un serveur accessible uniquement depuis votre propre réseau, avec un VPN pour l'accès de l'extérieur. Let's Encrypt ne peut pas vérifier un tel serveur : placez donc devant votre propre reverse proxy avec votre propre certificat.",
     updateHeading: "Mise à jour",
-    updateP: "Récupérez la nouvelle image et recréez l'application. Vos données restent intactes et les migrations de la base s'exécutent au démarrage. Pour fixer une version, définissez d'abord CHOHLE_TAG dans .env, par exemple CHOHLE_TAG=0.1.0.",
+    updateP: "Récupérez la nouvelle image et recréez l'application. Vos données restent intactes et les migrations de la base s'exécutent au démarrage. Pour fixer une version, définissez d'abord CHOHLE_TAG dans .env, par exemple CHOHLE_TAG=0.2.0.",
     upgradeA: "Vous venez de 0.0.1 ? Suivez",
-    upgradeLink: "Mise à niveau de 0.0.1 vers 0.1.0",
+    upgradeLink: "Mise à niveau",
     upgradeEnd: " avant de récupérer l'image.",
   },
   it: {
@@ -88,10 +91,11 @@ const content = {
     rootP: "Il server gira con un utente senza privilegi (uid 1000), non come root. Una cartella che monti nel container, per esempio una cartella di estratti conto, deve essere leggibile e scrivibile da uid 1000. CHOHLE_RUN_AS_ROOT=true in .env ripristina il comportamento precedente.",
     httpsHeading: "HTTPS e un dominio",
     httpsP: "docker-compose.prod.yml avvia Caddy davanti all'app. Caddy ottiene da solo un certificato Let's Encrypt per DOMAIN. Il dominio deve quindi già puntare al server e le porte 80 e 443 devono essere aperte. Se usi un tuo reverse proxy al posto del Caddy incluso, imposta NUXT_RATE_LIMIT_TRUSTED_PROXY_HOPS=1; altrimenti tutti i visitatori contano come un solo client e condividono un unico limite di richieste.",
+    networkP: "Il posto più sicuro per chohle è un server raggiungibile solo dalla tua rete, con una VPN per l'accesso dall'esterno. Let's Encrypt non può verificare un server del genere: metti quindi davanti il tuo reverse proxy con un tuo certificato.",
     updateHeading: "Aggiornamento",
-    updateP: "Scarica la nuova immagine e ricrea l'app. I tuoi dati restano intatti e le migrazioni del database vengono eseguite all'avvio. Per fissare una versione, imposta prima CHOHLE_TAG in .env, per esempio CHOHLE_TAG=0.1.0.",
+    updateP: "Scarica la nuova immagine e ricrea l'app. I tuoi dati restano intatti e le migrazioni del database vengono eseguite all'avvio. Per fissare una versione, imposta prima CHOHLE_TAG in .env, per esempio CHOHLE_TAG=0.2.0.",
     upgradeA: "Vieni da 0.0.1? Segui",
-    upgradeLink: "Aggiornamento da 0.0.1 a 0.1.0",
+    upgradeLink: "Aggiornamento",
     upgradeEnd: " prima di scaricare l'immagine.",
   },
 } as const;
@@ -117,6 +121,7 @@ docker compose -f docker-compose.prod.yml up -d`} />
 
   <h2 id="https">{c.httpsHeading}</h2>
   <p>{c.httpsP}</p>
+  <p>{c.networkP}</p>
 
   <h2 id="updating">{c.updateHeading}</h2>
   <p>{c.updateP}</p>

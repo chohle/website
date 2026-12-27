@@ -1,7 +1,8 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { shot } from "../../lib/screenshots";
 import CodeBlock from "../../components/CodeBlock.astro";
-import { getLangFromUrl } from "../../i18n/utils";
+import { getLangFromUrl, localize } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 
@@ -34,11 +35,16 @@ const content = {
     ],
     copiedP: "The recipient is copied onto the letter. Changing it there does not change the customer, and changing the customer later does not change the letter.",
     previewP: "The preview beside the form is the real PDF and follows what you type.",
-    signatureP: "Below the closing the PDF leaves room for a signature by hand, then prints the name from your business profile.",
+    signatureP: "Below the closing the PDF leaves room for a signature by hand, then prints the name from your business profile. If the business profile has a signature (a PNG, uploaded by an admin), tick “Print the signature from the business profile” and the picture is printed in that room.",
+    checksP: "Under the recipient the editor says what the address seems to lack, such as a postcode with a place on the last line. It checks the form only, not whether the address exists, and never stops you. If the same letter to this recipient already exists, it says so and links to it.",
+    deleteP: "An admin can delete a finished letter, for example one written to try things out. A letter that was handed to ePost stays. Deleting a finished payment reminder takes the reminder back: the invoice counts one reminder less.",
+    remindH2: "Payment reminders",
+    remindP: "A reminder can go out as a letter, with the invoice and its QR-bill behind it in the same PDF. See",
+    remindLink: "Reminders",
     draftH2: "Draft and finished",
     draftP1: "A draft can be changed and deleted.",
     finish: "Finish letter",
-    draftP2: "stores the PDF as it is at that moment. A finished letter cannot be changed or deleted any more: it is the record of what went out, also after the logo, your address or the customer change.",
+    draftP2: "stores the PDF as it is at that moment. A finished letter cannot be changed any more: it is the record of what went out, also after the logo, your address or the customer change.",
     download: "Download PDF",
     draftP3: "always returns that stored file.",
     templatesH2: "Templates",
@@ -54,7 +60,7 @@ const content = {
     windowH2: "The window position",
     windowP: "The recipient is printed inside the address field that ePost, the letter service of Swiss Post, documents for A4 letters: 64 × 30 mm, 52 mm from the top, 20 mm from the left edge for a left window and 117 mm for a right one. An address that does not fit is set in smaller type. Envelopes differ: print one letter and hold it against your envelope before sending a batch.",
     rolesH2: "Who may do what",
-    rolesP: "In company mode admins and members write letters; the accountant can read them and open the PDF.",
+    rolesP: "In company mode admins and members write letters; the accountant can read them and open the PDF. Only an admin deletes a finished letter or works on a payment reminder.",
     postH2: "Sending by post",
     wipTitle: "Work in progress",
     wipText: "This is built against ePost's published API and was tried against a stand-in server only. No letter has gone through ePost yet, on its test system or the real one. If you have an ePost company account, try it on the test system first and report what you see.",
@@ -112,11 +118,16 @@ const content = {
     ],
     copiedP: "Der Empfänger wird auf den Brief kopiert. Änderst du ihn dort, ändert das den Kunden nicht, und änderst du später den Kunden, ändert das den Brief nicht.",
     previewP: "Die Vorschau neben dem Formular ist das echte PDF und folgt dem, was du tippst.",
-    signatureP: "Unter der Grussformel lässt das PDF Platz für eine Unterschrift von Hand und druckt dann den Namen aus deinem Firmenprofil.",
+    signatureP: "Unter der Grussformel lässt das PDF Platz für eine Unterschrift von Hand und druckt dann den Namen aus deinem Firmenprofil. Hat das Firmenprofil eine Unterschrift (ein PNG, das ein Admin hochlädt), kreuze „Unterschrift aus dem Firmenprofil drucken“ an, und das Bild wird an dieser Stelle gedruckt.",
+    checksP: "Unter dem Empfänger sagt der Editor, was der Adresse zu fehlen scheint, zum Beispiel eine Postleitzahl mit Ort auf der letzten Zeile. Er prüft nur die Form, nicht ob es die Adresse gibt, und hält dich nie auf. Gibt es denselben Brief an diesen Empfänger schon, sagt er es und verlinkt ihn.",
+    deleteP: "Ein Admin kann einen abgeschlossenen Brief löschen, zum Beispiel einen, der nur zum Ausprobieren war. Ein Brief, der an ePost übergeben wurde, bleibt. Wird eine abgeschlossene Mahnung gelöscht, zählt die Rechnung eine Mahnung weniger.",
+    remindH2: "Mahnungen",
+    remindP: "Eine Mahnung kann als Brief hinausgehen, mit der Rechnung samt QR-Rechnung dahinter im selben PDF. Siehe",
+    remindLink: "Mahnungen",
     draftH2: "Entwurf und abgeschlossen",
     draftP1: "Ein Entwurf kann geändert und gelöscht werden.",
     finish: "Brief abschliessen",
-    draftP2: "speichert das PDF so, wie es in diesem Moment ist. Ein abgeschlossener Brief kann nicht mehr geändert oder gelöscht werden: Er ist der Beleg dafür, was hinausging, auch wenn sich später das Logo, deine Adresse oder der Kunde ändern.",
+    draftP2: "speichert das PDF so, wie es in diesem Moment ist. Ein abgeschlossener Brief kann nicht mehr geändert werden: Er ist der Beleg dafür, was hinausging, auch wenn sich später das Logo, deine Adresse oder der Kunde ändern.",
     download: "PDF herunterladen",
     draftP3: "liefert immer diese gespeicherte Datei.",
     templatesH2: "Vorlagen",
@@ -132,7 +143,7 @@ const content = {
     windowH2: "Die Position des Fensters",
     windowP: "Der Empfänger wird in das Adressfeld gedruckt, das ePost, der Briefdienst der Schweizerischen Post, für A4-Briefe dokumentiert: 64 × 30 mm, 52 mm vom oberen Rand, 20 mm vom linken Rand bei einem Fenster links und 117 mm bei einem Fenster rechts. Eine Adresse, die nicht hineinpasst, wird in kleinerer Schrift gesetzt. Couverts unterscheiden sich: Drucke einen Brief und halte ihn an dein Couvert, bevor du einen ganzen Stapel verschickst.",
     rolesH2: "Wer was darf",
-    rolesP: "Im Firmenmodus schreiben Admins und Mitglieder Briefe; die Buchhaltung kann sie lesen und das PDF öffnen.",
+    rolesP: "Im Firmenmodus schreiben Admins und Mitglieder Briefe; die Buchhaltung kann sie lesen und das PDF öffnen. Nur ein Admin löscht einen abgeschlossenen Brief oder bearbeitet eine Mahnung.",
     postH2: "Per Post senden",
     wipTitle: "In Arbeit",
     wipText: "Diese Funktion ist gegen die veröffentlichte API von ePost gebaut und wurde nur gegen einen Ersatzserver ausprobiert. Noch ist kein Brief durch ePost gegangen, weder auf dem Testsystem noch auf dem echten. Wenn du ein ePost-Firmenkonto hast, probiere es zuerst auf dem Testsystem aus und melde, was du siehst.",
@@ -190,11 +201,16 @@ const content = {
     ],
     copiedP: "Le destinataire est copié sur la lettre. Le modifier là ne modifie pas le client, et modifier le client plus tard ne modifie pas la lettre.",
     previewP: "L'aperçu à côté du formulaire est le vrai PDF et suit ce que vous tapez.",
-    signatureP: "Sous la formule de politesse, le PDF laisse de la place pour une signature à la main, puis imprime le nom de votre profil de l'entreprise.",
+    signatureP: "Sous la formule de politesse, le PDF laisse de la place pour une signature à la main, puis imprime le nom de votre profil de l'entreprise. Si le profil de l’entreprise contient une signature (un PNG déposé par un admin), cochez « Imprimer la signature du profil de l’entreprise » et l’image est imprimée à cet endroit.",
+    checksP: "Sous le destinataire, l’éditeur indique ce qui semble manquer à l’adresse, par exemple un code postal avec une localité sur la dernière ligne. Il ne vérifie que la forme, pas l’existence de l’adresse, et ne vous bloque jamais. Si la même lettre existe déjà pour ce destinataire, il le signale avec un lien.",
+    deleteP: "Un admin peut supprimer une lettre terminée, par exemple un essai. Une lettre remise à ePost reste. Supprimer une relance terminée annule la relance : la facture en compte une de moins.",
+    remindH2: "Relances de paiement",
+    remindP: "Une relance peut partir sous forme de lettre, suivie de la facture et de sa QR-facture dans le même PDF. Voir",
+    remindLink: "Rappels",
     draftH2: "Brouillon et terminée",
     draftP1: "Un brouillon peut être modifié et supprimé.",
     finish: "Terminer la lettre",
-    draftP2: "enregistre le PDF tel qu'il est à ce moment. Une lettre terminée ne peut plus être modifiée ni supprimée : elle est la trace de ce qui est parti, même si le logo, votre adresse ou le client changent ensuite.",
+    draftP2: "enregistre le PDF tel qu'il est à ce moment. Une lettre terminée ne peut plus être modifiée : elle est la trace de ce qui est parti, même si le logo, votre adresse ou le client changent ensuite.",
     download: "Télécharger le PDF",
     draftP3: "renvoie toujours ce fichier enregistré.",
     templatesH2: "Modèles",
@@ -210,7 +226,7 @@ const content = {
     windowH2: "La position de la fenêtre",
     windowP: "Le destinataire est imprimé dans la zone d'adresse qu'ePost, le service de courrier de la Poste Suisse, documente pour les lettres A4 : 64 × 30 mm, à 52 mm du haut, à 20 mm du bord gauche pour une fenêtre à gauche et à 117 mm pour une fenêtre à droite. Une adresse qui ne tient pas est composée en caractères plus petits. Les enveloppes diffèrent : imprimez une lettre et tenez-la contre votre enveloppe avant d'en envoyer toute une série.",
     rolesH2: "Qui peut faire quoi",
-    rolesP: "En mode entreprise, les admins et les membres écrivent des lettres ; le comptable peut les lire et ouvrir le PDF.",
+    rolesP: "En mode entreprise, les admins et les membres écrivent des lettres ; le comptable peut les lire et ouvrir le PDF. Seul un admin supprime une lettre terminée ou s’occupe d’une relance de paiement.",
     postH2: "Envoyer par la poste",
     wipTitle: "En cours de développement",
     wipText: "Cette fonction est construite sur l'API publiée d'ePost et n'a été essayée que contre un serveur de remplacement. Aucune lettre n'est encore passée par ePost, ni sur son système de test ni sur le vrai. Si vous avez un compte d'entreprise ePost, essayez d'abord sur le système de test et signalez ce que vous constatez.",
@@ -268,11 +284,16 @@ const content = {
     ],
     copiedP: "Il destinatario viene copiato sulla lettera. Modificarlo lì non modifica il cliente, e modificare il cliente in seguito non modifica la lettera.",
     previewP: "L'anteprima accanto al modulo è il vero PDF e segue ciò che scrivi.",
-    signatureP: "Sotto la formula di saluto il PDF lascia spazio per una firma a mano, poi stampa il nome dal tuo profilo aziendale.",
+    signatureP: "Sotto la formula di saluto il PDF lascia spazio per una firma a mano, poi stampa il nome dal tuo profilo aziendale. Se il profilo aziendale contiene una firma (un PNG caricato da un admin), spunta «Stampa la firma del profilo aziendale» e l’immagine viene stampata in quello spazio.",
+    checksP: "Sotto il destinatario l’editor segnala cosa sembra mancare all’indirizzo, per esempio un NPA con la località sull’ultima riga. Controlla solo la forma, non se l’indirizzo esiste, e non ti blocca mai. Se la stessa lettera a questo destinatario esiste già, lo dice con un link.",
+    deleteP: "Un admin può eliminare una lettera conclusa, per esempio una prova. Una lettera consegnata a ePost resta. Eliminare un sollecito concluso annulla il sollecito: la fattura ne conta uno in meno.",
+    remindH2: "Solleciti di pagamento",
+    remindP: "Un sollecito può partire come lettera, con la fattura e la QR-fattura dietro nello stesso PDF. Vedi",
+    remindLink: "Solleciti",
     draftH2: "Bozza e conclusa",
     draftP1: "Una bozza può essere modificata ed eliminata.",
     finish: "Concludi lettera",
-    draftP2: "salva il PDF com'è in quel momento. Una lettera conclusa non può più essere modificata né eliminata: è la traccia di ciò che è partito, anche se in seguito cambiano il logo, il tuo indirizzo o il cliente.",
+    draftP2: "salva il PDF com'è in quel momento. Una lettera conclusa non può più essere modificata: è la traccia di ciò che è partito, anche se in seguito cambiano il logo, il tuo indirizzo o il cliente.",
     download: "Scarica PDF",
     draftP3: "restituisce sempre quel file salvato.",
     templatesH2: "Modelli",
@@ -288,7 +309,7 @@ const content = {
     windowH2: "La posizione della finestra",
     windowP: "Il destinatario viene stampato nel campo dell'indirizzo che ePost, il servizio lettere della Posta Svizzera, documenta per le lettere A4: 64 × 30 mm, a 52 mm dall'alto, a 20 mm dal bordo sinistro per una finestra a sinistra e a 117 mm per una a destra. Un indirizzo che non ci sta viene composto in caratteri più piccoli. Le buste sono diverse tra loro: stampa una lettera e tienila contro la tua busta prima di inviarne una serie.",
     rolesH2: "Chi può fare cosa",
-    rolesP: "In modalità azienda admin e membri scrivono lettere; il contabile può leggerle e aprire il PDF.",
+    rolesP: "In modalità azienda admin e membri scrivono lettere; il contabile può leggerle e aprire il PDF. Solo un admin elimina una lettera conclusa o lavora a un sollecito di pagamento.",
     postH2: "Inviare per posta",
     wipTitle: "Lavori in corso",
     wipText: "Questa funzione è costruita sull'API pubblicata di ePost ed è stata provata solo contro un server sostitutivo. Nessuna lettera è ancora passata da ePost, né sul sistema di test né su quello reale. Se hai un conto aziendale ePost, provala prima sul sistema di test e segnala ciò che vedi.",
@@ -331,6 +352,8 @@ const glue = (s: string) => (s.startsWith(",") || s.startsWith(".") ? "" : " ");
   <p>{c.introP1}</p>
   <p>{c.introP2} <a href="#sending-by-post">{c.introLink}</a>).</p>
 
+  <img src={shot("letter-editor", lang)} alt={c.h1} width="3024" height="1890" loading="lazy" class="my-8 w-full rounded-xl ring-1 ring-black/10 dark:ring-white/10" />
+
   <h2 id="where">{c.whereH2}</h2>
   <ul>
     <li><strong>{c.where[0].t}:</strong> {c.where[0].d}</li>
@@ -361,9 +384,14 @@ const glue = (s: string) => (s.startsWith(",") || s.startsWith(".") ? "" : " ");
   <p>{c.copiedP}</p>
   <p>{c.previewP}</p>
   <p>{c.signatureP}</p>
+  <p>{c.checksP}</p>
 
   <h2 id="draft-and-finished">{c.draftH2}</h2>
   <p>{c.draftP1} <strong>{c.finish}</strong> {c.draftP2} <strong>{c.download}</strong> {c.draftP3}</p>
+  <p>{c.deleteP}</p>
+
+  <h2 id="reminders">{c.remindH2}</h2>
+  <p>{c.remindP} <a href={`${localize("/docs/reminders", lang)}#by-letter`}>{c.remindLink}</a>.</p>
 
   <h2 id="templates">{c.templatesH2}</h2>
   <p>{c.templatesP1} <strong>{c.templatesPath}</strong>{c.templatesP2} <strong>{c.saveTemplate}</strong> {c.templatesP3}</p>

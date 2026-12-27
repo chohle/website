@@ -30,7 +30,8 @@ const { title, description, lang = defaultLang } = Astro.props;
     <Seo title={title} description={description} lang={lang} />
     <script is:inline>document.documentElement.classList.add("reveal-ready");</script>
   </head>
-  <body class="font-sans">
+  {/* Text cannot be marked here; in the docs it can, people copy commands there. */}
+  <body class="bg-mauve-100 font-sans select-none">
     <Navbar lang={lang} />
     <main class="isolate overflow-clip">
       <slot />
