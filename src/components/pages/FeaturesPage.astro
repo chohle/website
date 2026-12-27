@@ -1,18 +1,17 @@
 ---
-// The features page: a black opening block, the main features as large cards
-// in a Swiper row (with their names as tabs below it), the whole list as a
+// The features page: a black opening block, the main features in the
+// slider of the home page, the whole list as a
 // wheel of words that turns by itself and can be dragged, four points about
 // running chohle yourself, and the closing line of the home page.
-import "swiper/css";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../PageHero.astro";
+import TourSlides from "../TourSlides.astro";
 import Closing from "../Closing.astro";
 import { defaultLang, type Lang } from "../../i18n/config";
 import { getFeatures } from "../../i18n/features";
 import { getHome2 } from "../../i18n/home2";
 import { useTranslations } from "../../i18n/ui";
 import { localize } from "../../i18n/utils";
-import { shot } from "../../lib/screenshots";
 
 interface Props { lang?: Lang }
 const { lang = defaultLang } = Astro.props;
@@ -23,17 +22,18 @@ const t = useTranslations(lang);
 const demoUrl = "https://app.chohle.ch";
 const docsUrl = localize("/docs", lang);
 
-// The docs page of each card, by its screenshot.
-const cardDocs: Record<string, string> = {
-  "invoice-pdf": "/docs/invoicing",
-  quotes: "/docs/quotes",
-  pipeline: "/docs/projects",
-  conversations: "/docs/email",
-  banking: "/docs/bank-reconciliation",
-  reminders: "/docs/reminders",
-  customers: "/docs/customers",
-  dashboard: "/docs/dashboard",
+// The docs page of each card and its address in the app, by its screenshot.
+const cards: Record<string, { href: string; path: string }> = {
+  "invoice-pdf": { href: "/docs/invoicing", path: "invoices" },
+  quotes: { href: "/docs/quotes", path: "quotes" },
+  pipeline: { href: "/docs/projects", path: "sales" },
+  conversations: { href: "/docs/email", path: "conversations" },
+  banking: { href: "/docs/bank-reconciliation", path: "banking" },
+  reminders: { href: "/docs/reminders", path: "reminders" },
+  customers: { href: "/docs/customers", path: "customers" },
+  dashboard: { href: "/docs/dashboard", path: "" },
 };
+const slides = c.lightCards.map((card) => ({ title: card.eyebrow, body: card.description, tag: card.tag, shot: card.shot, ...cards[card.shot] }));
 // Same order as list.rows.
 const rowDocs = ["/docs/invoicing", "/docs/quotes", "/docs/expenses", "/docs/bank-reconciliation", "/docs/reminders", "/docs/letters", "/docs/team", "/docs/assistant"];
 ---
@@ -44,34 +44,13 @@ const rowDocs = ["/docs/invoicing", "/docs/quotes", "/docs/expenses", "/docs/ban
     <a href={docsUrl} class="hero__btn jhero__ghost">{t("cta.readDocs")}</a>
   </PageHero>
 
-  <section id="walkthrough" class="fslide" data-fslide>
-    <div class="wrap grid gap-6 lg:grid-cols-2 lg:gap-16" data-reveal>
-      <h2 class="heading-2">{c.lightSection.heading}</h2>
-      <p class="tour__intro lg:pt-3">{c.lightSection.sub}</p>
-    </div>
-    <div class="swiper fslide__swiper" data-fslide-swiper>
-      <div class="swiper-wrapper">
-        {c.lightCards.map((card, i) => (
-          <article class="swiper-slide fslide__card">
-            <div class="fslide__text">
-              {card.tag && <span class="tag w-fit">{card.tag}</span>}
-              <h3>{card.title}</h3>
-              <p>{card.description}</p>
-              <a href={localize(cardDocs[card.shot] ?? "/docs", lang)} class="fslide__link">{t("cta.readDocs")}</a>
-            </div>
-            <div class="fslide__shot">
-              <img src={shot(card.shot, lang)} alt={card.title} width="3024" height="1890" loading={i < 2 ? "eager" : "lazy"} data-zoomable class="cursor-zoom-in" />
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
+  <section id="walkthrough" class="tour bg-mauve-100 py-24 sm:py-32" data-tour>
     <div class="wrap">
-      <div class="fslide__tabs" role="tablist" aria-label={c.lightSection.heading}>
-        {c.lightCards.map((card, i) => (
-          <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} class="fslide__tab" data-fslide-tab>{card.eyebrow}</button>
-        ))}
+      <div class="grid gap-8 lg:grid-cols-2 lg:gap-16" data-reveal>
+        <h2 class="heading-2">{c.lightSection.heading}</h2>
+        <p class="tour__intro lg:pt-3">{c.lightSection.sub}</p>
       </div>
+      <TourSlides lang={lang} label={c.lightSection.heading} items={slides} />
     </div>
   </section>
 
@@ -80,7 +59,7 @@ const rowDocs = ["/docs/invoicing", "/docs/quotes", "/docs/expenses", "/docs/ban
       <div class="fwheel__side">
         <p class="fwheel__label">{list.label}</p>
         <h2 class="fwheel__title">{list.a}<br />{list.b}</h2>
-        <a href={docsUrl} class="hero__btn w-fit">{t("cta.readDocs")}</a>
+        <a href={docsUrl} class="hero__btn hero__btn--ink w-fit">{t("cta.readDocs")}</a>
       </div>
       <div class="fwheel__stage" data-fwheel>
         <ul aria-label={list.label}>
@@ -111,34 +90,6 @@ const rowDocs = ["/docs/invoicing", "/docs/quotes", "/docs/expenses", "/docs/ban
 </Layout>
 
 <script>
-  import Swiper from "swiper";
-  import { A11y, Keyboard } from "swiper/modules";
-
-  // The row of cards: one large card in the middle, its neighbours showing at
-  // both edges, going round without an end. The tabs below follow it.
-  document.querySelectorAll<HTMLElement>("[data-fslide]").forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll<HTMLElement>("[data-fslide-tab]"));
-    const bar = tabs[0].parentElement!;
-    const swiper = new Swiper(root.querySelector<HTMLElement>("[data-fslide-swiper]")!, {
-      modules: [A11y, Keyboard],
-      slidesPerView: "auto",
-      centeredSlides: true,
-      loop: true,
-      spaceBetween: 16,
-      speed: 700,
-      grabCursor: true,
-      keyboard: { enabled: true, onlyInViewport: true },
-      breakpoints: { 1024: { spaceBetween: 32 } },
-    });
-    const mark = () => {
-      tabs.forEach((tab, i) => tab.setAttribute("aria-selected", i === swiper.realIndex ? "true" : "false"));
-      const tab = tabs[swiper.realIndex];
-      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: bar.scrollLeft + tab.getBoundingClientRect().left - bar.getBoundingClientRect().left, behavior: "smooth" });
-    };
-    swiper.on("realIndexChange", mark);
-    tabs.forEach((tab, i) => tab.addEventListener("click", () => swiper.slideToLoop(i)));
-  });
-
   // The wheel of words: the words sit on a curve, drift upwards slowly, follow
   // the page while it scrolls and can be dragged with the mouse. A word that
   // leaves at one end comes back in at the other.

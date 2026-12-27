@@ -1,0 +1,119 @@
+---
+// The slider of the home and the features page, one tab per part of chohle:
+// the tab's text with a link to its docs page, and its screen in a browser
+// window. The tabs play one after the other; the line in the active tab shows
+// how long it stays. The section around it carries data-tour.
+import { defaultLang, type Lang } from "../i18n/config";
+import { localize } from "../i18n/utils";
+import { useTranslations } from "../i18n/ui";
+import { shot } from "../lib/screenshots";
+
+interface Props {
+  lang?: Lang;
+  label: string;
+  items: { title: string; body: string; tag?: string; shot: string; href: string; path: string }[];
+}
+const { lang = defaultLang, label, items } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="tour__tabs" role="tablist" aria-label={label}>
+  {items.map((item, i) => (
+    <button type="button" role="tab" id={`tour-tab-${i}`} aria-controls={`tour-panel-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="tour__tab" data-tour-tab>
+      {item.title}
+      <svg class="tour__time" aria-hidden="true"><rect pathLength="1" rx="5" /></svg>
+    </button>
+  ))}
+</div>
+
+<div class="tour__texts">
+  {items.map((item, i) => (
+    <div class="tour__text" data-tour-text data-on={i === 0 ? "" : undefined}>
+      <p>{item.tag && <span class="tag mr-2 inline-block">{item.tag}</span>}{item.body}</p>
+      <a href={localize(item.href, lang)} class="btn btn-outline w-fit" tabindex={i === 0 ? 0 : -1}>{t("cta.readDocs")}</a>
+    </div>
+  ))}
+</div>
+
+<div class="tour__stage" data-reveal>
+  <div class="tour__window">
+    <div class="hero__bar">
+      <span class="hero__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="hero__url">app.chohle.ch/<span data-tour-path>{items[0].path}</span></span>
+    </div>
+    <div class="tour__screens">
+      {items.map((item, i) => (
+        <div role="tabpanel" id={`tour-panel-${i}`} aria-labelledby={`tour-tab-${i}`} class="tour__screen" data-tour-screen data-path={item.path} data-on={i === 0 ? "" : undefined}>
+          <img src={shot(item.shot, lang)} alt={item.title} width="3024" height="1890" loading="lazy" data-zoomable class="cursor-zoom-in" />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  document.querySelectorAll("[data-tour]").forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-tour-tab]"));
+    var texts = root.querySelectorAll("[data-tour-text]");
+    var screens = root.querySelectorAll("[data-tour-screen]");
+    var path = root.querySelector("[data-tour-path]");
+    var rects = tabs.map(function (tab) { return tab.querySelector("rect"); });
+    var STAY = 6000;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var at = 0, left = STAY, last = 0, seen = false, held = false, frame = 0;
+
+    function show(i) {
+      at = (i + tabs.length) % tabs.length;
+      left = STAY;
+      tabs.forEach(function (tab, n) {
+        var on = n === at;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        rects[n].style.strokeDashoffset = "1";
+        texts[n].toggleAttribute("data-on", on);
+        texts[n].querySelector("a").tabIndex = on ? 0 : -1;
+        screens[n].toggleAttribute("data-on", on);
+      });
+      path.textContent = screens[at].getAttribute("data-path");
+      // On a phone the row of tabs scrolls sideways: keep the active one in it.
+      var bar = tabs[at].parentElement;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[at].offsetLeft - 16, behavior: still ? "auto" : "smooth" });
+    }
+    // The clock runs only while the section is on screen and nobody is
+    // pointing at it or tabbing through it.
+    function tick(now) {
+      frame = 0;
+      if (!seen || held) return;
+      left -= Math.min(100, now - last);
+      last = now;
+      if (left <= 0) show(at + 1);
+      rects[at].style.strokeDashoffset = String(Math.max(0, left / STAY));
+      frame = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (still || frame || !seen || held) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+    function hold(on) { held = on; play(); }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { show(i); });
+      tab.addEventListener("keydown", function (e) {
+        var to = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : null;
+        if (to === null) return;
+        e.preventDefault();
+        show(to);
+        tabs[at].focus();
+      });
+    });
+    root.addEventListener("pointerenter", function () { hold(true); });
+    root.addEventListener("pointerleave", function () { hold(false); });
+    root.addEventListener("focusin", function () { hold(true); });
+    root.addEventListener("focusout", function () { hold(false); });
+    new IntersectionObserver(function (entries) {
+      seen = entries[0].isIntersecting;
+      play();
+    }, { threshold: 0.35 }).observe(root);
+  });
+</script>

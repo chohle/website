@@ -15,7 +15,7 @@ const t = useTranslations(lang);
 
 const githubUrl = "https://github.com/chohle/chohle";
 const docsUrl = localize("/docs", lang);
-const contactUrl = `mailto:${c.cloud.email}?subject=${encodeURIComponent("chohle Cloud")}`;
+const contactUrl = `mailto:${c.email}?subject=${encodeURIComponent("chohle Cloud")}`;
 
 ---
 
@@ -26,40 +26,60 @@ const contactUrl = `mailto:${c.cloud.email}?subject=${encodeURIComponent("chohle
   </PageHero>
 
   <section id="plans" class="plans">
-    <div class="wrap plans__grid">
-      <article class="plan" data-reveal>
-        <header>
-          <h2>{c.selector.selfHosted.name}</h2>
-          <span>{c.selector.selfHosted.tagline}</span>
-        </header>
-        <p class="plan__price">{c.selfHostedPlan.price}<small>{c.selfHostedPlan.period}</small></p>
-        <p class="plan__sub">{c.selfHostedPlan.sub}</p>
-        <ul class="plan__list">
-          {c.selfHostedPlan.features.map((feature) => (
-            <li>
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 6.5L5.5 11.5L11.5 1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              {feature}
-            </li>
+    <div class="wrap">
+      <div class="plans__grid" data-reveal>
+        <article class="plan">
+          <h2>{c.free.name}</h2>
+          <p class="plan__who">{c.free.who}</p>
+          <p class="plan__price">{c.free.price}</p>
+          <p class="plan__note">{c.free.note}</p>
+          <ul class="plan__body plan__list">
+            {c.free.points.map((point) => (
+              <li>
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 6.5L5.5 11.5L11.5 1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                {point}
+              </li>
+            ))}
+          </ul>
+          <div class="plan__actions">
+            <a href={localize("/docs/quickstart", lang)} target="_blank" rel="noopener" class="hero__btn hero__btn--ink">{c.free.install}</a>
+            <a href={localize("/docs/team", lang)} target="_blank" rel="noopener" class="hero__btn">{c.free.team}</a>
+          </div>
+        </article>
+        <article class="plan plan--quiet">
+          <h2>{c.cloud.name}</h2>
+          <p class="plan__who">{c.cloud.who}</p>
+          <p class="plan__price">{c.cloud.price}</p>
+          <p class="plan__note">{c.cloud.note}</p>
+          <div class="plan__body plan__text">
+            {c.cloud.text.map((text) => <p>{text}</p>)}
+          </div>
+          <div class="plan__actions">
+            <a href={contactUrl} class="hero__btn">{c.cloud.cta}</a>
+          </div>
+        </article>
+      </div>
+      <details class="plans__all">
+        <summary class="hero__btn">
+          {c.all.label}
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke-linecap="round" /></svg>
+        </summary>
+        <div class="plans__groups">
+          {c.all.groups.map((group) => (
+            <div>
+              <h3>{group.title}</h3>
+              <ul class="plan__list">
+                {group.items.map((item) => (
+                  <li>
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 6.5L5.5 11.5L11.5 1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-        <div class="jhero__actions">
-          <a href={githubUrl} target="_blank" rel="noopener" class="hero__btn hero__btn--ink">{t("cta.viewOnGitHub")}</a>
-          <a href={docsUrl} class="hero__btn">{t("cta.readDocs")}</a>
         </div>
-      </article>
-
-      <article class="plan plan--quiet" data-reveal>
-        <header>
-          <h2>{c.selector.cloud.name}</h2>
-          <span>{c.cloud.badge}</span>
-        </header>
-        <p class="plan__head">{c.cloud.headline}</p>
-        <p class="plan__sub">{c.cloud.body}</p>
-        <div class="plan__end">
-          <a href={contactUrl} class="hero__btn hero__btn--ink w-fit">{c.cloud.cta}</a>
-          <p>{c.cloud.note}</p>
-        </div>
-      </article>
+      </details>
     </div>
   </section>
 
